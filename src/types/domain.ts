@@ -1544,7 +1544,8 @@ export type UserPointTransactionType =
   | "exchange_request"
   | "exchange_cancel"
   | "exchange_refund"
-  | "pool_question";
+  | "pool_question"
+  | "short_test";
 
 export interface UserPoints {
   line_user_id: string;

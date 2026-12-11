@@ -1,0 +1,180 @@
+<%- include("../../partials/header", { title }) %>
+
+<%
+  const isVideo = test.kind === "video";
+  const pct = (r) => r === null || r === undefined ? "—" : Math.round(r * 100) + "%";
+  const best = result.items.reduce((m, x) => (x.rate !== null && (m === null || x.rate > m) ? x.rate : m), null);
+  const labelOf = Object.fromEntries(items.map((i) => [i.id, i.label]));
+  const ageKeys = ["10代", "20代", "30代", "40代", "50代", "60代〜", "不明"];
+%>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;flex-wrap:wrap">
+  <h2><%= test.title %> <span class="badge <%= test.status === 'active' ? 'badge-green' : test.status === 'paused' ? 'badge-yellow' : test.status === 'closed' ? 'badge-gray' : '' %>"><%= STATUS_LABELS[test.status] %></span></h2>
+  <a href="/admin/short-tests" class="btn-secondary">← 一覧</a>
+</div>
+
+<div class="card" style="margin-bottom:1rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <span style="font-size:13px;color:#555"><%= isVideo ? "動画" : "サムネ" %> ・ <%= MEDIUM_LABELS[test.medium] %> ・ 候補 <%= items.length %> ・ 1 候補 <%= test.goal_per_item %> 件 ・ <%= test.reward_points %>pt</span>
+  <span style="flex:1"></span>
+  <% if (test.status !== "active") { %>
+    <form method="POST" action="/admin/short-tests/<%= test.id %>/status/active"><button class="btn" type="submit">出す</button></form>
+  <% } else { %>
+    <form method="POST" action="/admin/short-tests/<%= test.id %>/status/paused"><button class="btn-secondary" type="submit">止める</button></form>
+  <% } %>
+  <% if (test.status !== "closed" && test.status !== "draft") { %>
+    <form method="POST" action="/admin/short-tests/<%= test.id %>/status/closed"><button class="btn-secondary" type="submit">終わりにする</button></form>
+  <% } %>
+  <% if (test.status === "paused") { %>
+    <form method="POST" action="/admin/short-tests/<%= test.id %>/status/draft"><button class="btn-secondary" type="submit">下書きに戻す</button></form>
+  <% } %>
+  <% if (test.status === "draft") { %>
+    <form method="POST" action="/admin/short-tests/<%= test.id %>/delete" onsubmit="return confirm('このテストを消しますか？')"><button class="btn-secondary" type="submit">消す</button></form>
+  <% } %>
+</div>
+
+<div class="card" style="margin-bottom:1rem">
+  <h3 style="margin-bottom:.5rem">結果</h3>
+  <p style="font-size:13px;color:#555;margin-bottom:10px">
+    <%= isVideo ? "続けて見たい率" : "選ばれた率（出た回数のうち）" %> ・ 使った評価 <b><%= result.used %></b> 件（<%= result.people %> 人）
+    ・ 外した評価 <%= result.droppedLowAttention + result.droppedInconsistent %> 件
+    <details style="display:inline"><summary style="display:inline;cursor:pointer">?</summary>
+      <span style="display:block;font-size:12px;margin-top:4px">見る秒数が短すぎる評価（3 秒未満かつ動画の半分未満）: <%= result.droppedLowAttention %> 件。同じ動画を 2 回目に出して答えが変わった人の評価: <%= result.droppedInconsistent %> 件。2 回目の評価そのものは数えない。</span>
+    </details>
+  </p>
+  <% if (result.used === 0) { %>
+    <p style="color:#777">まだ評価がありません。</p>
+  <% } %>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <% for (const r of result.items) { %>
+      <div style="display:grid;grid-template-columns:minmax(80px,140px) 1fr 60px 70px;gap:8px;align-items:center;font-size:14px">
+        <span><%= labelOf[r.itemId] %></span>
+        <div style="height:14px;background:#eee;border-radius:7px;overflow:hidden"><div style="height:100%;width:<%= r.rate === null ? 0 : Math.round(r.rate * 100) %>%;background:<%= r.rate !== null && r.rate === best ? '#1f9d63' : '#2c6be0' %>"></div></div>
+        <b><%= pct(r.rate) %></b>
+        <span style="font-size:12px;color:#666"><%= r.n %> 件<% if (isVideo && r.avgWatchSec !== null) { %><br>平均 <%= r.avgWatchSec %> 秒<% } %></span>
+      </div>
+    <% } %>
+  </div>
+  <% if (result.used > 0) { %>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:700">年代別・性別</summary>
+      <div style="overflow-x:auto;margin-top:8px">
+        <table>
+          <thead><tr><th>候補</th><% for (const k of ageKeys) { %><th><%= k %></th><% } %><th>女性</th><th>男性</th></tr></thead>
+          <tbody>
+            <% for (const r of result.items) { %>
+              <tr>
+                <td><%= labelOf[r.itemId] %></td>
+                <% for (const k of ageKeys) { const c = r.byAge[k]; %><td><%= c ? pct(c.rate) + ' (' + c.n + ')' : '' %></td><% } %>
+                <% for (const g of ["女性", "男性"]) { const c = r.byGender[g]; %><td><%= c ? pct(c.rate) + ' (' + c.n + ')' : '' %></td><% } %>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  <% } %>
+</div>
+
+<div class="card" style="margin-bottom:1rem">
+  <h3 style="margin-bottom:.5rem">候補</h3>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+    <% for (const it of items) { %>
+      <div style="width:120px">
+        <div style="aspect-ratio:9/16;background:#111;border-radius:8px;overflow:hidden">
+          <% if (isVideo) { %>
+            <video src="<%= it.media_url %>" <% if (it.poster_url) { %>poster="<%= it.poster_url %>"<% } %> muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover"></video>
+          <% } else { %>
+            <img src="<%= it.media_url %>" alt="" style="width:100%;height:100%;object-fit:cover">
+          <% } %>
+        </div>
+        <div style="font-size:13px;margin-top:4px"><%= it.label %><% if (it.duration_sec) { %> ・ <%= it.duration_sec %> 秒<% } %></div>
+        <% if (test.status === "draft") { %>
+          <form method="POST" action="/admin/short-tests/<%= test.id %>/items/<%= it.id %>/delete"><button class="btn-secondary" type="submit" style="font-size:12px;padding:2px 8px">外す</button></form>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <% if (test.status === "draft") { %>
+    <div style="border-top:1px solid #eee;padding-top:12px">
+      <label style="font-weight:700">ファイルから足す（<%= isVideo ? "mp4 / mov / webm" : "jpg / png / webp" %>、複数可）</label>
+      <input type="file" id="files" multiple accept="<%= isVideo ? 'video/mp4,video/quicktime,video/webm' : 'image/jpeg,image/png,image/webp' %>">
+      <p id="upmsg" style="font-size:13px;color:#555;margin-top:6px"></p>
+      <details style="margin-top:8px">
+        <summary style="cursor:pointer">URL で足す</summary>
+        <form method="POST" action="/admin/short-tests/<%= test.id %>/items" style="margin-top:8px">
+          <div class="form-group"><label>名前</label><input type="text" name="label" maxlength="60" placeholder="空なら 候補 A, B…"></div>
+          <div class="form-group"><label><%= isVideo ? "動画" : "画像" %>の URL（https・こちらに権利があるもの）</label><input type="url" name="media_url" required style="width:100%"></div>
+          <% if (isVideo) { %>
+            <div class="form-group"><label>表紙画像の URL（任意）</label><input type="url" name="poster_url" style="width:100%"></div>
+            <div class="form-group"><label>長さ（秒・任意）</label><input type="number" name="duration_sec" step="0.1" min="0" style="width:120px"></div>
+          <% } %>
+          <button class="btn-secondary" type="submit">足す</button>
+        </form>
+      </details>
+    </div>
+  <% } else { %>
+    <p style="font-size:13px;color:#777">候補を変えるときは下書きに戻すか、新しいテストを作ってください（途中で変えると比べられなくなる）。</p>
+  <% } %>
+  <p style="font-size:12px;color:#777;margin-top:8px">見積もり: 評価 <%= est.ratings.toLocaleString() %> 件 ・ 原価 約 <%= est.yen.toLocaleString() %> 円（手抜きを外す 2 割込み）</p>
+</div>
+
+<details class="card" style="margin-bottom:1rem">
+  <summary style="cursor:pointer;font-weight:700">設定を変える</summary>
+  <form method="POST" action="/admin/short-tests/<%= test.id %>" style="margin-top:10px">
+    <%- include("_fields", { test, MEDIUM_LABELS, GENDER_LABELS, PREFECTURES }) %>
+    <button type="submit" class="btn">保存</button>
+  </form>
+</details>
+
+<% if (test.status === "draft") { %>
+<script>
+(function () {
+  var input = document.getElementById("files");
+  var msg = document.getElementById("upmsg");
+  var testId = <%- JSON.stringify(test.id) %>;
+  var isVideo = <%- JSON.stringify(isVideo) %>;
+  function duration(file) {
+    return new Promise(function (resolve) {
+      if (!isVideo) return resolve(null);
+      var v = document.createElement("video");
+      v.preload = "metadata";
+      v.onloadedmetadata = function () { var d = v.duration; URL.revokeObjectURL(v.src); resolve(isFinite(d) ? d : null); };
+      v.onerror = function () { resolve(null); };
+      v.src = URL.createObjectURL(file);
+    });
+  }
+  input.addEventListener("change", async function () {
+    var files = Array.prototype.slice.call(input.files || []);
+    input.disabled = true;
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      msg.textContent = (i + 1) + " / " + files.length + " を上げています… " + f.name;
+      try {
+        var r1 = await fetch("/admin/short-tests/" + testId + "/upload-url", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mimeType: f.type })
+        });
+        var u = await r1.json();
+        if (!r1.ok) throw new Error(u.message || u.error || "URL を作れませんでした");
+        var r2 = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": f.type, "x-upsert": "false" }, body: f });
+        if (!r2.ok) throw new Error("上げられませんでした（" + r2.status + "）");
+        var d = await duration(f);
+        var r3 = await fetch("/admin/short-tests/" + testId + "/items", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ via: "fetch", label: f.name.replace(/\.[^.]+$/, "").slice(0, 60), media_url: u.publicUrl, duration_sec: d })
+        });
+        if (!r3.ok) throw new Error("候補に足せませんでした");
+      } catch (e) {
+        msg.textContent = f.name + ": " + e.message;
+        input.disabled = false;
+        return;
+      }
+    }
+    location.reload();
+  });
+})();
+</script>
+<% } %>
+
+<%- include("../../partials/footer") %>

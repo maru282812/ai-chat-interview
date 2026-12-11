@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title><%= title %></title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <%- include('../partials/liff-auth') %>
+    <style>
+      /* ショート評価（docs/spec-short-tests.md）。縦の動画を見て「続けて見たい / 飛ばす」、
+         サムネは 2 枚から押したくなる方を選ぶ。見る秒数はサーバーが集計に使う。
+         ボタンは SHORT_MIN_WATCH_MS 見るまで押せない（短い動画は最後まで）。 */
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; background: #000; color: #fff; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; overflow: hidden; }
+      .stage { position: fixed; inset: 0; display: flex; flex-direction: column; }
+      .bar { display: flex; justify-content: space-between; align-items: center;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px; font-size: 13px; color: rgba(255,255,255,.85); z-index: 3; }
+      .pt { background: #fff; color: #111; border-radius: 99px; padding: 2px 10px; font-weight: 700; font-size: 12px; }
+      .prog { height: 3px; margin: 0 14px; background: rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; z-index: 3; }
+      .prog i { display: block; height: 100%; width: 0; background: #fff; transition: width .2s linear; }
+      .view { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+      video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+      .tap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .tap button { background: rgba(255,255,255,.92); color: #111; border: 0; border-radius: 99px;
+        min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 800; }
+      .foot { padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 3; }
+      .q { text-align: center; font-weight: 800; font-size: 16px; margin-bottom: 12px; }
+      .btns { display: flex; justify-content: center; gap: 28px; }
+      .btns button { width: 68px; height: 68px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; }
+      .btns .ok { background: #fff; color: #111; }
+      .btns .ng { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+      .btns button:disabled { opacity: .35; }
+      .btns button:focus-visible, .pair button:focus-visible { outline: 3px solid #7fb2ff; outline-offset: 3px; }
+      .btns svg { width: 28px; height: 28px; }
+      .lbl { display: flex; justify-content: center; gap: 28px; margin-top: 6px; font-size: 12px; color: rgba(255,255,255,.75); }
+      .lbl span { width: 68px; text-align: center; }
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px; width: 100%; max-width: 520px; }
+      .pair button { border: 3px solid transparent; border-radius: 14px; overflow: hidden; padding: 0; background: #222; aspect-ratio: 9 / 16; cursor: pointer; }
+      .pair button.sel { border-color: #fff; }
+      .pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .msg { padding: 40px 24px; text-align: center; line-height: 1.8; color: rgba(255,255,255,.9); }
+      .msg b { display: block; font-size: 20px; margin-bottom: 8px; color: #fff; }
+      .msg a { display: inline-block; margin-top: 18px; color: #111; background: #fff; border-radius: 99px; padding: 12px 22px; font-weight: 800; text-decoration: none; }
+      .toast { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); background: #fff; color: #111;
+        border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 13px; opacity: 0; transition: opacity .2s; z-index: 5; }
+      .toast.on { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) { .prog i, .toast { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="bar"><span>今日 <b id="cnt">0</b> / <span id="cap">30</span></span><span class="pt" id="pt" hidden>+1pt</span></div>
+      <div class="prog"><i id="prog"></i></div>
+      <div class="view" id="view"><div class="msg">読み込んでいます…</div></div>
+      <div class="foot" id="foot" hidden></div>
+    </div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+    <div id="initial-data" hidden data-json='<%= JSON.stringify(initialData) %>'></div>
+    <script>
+    (function () {
+      const initialData = JSON.parse(document.getElementById("initial-data").dataset.json || "{}");
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+      const NG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+      let idToken = null;
+      let cards = [];
+      let idx = 0;
+      let minWatchMs = 2000;
+      let todayCount = 0;
+      let started = false;
+      let busy = false;
+
+      // 1 つの video 要素を使い回す（最初のタップで音ありの再生が許されたのを保つため）
+      const video = document.createElement("video");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.preload = "auto";
+      video.loop = true;
+      let watched = 0;
+      let lastT = null;
+      let unlocked = false;
+
+      function toast(text) {
+        const t = $("toast");
+        t.textContent = text;
+        t.classList.add("on");
+        setTimeout(() => t.classList.remove("on"), 900);
+      }
+
+      function setCount() {
+        $("cnt").textContent = String(todayCount);
+      }
+
+      function message(html) {
+        $("foot").hidden = true;
+        $("pt").hidden = true;
+        $("prog").style.width = "0";
+        video.pause();
+        $("view").innerHTML = '<div class="msg">' + html + "</div>";
+      }
+
+      function need(card) {
+        const d = card.items[0].durationSec || (video.duration && isFinite(video.duration) ? video.duration : null);
+        return d ? Math.min(minWatchMs, d * 1000 * 0.9) : minWatchMs;
+      }
+
+      function unlockButtons(card) {
+        if (unlocked) return;
+        if (watched >= need(card)) {
+          unlocked = true;
+          document.querySelectorAll("#foot .btns button").forEach((b) => { b.disabled = false; });
+        }
+      }
+
+      video.addEventListener("timeupdate", () => {
+        const card = cards[idx];
+        if (!card || card.type !== "video") return;
+        const t = video.currentTime;
+        if (lastT !== null && !video.paused) {
+          const dt = t - lastT;
+          if (dt > 0 && dt < 1.5) watched += dt * 1000;
+        }
+        lastT = t;
+        if (video.duration && isFinite(video.duration)) {
+          $("prog").style.width = Math.min(100, (t / video.duration) * 100) + "%";
+        }
+        unlockButtons(card);
+      });
+      video.addEventListener("seeked", () => { lastT = video.currentTime; });
+
+      function renderVideo(card) {
+        watched = 0;
+        lastT = null;
+        unlocked = false;
+        video.src = card.items[0].mediaUrl;
+        if (card.items[0].posterUrl) video.poster = card.items[0].posterUrl; else video.removeAttribute("poster");
+        const view = $("view");
+        view.innerHTML = "";
+        view.appendChild(video);
+        if (!started) {
+          const tap = document.createElement("div");
+          tap.className = "tap";
+          tap.innerHTML = '<button type="button" id="start">はじめる（音が出ます）</button>';
+          view.appendChild(tap);
+          $("start").addEventListener("click", () => { started = true; tap.remove(); video.muted = false; video.play().catch(() => {}); });
+        } else {
+          video.play().catch(() => {
+            // 自動再生が止められたらタップで再生
+            const tap = document.createElement("div");
+            tap.className = "tap";
+            tap.innerHTML = '<button type="button">再生する</button>';
+            tap.querySelector("button").addEventListener("click", () => { tap.remove(); video.play().catch(() => {}); });
+            view.appendChild(tap);
+          });
+        }
+        const foot = $("foot");
+        foot.hidden = false;
+        foot.innerHTML =
+          '<p class="q">' + esc(card.question) + "</p>" +
+          '<div class="btns"><button type="button" class="ng" id="ng" aria-label="飛ばす" disabled>' + NG + "</button>" +
+          '<button type="button" class="ok" id="ok" aria-label="続けて見たい" disabled>' + OK + "</button></div>" +
+          '<div class="lbl"><span>飛ばす</span><span>見たい</span></div>';
+        $("ok").addEventListener("click", () => submitVideo(card, "keep"));
+        $("ng").addEventListener("click", () => submitVideo(card, "skip"));
+      }
+
+      function renderThumb(card) {
+        video.pause();
+        $("prog").style.width = "0";
+        const [a, b] = card.items;
+        $("view").innerHTML =
+          '<div class="pair">' +
+          '<button type="button" data-i="0" aria-label="左を選ぶ"><img alt="" src="' + esc(a.mediaUrl) + '"></button>' +
+          '<button type="button" data-i="1" aria-label="右を選ぶ"><img alt="" src="' + esc(b.mediaUrl) + '"></button>' +
+          "</div>";
+        const foot = $("foot");
+        foot.hidden = false;
+        foot.innerHTML = '<p class="q">' + esc(card.question) + '</p><p class="lbl" style="margin:0">押したくなる方をタップ</p>';
+        const shownAt = Date.now();
+        document.querySelectorAll(".pair button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (busy) return;
+            const i = Number(btn.dataset.i);
+            btn.classList.add("sel");
+            submit({
+              testId: card.testId,
+              itemId: card.items[i].id,
+              otherItemId: card.items[1 - i].id,
+              verdict: "pick",
+              watchMs: Date.now() - shownAt,
+              isRepeat: false,
+            }, card);
+          });
+        });
+      }
+
+      function render() {
+        const card = cards[idx];
+        if (!card) { void load(); return; }
+        $("pt").hidden = !(card.rewardPoints > 0);
+        $("pt").textContent = "+" + card.rewardPoints + "pt";
+        if (card.type === "video") renderVideo(card); else renderThumb(card);
+      }
+
+      function submitVideo(card, verdict) {
+        if (busy || !unlocked) return;
+        submit({
+          testId: card.testId,
+          itemId: card.items[0].id,
+          otherItemId: null,
+          verdict,
+          watchMs: Math.round(watched),
+          isRepeat: Boolean(card.isRepeat),
+        }, card);
+      }
+
+      async function submit(body, card) {
+        busy = true;
+        try {
+          const res = await fetch("/liff/shorts/rate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + idToken },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            todayCount = data.todayCount ?? todayCount + 1;
+            setCount();
+            if (data.pointsAwarded > 0) toast("+" + data.pointsAwarded + "pt");
+          } else if (res.status === 429) {
+            message("<b>今日はここまで</b>また明日、新しい動画が届きます");
+            return;
+          }
+          // 409 などは飛ばして次へ
+        } catch (_) {
+          // 通信失敗も次へ（もう一度出ることがある）
+        } finally {
+          busy = false;
+        }
+        idx += 1;
+        render();
+      }
+
+      async function load() {
+        try {
+          const res = await fetch("/liff/shorts-data", { headers: { Authorization: "Bearer " + idToken } });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || "読み込みに失敗しました。");
+          minWatchMs = data.minWatchMs || 2000;
+          todayCount = data.todayCount || 0;
+          $("cap").textContent = String(data.dailyCap || 30);
+          setCount();
+          cards = data.cards || [];
+          idx = 0;
+          if (cards.length === 0) {
+            if (todayCount >= (data.dailyCap || 30)) {
+              message("<b>今日はここまで</b>また明日、新しい動画が届きます");
+            } else {
+              message('<b>今は判定できる動画がありません</b>また後でのぞいてみてください<br><a href="/liff/projects">案件一覧へ</a>');
+            }
+            return;
+          }
+          render();
+        } catch (err) {
+          message(esc(err.message));
+        }
+      }
+
+      async function boot() {
+        try {
+          idToken = await LiffAuth.initLiffOrWebAuth(initialData.liffId);
+          if (!idToken) return;
+          await load();
+        } catch (err) {
+          message(esc(err.message));
+        }
+      }
+
+      void boot();
+    })();
+    </script>
+  </body>
+</html>

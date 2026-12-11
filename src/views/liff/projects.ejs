@@ -142,6 +142,13 @@
 
       <div id="daily-area"></div>
       <div id="pool-swipe-area"></div>
+      <!-- ショート評価の入口（docs/spec-short-tests.md）。出せるカードがある人にだけ出す。 -->
+      <a id="shorts-entry" href="/liff/shorts"
+        style="display:none;align-items:center;gap:12px;margin:10px 16px;padding:14px 16px;border-radius:14px;background:#111;color:#fff;text-decoration:none;font-weight:800">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+        <span style="flex:1">ショート動画を判定する<br><small style="font-weight:500;opacity:.8">1 本見て押すだけ</small></span>
+        <span style="background:#fff;color:#111;border-radius:99px;padding:2px 10px;font-size:12px">+1pt</span>
+      </a>
       <div id="quick-area"></div>
       <div id="pick-area"></div>
       <div class="hb-h" id="list-head" style="display:none">
@@ -518,6 +525,15 @@
           if (window.PoolSwipe) {
             PoolSwipe.mount({ idToken, url: d.poolQuestionsTodayUrl, onAnswered: onPointGained });
           }
+
+          // ショート評価の入口。一覧表示はブロックしない。
+          fetch("/liff/shorts-available", { headers: { Authorization: `Bearer ${idToken}` } })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((j) => {
+              const el = document.getElementById("shorts-entry");
+              if (el && j && j.available) { el.style.display = "flex"; }
+            })
+            .catch(() => {});
 
           const _fetchStart = performance.now();
           const res = await fetch(projectsDataUrl, { headers: { Authorization: `Bearer ${idToken}` } });
