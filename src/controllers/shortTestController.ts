@@ -89,7 +89,10 @@ export const shortTestController = {
   async liffPage(_req: Request, res: Response): Promise<void> {
     res.render("liff/shorts", {
       title: "ショート評価",
-      initialData: { liffId: env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "" },
+      // 案件一覧（/liff/projects）と同じ LIFF アプリで開く。別の LIFF（SURVEY）だと、
+      // そのエンドポイントの外にある /liff/projects へのリンクが LINE の外（Safari）で開き、
+      // 「LINEアプリで開いてください」に飛ばされる（2026-12-12 実機で発生）。
+      initialData: { liffId: env.LINE_LIFF_ID_MYPAGE || env.LINE_LIFF_ID || "" },
     });
   },
 
