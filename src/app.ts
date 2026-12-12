@@ -109,6 +109,11 @@ export function createApp() {
     // ⚠ `/public/styles.css` を直書きすると、デプロイ直後に
     // 「新しい HTML ＋ 1時間キャッシュされた古い CSS」でレイアウトが崩れる。
     res.locals.assetUrl = assetUrl;
+    // LIFF の画面が「開いた LIFF アプリと違う ID」で失敗したときに試し直す候補（liff-auth.ejs）。
+    // 同じチャネルの公開 ID だけ（秘密ではない）。
+    res.locals.knownLiffIds = [env.LINE_LIFF_ID_MYPAGE, env.LINE_LIFF_ID_SURVEY, env.LINE_LIFF_ID].filter(
+      (v, i, a): v is string => Boolean(v) && a.indexOf(v) === i
+    );
     next();
   });
 
