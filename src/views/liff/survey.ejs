@@ -776,7 +776,38 @@
   const DISPLAY_MODE    = <%- JSON.stringify(displayMode) %>;
   const SESSION_ID      = <%- JSON.stringify(sessionId || null) %>;
   const ASSIGNMENT_ID   = <%- JSON.stringify(assignmentId || null) %>;
-  const LIFF_ID         = <%- JSON.stringify(locals.liffId || null) %>;
+  // 開いた LIFF アプリと違う ID だと liff.init が "Invalid LIFF ID" になる。liff-auth.ejs と同じく
+  // liff_ctx（URL → タブ内の記憶）を優先し、失敗したら同じチャネルの別の ID で開き直す。
+  const KNOWN_LIFF_IDS  = <%- JSON.stringify(locals.knownLiffIds || []) %>;
+  const LIFF_ID_RE      = /^\d{6,}-[A-Za-z0-9]{4,}$/;
+  const LIFF_ID         = (() => {
+    const base = <%- JSON.stringify(locals.liffId || null) %>;
+    try {
+      const sp = new URL(location.href).searchParams;
+      let ctx = sp.get('liff_ctx');
+      if (!ctx) { const st = sp.get('liff.state') || ''; const q = st.indexOf('?'); if (q >= 0) ctx = new URLSearchParams(st.slice(q + 1)).get('liff_ctx'); }
+      if (ctx && LIFF_ID_RE.test(ctx)) { sessionStorage.setItem('liff_ctx_id', ctx); return ctx; }
+      const stored = sessionStorage.getItem('liff_ctx_id');
+      if (base && stored && LIFF_ID_RE.test(stored)) return stored;
+    } catch (_e) {}
+    return base;
+  })();
+  function retryWithOtherLiffId(failedId, err) {
+    if (!/invalid liff id/i.test(String((err && (err.message || err.code)) || ''))) return false;
+    try {
+      let tried = JSON.parse(sessionStorage.getItem('liff_ctx_tried') || '[]');
+      if (!Array.isArray(tried)) tried = [];
+      if (!tried.includes(failedId)) tried.push(failedId);
+      const next = KNOWN_LIFF_IDS.find((id) => !tried.includes(id) && LIFF_ID_RE.test(id));
+      if (!next) return false;
+      sessionStorage.setItem('liff_ctx_tried', JSON.stringify(tried));
+      sessionStorage.setItem('liff_ctx_id', next);
+      const u = new URL(location.href);
+      u.searchParams.set('liff_ctx', next);
+      location.replace(u.toString());
+      return true;
+    } catch (_e) { return false; }
+  }
   const AUTH_REQUIRED   = <%- JSON.stringify(locals.authRequired === true) %>;
   const LIFF_AUTH_AVAIL = <%- JSON.stringify(locals.liffAuthAvailable === true) %>;
   // ALLOW_LIFF_AUTH_SKIP=false のとき本人確認失敗・スキップを禁止する
@@ -924,9 +955,11 @@
       console.log('[survey] before liff.init');
       await liff.init({ liffId: LIFF_ID });
       console.info('[survey] liff.init success');
+      try { sessionStorage.removeItem('liff_ctx_tried'); } catch (_e) {}
       console.log('[survey] isInClient=', liff.isInClient(), '| isLoggedIn=', liff.isLoggedIn());
     } catch (e) {
       console.error('[survey] liff.init failed', e);
+      if (retryWithOtherLiffId(LIFF_ID, e)) return;
       if (!SKIP_ALLOWED) {
         showAuthError('liff_init_failed');
         return;

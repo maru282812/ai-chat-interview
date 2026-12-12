@@ -135,8 +135,40 @@
 
     <script>
     (() => {
-      const { liffId, liffIdEnv, next, sessionId, profileUrl, updateUrl, confirmMypageUrl, isDev, allowAuthSkip, appBaseUrl, liffChannelIdLast4 } =
+      const { liffId: pageLiffId, liffIdEnv, next, sessionId, profileUrl, updateUrl, confirmMypageUrl, isDev, allowAuthSkip, appBaseUrl, liffChannelIdLast4 } =
         JSON.parse(document.getElementById("initial-data").dataset.json || "{}");
+
+      // 開いた LIFF アプリと違う ID だと liff.init が "Invalid LIFF ID" になる。liff-auth.ejs と同じく
+      // liff_ctx（URL → タブ内の記憶）を優先し、失敗したら同じチャネルの別の ID で開き直す。
+      const KNOWN_LIFF_IDS = <%- JSON.stringify(locals.knownLiffIds || []) %>;
+      const LIFF_ID_RE = /^\d{6,}-[A-Za-z0-9]{4,}$/;
+      const liffId = (() => {
+        try {
+          const sp = new URL(location.href).searchParams;
+          let ctx = sp.get("liff_ctx");
+          if (!ctx) { const st = sp.get("liff.state") || ""; const q = st.indexOf("?"); if (q >= 0) ctx = new URLSearchParams(st.slice(q + 1)).get("liff_ctx"); }
+          if (ctx && LIFF_ID_RE.test(ctx)) { sessionStorage.setItem("liff_ctx_id", ctx); return ctx; }
+          const stored = sessionStorage.getItem("liff_ctx_id");
+          if (pageLiffId && stored && LIFF_ID_RE.test(stored)) return stored;
+        } catch (_e) {}
+        return pageLiffId;
+      })();
+      function retryWithOtherLiffId(failedId, err) {
+        if (!/invalid liff id/i.test(String((err && (err.message || err.code)) || ""))) return false;
+        try {
+          let tried = JSON.parse(sessionStorage.getItem("liff_ctx_tried") || "[]");
+          if (!Array.isArray(tried)) tried = [];
+          if (!tried.includes(failedId)) tried.push(failedId);
+          const nextId = KNOWN_LIFF_IDS.find((id) => !tried.includes(id) && LIFF_ID_RE.test(id));
+          if (!nextId) return false;
+          sessionStorage.setItem("liff_ctx_tried", JSON.stringify(tried));
+          sessionStorage.setItem("liff_ctx_id", nextId);
+          const u = new URL(location.href);
+          u.searchParams.set("liff_ctx", nextId);
+          location.replace(u.toString());
+          return true;
+        } catch (_e) { return false; }
+      }
 
       const appView     = document.getElementById("app-view");
       const loadingView = document.getElementById("loading-view");
@@ -596,6 +628,7 @@
         try {
           // Step 1: LIFF SDK 初期化
           await liff.init({ liffId });
+          try { sessionStorage.removeItem("liff_ctx_tried"); } catch (_e) {}
           const isInClient = liff.isInClient();
           const isLoggedIn = liff.isLoggedIn();
           const hasIdToken = Boolean(liff.getIDToken());
@@ -705,6 +738,7 @@
             renderConfirmView(data.profile);
           }
         } catch (err) {
+          if (retryWithOtherLiffId(liffId, err)) return;
           console.error("[ProfileCheck] load error", err);
           showError(err.message || "読み込みに失敗しました。");
         }
