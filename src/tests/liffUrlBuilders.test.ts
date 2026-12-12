@@ -100,10 +100,17 @@ test("デイリーアンケートは survey_id をクエリで運ぶ", () => {
   });
 });
 
-test("マイページは専用LIFFの素URL（パスを付けない）", () => {
-  // mypage LIFF は endpoint 自体が /liff/mypage を指すため、パスを足すと二重になる。
+test("マイページは /mypage を付ける（endpoint は /liff 基底で、素だと探す一覧に着く）", () => {
   withLiffEnv({ LINE_LIFF_ID_MYPAGE: MYPAGE_ID }, () => {
-    assert.equal(buildMypageLiffUrl(), `https://liff.line.me/${MYPAGE_ID}`);
+    assert.equal(buildMypageLiffUrl(), `https://liff.line.me/${MYPAGE_ID}/mypage`);
+  });
+});
+
+test("★回答用とマイページ用の両方があれば、新しいリンクはマイページ用に揃える", () => {
+  withLiffEnv({ LINE_LIFF_ID_SURVEY: SURVEY_ID, LINE_LIFF_ID_MYPAGE: MYPAGE_ID }, () => {
+    assert.equal(buildProjectsListLiffUrl(), `https://liff.line.me/${MYPAGE_ID}/projects?liff_ctx=${MYPAGE_ID}`);
+    assert.ok(buildStoreEntryLiffUrl("c").startsWith(`https://liff.line.me/${MYPAGE_ID}`));
+    assert.ok(buildDailySurveyLiffUrl("s").startsWith(`https://liff.line.me/${MYPAGE_ID}`));
   });
 });
 

@@ -4,7 +4,7 @@ import { HttpError } from "../lib/http";
 import { liffAuthService } from "../services/liffAuthService";
 import { missionInviteService } from "../services/missionInviteService";
 import { respondentService } from "../services/respondentService";
-import { buildAbsoluteInviteUrl } from "../services/liffService";
+import { buildAbsoluteInviteUrl, getSurveyLiffId } from "../services/liffService";
 import { missionService } from "../services/missionService";
 import { missionHiddenRoomService } from "../services/missionHiddenRoomService";
 import { MISSION_THEMES, resolveMissionTheme } from "../lib/missionThemes";
@@ -35,7 +35,7 @@ export const missionController = {
     res.render("liff/invite", {
       title: "招待",
       initialData: {
-        liffId: env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "",
+        liffId: getSurveyLiffId() ?? "",
         token,
         landing: view,
       },
@@ -73,7 +73,7 @@ export const missionController = {
     res.render("liff/pair-answer", {
       title: "ペアアンケート",
       initialData: {
-        liffId: env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "",
+        liffId: getSurveyLiffId() ?? "",
         pairId: stringValue(req.params.pairId).trim(),
       },
     });
@@ -106,7 +106,7 @@ export const missionController = {
     res.render("liff/pair-result", {
       title: "答え合わせ",
       initialData: {
-        liffId: env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "",
+        liffId: getSurveyLiffId() ?? "",
         pairId: stringValue(req.params.pairId).trim(),
       },
     });
@@ -132,7 +132,7 @@ export const missionController = {
       res.render("liff/mission", {
         title: "ミッション",
         theme: null,
-        initialData: { liffId: env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "", missionId: null },
+        initialData: { liffId: getSurveyLiffId() ?? "", missionId: null },
       });
       return;
     }
@@ -140,7 +140,7 @@ export const missionController = {
       title: mission.name,
       theme: resolveMissionTheme(mission.theme_key),
       initialData: {
-        liffId: env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "",
+        liffId: getSurveyLiffId() ?? "",
         missionId: mission.id,
       },
     });
