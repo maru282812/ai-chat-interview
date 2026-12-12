@@ -144,6 +144,35 @@
   }
   // ----------------------------------------------------------------------
 
+  // 「Invalid LIFF ID」のときに試す同じチャネルの ID（サーバーが res.locals.knownLiffIds で渡す）。
+  // 試した ID はタブ内に記録し、全部だめなら元のエラーを出す（ループしない）。
+  var KNOWN_LIFF_IDS = <%- JSON.stringify(typeof knownLiffIds !== 'undefined' ? knownLiffIds : []) %>;
+  var TRIED_STORAGE_KEY = 'liff_ctx_tried';
+
+  function _retryWithOtherLiffId(failedId, err) {
+    var msg = String((err && (err.message || err.code)) || '');
+    if (!/invalid liff id/i.test(msg)) return false;
+    var tried = _safe(function () { return JSON.parse(sessionStorage.getItem(TRIED_STORAGE_KEY) || '[]'); }, []);
+    if (!Array.isArray(tried)) tried = [];
+    if (tried.indexOf(failedId) < 0) tried.push(failedId);
+    var next = null;
+    for (var i = 0; i < KNOWN_LIFF_IDS.length; i++) {
+      if (tried.indexOf(KNOWN_LIFF_IDS[i]) < 0 && LIFF_ID_PATTERN.test(KNOWN_LIFF_IDS[i])) { next = KNOWN_LIFF_IDS[i]; break; }
+    }
+    if (!next) return false;
+    try {
+      sessionStorage.setItem(TRIED_STORAGE_KEY, JSON.stringify(tried));
+      sessionStorage.setItem(CTX_STORAGE_KEY, next);
+      var u = new URL(location.href);
+      u.searchParams.set(CTX_PARAM, next);
+      _log('invalid liff id, retrying with another id', { failed: failedId, next: next });
+      location.replace(u.toString());
+      return true;
+    } catch (_e) {
+      return false;
+    }
+  }
+
   // --- スマホの通常ブラウザで開かれたときの LIFF への切り替え -------------------
   // LINE の in-app ブラウザやカメラアプリ経由のブラウザで開かれると LIFF ブラウザではない
   // ため Web 版 LINE Login の往復が必要になり、端末によっては戻り後もログイン済みに
@@ -329,10 +358,17 @@
 
     if (!_initialized) {
       var _initStart = _now();
-      await liff.init({ liffId: liffId });
+      try {
+        await liff.init({ liffId: liffId });
+      } catch (initErr) {
+        // 開かれた LIFF アプリと違う ID だと "Invalid LIFF ID"。同じチャネルの別の ID で開き直す
+        if (_retryWithOtherLiffId(liffId, initErr)) return null;
+        throw initErr;
+      }
       _perf.initMs = Math.round((_now() - _initStart) * 10) / 10;
       _perf.sdkReadyMs = _sdkReadyMs();
       _initialized = true;
+      try { sessionStorage.removeItem(TRIED_STORAGE_KEY); } catch (_e) {}
     }
 
     var isInClient = liff.isInClient();
