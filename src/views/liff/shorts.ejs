@@ -46,12 +46,24 @@
       .toast { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); background: #fff; color: #111;
         border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 13px; opacity: 0; transition: opacity .2s; z-index: 5; }
       .toast.on { opacity: 1; }
+      /* お店（ミセトモ）から来た人の入口とお礼（第 2 段） */
+      .from { font-size: 12px; color: rgba(255,255,255,.85); border: 1px solid rgba(255,255,255,.4); border-radius: 99px; padding: 2px 10px; max-width: 55vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .card { margin: 0 auto; max-width: 360px; width: calc(100% - 40px); background: #fff; color: #111; border-radius: 20px; padding: 26px 22px; text-align: center; line-height: 1.7; }
+      .card .ic { width: 44px; height: 44px; margin: 0 auto 10px; display: grid; place-items: center; border: 1.5px solid #111; border-radius: 50%; }
+      .card .ic svg { width: 22px; height: 22px; }
+      .card .shop { font-size: 13px; color: #555; }
+      .card h2 { font-size: 20px; margin: 4px 0 10px; }
+      .card .gift { border: 1.5px dashed #111; border-radius: 14px; padding: 12px; margin: 12px 0; font-weight: 800; font-size: 17px; }
+      .card .at { font-size: 13px; color: #555; font-variant-numeric: tabular-nums; }
+      .card .go { display: block; width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 99px; background: #111; color: #fff; font-size: 16px; font-weight: 800; text-decoration: none; line-height: 50px; }
+      .card .sub { display: block; width: 100%; margin-top: 10px; min-height: 46px; border: 1.5px solid #111; border-radius: 99px; background: #fff; color: #111; font-size: 15px; font-weight: 700; text-decoration: none; line-height: 43px; }
+      .card .note { margin-top: 8px; font-size: 12px; color: #666; }
       @media (prefers-reduced-motion: reduce) { .prog i, .toast { transition: none; } }
     </style>
   </head>
   <body>
     <div class="stage">
-      <div class="bar"><span>今日のポイント <b id="cnt">0</b> / <span id="cap">30</span></span><span class="pt" id="pt" hidden>+1pt</span></div>
+      <div class="bar"><span>今日のポイント <b id="cnt">0</b> / <span id="cap">30</span></span><span class="from" id="from" hidden></span><span class="pt" id="pt" hidden>+1pt</span></div>
       <div class="prog"><i id="prog"></i></div>
       <div class="view" id="view"><div class="msg">読み込んでいます…</div></div>
       <div class="foot" id="foot" hidden></div>
@@ -78,6 +90,17 @@
       let dailyCap = 30;
       let started = false;
       let busy = false;
+      // お店（ミセトモ）のリンクから来たとき: ?shop=<印>。LINE ログインの往復で消えないよう sessionStorage にも置く
+      const SHOP_KEY = "hibi_shorts_shop";
+      const shopCode = (() => {
+        const q = new URLSearchParams(location.search).get("shop") || "";
+        if (/^[a-z0-9]{10,24}$/.test(q)) { try { sessionStorage.setItem(SHOP_KEY, q); } catch (_) {} return q; }
+        try { const v = sessionStorage.getItem(SHOP_KEY) || ""; return /^[a-z0-9]{10,24}$/.test(v) ? v : ""; } catch (_) { return ""; }
+      })();
+      let joined = null;        // { shopName, reward, isNew, isFriend, addFriendUrl }
+      let rewardShown = false;
+      const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+      const STORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8"/></svg>';
 
       // 1 つの video 要素を使い回す（最初のタップで音ありの再生が許されたのを保つため）
       const video = document.createElement("video");
@@ -207,6 +230,8 @@
         const card = cards[idx];
         if (!card) { void load(); return; }
         // 条件に合う人向けの動画が先（ポイントあり）。そのあとはポイントなしで判定だけ
+        $("from").hidden = !card.shopName;
+        $("from").textContent = card.shopName ? card.shopName + " から" : "";
         $("pt").hidden = false;
         $("pt").classList.toggle("free", !(card.rewardPoints > 0));
         $("pt").textContent = card.rewardPoints > 0 ? "+" + card.rewardPoints + "pt" : "ポイントなし";
@@ -239,6 +264,12 @@
             todayPaid = data.todayPaid ?? todayPaid;
             setCount();
             if (data.pointsAwarded > 0) toast("+" + data.pointsAwarded + "pt");
+            if (data.reward && !rewardShown) {
+              busy = false;
+              idx += 1;
+              showReward(data.reward);
+              return;
+            }
           } else if (res.status === 429) {
             message("<b>今日はここまで</b>また明日、新しい動画が届きます");
             return;
@@ -253,9 +284,72 @@
         render();
       }
 
+      function fmtAt(iso) {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      }
+
+      function friendButton() {
+        if (!joined || joined.isFriend || !joined.addFriendUrl) return "";
+        return '<a class="sub" href="' + esc(joined.addFriendUrl) + '">Hibi を友だちに追加</a>' +
+          '<p class="note">新しい質問とポイントのお知らせが届きます</p>';
+      }
+
+      // お店の質問を全部答えたときのお礼。お店で見せてもらう画面
+      function showReward(r) {
+        rewardShown = true;
+        $("foot").hidden = true;
+        $("pt").hidden = true;
+        $("from").hidden = true;
+        $("prog").style.width = "0";
+        video.pause();
+        const gift = r.reward
+          ? '<div class="gift">' + esc(r.reward) + '</div><p class="at">' + esc(fmtAt(r.rewardedAt)) + "</p><p class=\"note\">この画面をお店で見せてください</p>"
+          : '<p class="at">' + esc(fmtAt(r.rewardedAt)) + "</p>";
+        $("view").innerHTML =
+          '<div class="card"><div class="ic">' + GIFT + '</div><p class="shop">' + esc(r.shopName) + "</p>" +
+          "<h2>答えてくれてありがとう</h2>" + gift +
+          '<button type="button" class="go" id="more">ほかの動画も見る</button>' +
+          '<p class="note">見るたびにポイントがたまります</p>' + friendButton() +
+          (joined && joined.isNew ? '<a class="sub" href="/liff/mypage">年代などを入れる</a><p class="note">合う動画とアンケートが増えます</p>' : "") + "</div>";
+        $("more").addEventListener("click", () => { started = true; render(); });
+      }
+
+      // お店のリンクから来たときの最初の画面
+      function showIntro(shop) {
+        $("foot").hidden = true;
+        $("pt").hidden = true;
+        const gift = shop.reward ? '<div class="gift">お礼 ' + esc(shop.reward) + "</div>" : "";
+        $("view").innerHTML =
+          '<div class="card"><div class="ic">' + STORE + '</div><p class="shop">' + esc(shop.name) + "</p>" +
+          "<h2>どっちがいい？</h2><p>" + esc(String(shop.left)) + " 問だけ。直感で選んでください</p>" + gift +
+          '<button type="button" class="go" id="go">はじめる</button></div>';
+        $("go").addEventListener("click", () => {
+          started = true;
+          video.muted = false;
+          render();
+        });
+      }
+
+      async function join() {
+        try {
+          const res = await fetch("/liff/shorts/join", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + idToken },
+            body: JSON.stringify({ shop: shopCode }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) joined = data;
+        } catch (_) {
+          // 入れなくても、ふつうの判定は続けられる
+        }
+      }
+
       async function load() {
         try {
-          const res = await fetch("/liff/shorts-data", { headers: { Authorization: "Bearer " + idToken } });
+          const qs = shopCode ? "?shop=" + encodeURIComponent(shopCode) : "";
+          const res = await fetch("/liff/shorts-data" + qs, { headers: { Authorization: "Bearer " + idToken } });
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data.message || "読み込みに失敗しました。");
           minWatchMs = data.minWatchMs || 2000;
@@ -266,6 +360,11 @@
           setCount();
           cards = data.cards || [];
           idx = 0;
+          const shop = joined ? data.shop : null;
+          if (shop && !rewardShown) {
+            if (shop.left === 0 && shop.rewardedAt) { showReward({ shopName: shop.name, reward: shop.reward, rewardedAt: shop.rewardedAt }); return; }
+            if (shop.left > 0 && !started) { showIntro(shop); return; }
+          }
           if (cards.length === 0) {
             message('<b>今は判定できる動画がありません</b>また後でのぞいてみてください<br><a href="/liff/projects">案件一覧へ</a>');
             return;
@@ -280,6 +379,7 @@
         try {
           idToken = await LiffAuth.initLiffOrWebAuth(initialData.liffId);
           if (!idToken) return;
+          if (shopCode) await join();
           await load();
         } catch (err) {
           message(esc(err.message));

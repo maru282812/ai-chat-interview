@@ -15,6 +15,10 @@ import {
 } from "../lib/shortTest";
 import { shortTestRepository } from "../repositories/shortTestRepository";
 import { liffAuthService } from "../services/liffAuthService";
+import { secureEquals } from "../lib/secureCompare";
+import { isShopCode } from "../lib/shortShop";
+import { shortShopRepository } from "../repositories/shortTestRepository";
+import { shortShopService } from "../services/shortShopService";
 import { type IntakeInput, shortTestService } from "../services/shortTestService";
 
 /**
@@ -85,6 +89,20 @@ function testFields(body: Record<string, unknown>) {
   };
 }
 
+/** ミセトモ・動画づくりからの受け口の鍵。合わなければ 401 / 503 を返して false。 */
+function checkIntakeToken(req: Request, res: Response): boolean {
+  const token = env.SHORT_INTAKE_TOKEN;
+  if (!token) {
+    res.status(503).json({ ok: false, error: "SHORT_INTAKE_TOKEN is not configured" });
+    return false;
+  }
+  if (!secureEquals(req.headers.authorization ?? "", `Bearer ${token}`)) {
+    res.status(401).json({ ok: false, error: "unauthorized" });
+    return false;
+  }
+  return true;
+}
+
 export const shortTestController = {
   // ── 回答者（LIFF）────────────────────────────────────────────
 
@@ -100,8 +118,23 @@ export const shortTestController = {
 
   async feed(req: Request, res: Response): Promise<void> {
     const user = await liffAuthService.verifyIdToken(bearerToken(req));
-    const feed = await shortTestService.getFeed(user.userId);
+    const code = str(req.query.shop).trim();
+    const shop = isShopCode(code) ? await shortShopRepository.findByCode(code) : null;
+    const feed = await shortTestService.getFeed(user.userId, shop?.id ?? null);
     res.json({ ok: true, ...feed });
+  },
+
+  /**
+   * お店（ミセトモ）のリンクで来た人を、Hibi の会員にしてそのお店の常連として記録する。
+   * body: { shop: 印 }。Hibi の公式アカウントの友だちでなければ、友だち追加の URL も返す。
+   */
+  async join(req: Request, res: Response): Promise<void> {
+    const user = await liffAuthService.verifyIdToken(bearerToken(req));
+    const code = str((req.body ?? {}).shop).trim();
+    if (!isShopCode(code)) throw new HttpError(404, "このリンクは使えません。お店の LINE からもう一度開いてください。");
+    const { shop, isNew } = await shortShopService.join(code, user.userId, user.displayName ?? null);
+    const friend = await shortShopService.friendState(user.userId);
+    res.json({ ok: true, shopName: shop.name, reward: shop.reward, isNew, ...friend });
   },
 
   async available(req: Request, res: Response): Promise<void> {
@@ -128,6 +161,34 @@ export const shortTestController = {
   },
 
   // ── 管理画面 ──────────────────────────────────────────────
+
+  // ── ミセトモ（お店）から。Authorization: Bearer SHORT_INTAKE_TOKEN ──────────────
+
+  async shopUpsert(req: Request, res: Response): Promise<void> {
+    if (!checkIntakeToken(req, res)) return;
+    res.json({ ok: true, shop: await shortShopService.upsert(req.body ?? {}) });
+  },
+
+  async shopUploadUrl(req: Request, res: Response): Promise<void> {
+    if (!checkIntakeToken(req, res)) return;
+    res.json({ ok: true, ...(await shortShopService.uploadUrl(req.body ?? {})) });
+  },
+
+  async shopCreateTest(req: Request, res: Response): Promise<void> {
+    if (!checkIntakeToken(req, res)) return;
+    res.status(201).json({ ok: true, ...(await shortShopService.createTest(req.body ?? {})) });
+  },
+
+  async shopSummary(req: Request, res: Response): Promise<void> {
+    if (!checkIntakeToken(req, res)) return;
+    res.json({ ok: true, ...(await shortShopService.summary(req.body ?? {})) });
+  },
+
+  async shopCloseTest(req: Request, res: Response): Promise<void> {
+    if (!checkIntakeToken(req, res)) return;
+    await shortShopService.closeTest(req.body ?? {});
+    res.json({ ok: true });
+  },
 
   /** 補充の受け口。Authorization: Bearer SHORT_INTAKE_TOKEN。 */
   async intake(req: Request, res: Response): Promise<void> {
@@ -191,7 +252,7 @@ export const shortTestController = {
       shortTestRepository.listItems([id]),
       shortTestRepository.listTestRatings(id),
     ]);
-    const result = aggregate(test.kind, items, ratings, test.target);
+    const result = aggregate(test.kind, items, ratings, test.target, test.shop_id);
     const est = estimateCost(test.kind, items.length, test.goal_per_item, test.reward_points);
     res.render("admin/short-tests/detail", {
       title: `ショート評価: ${test.title}`,

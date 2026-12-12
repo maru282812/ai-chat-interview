@@ -138,5 +138,26 @@ export const lineMessagingService = {
 
     const data = (await response.json()) as { displayName?: string };
     return { displayName: data.displayName ?? null };
+  },
+
+  /**
+   * この公式アカウント（Hibi）を友だちに追加する URL（https://line.me/R/ti/p/@xxx）。
+   * /v2/bot/info の basicId から作り、プロセスの間だけ覚える。取れなければ null。
+   */
+  async getAddFriendUrl(): Promise<string | null> {
+    if (cachedAddFriendUrl !== undefined) return cachedAddFriendUrl;
+    try {
+      const response = await fetch(`${lineApiBaseUrl}/info`, {
+        headers: { Authorization: `Bearer ${env.LINE_CHANNEL_ACCESS_TOKEN}` }
+      });
+      if (!response.ok) return null;
+      const data = (await response.json()) as { basicId?: string };
+      cachedAddFriendUrl = data.basicId ? `https://line.me/R/ti/p/${encodeURIComponent(data.basicId)}` : null;
+      return cachedAddFriendUrl;
+    } catch {
+      return null;
+    }
   }
 };
+
+let cachedAddFriendUrl: string | null | undefined;

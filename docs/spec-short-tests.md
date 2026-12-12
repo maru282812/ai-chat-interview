@@ -38,8 +38,17 @@
 - 集計では「3 秒未満かつ動画の半分未満」の評価を外す
 - 同じテストで 3 本評価した人に、最初の 1 本をもう一度出す（2 回目）。答えが変わった人の評価はそのテストの集計から外す。2 回目そのものは数えない
 
+## お店（第 2 段・2026-12-13）
+
+YOTTO 12-13「ミセトモで Hibi の会員を増やす」。ミセトモ（smart-line）のお店が、自分の常連に「どっちがいい？」を聞く。
+
+- 流れ: ミセトモの画面で写真 2〜4 枚か動画 1〜4 本を上げる → お店の LINE で常連に送る（または店頭の QR）→ 常連は `https://liff.line.me/<マイページの LIFF>/shorts?shop=<印>` で Hibi に入る（会員になる・そのお店の常連として記録）→ そのお店の質問が一番先に出る（1pt）→ 全部答えるとお店のお礼の画面（日時つき・お店で見せる）→ ほかの動画へ（Hibi の友だちでなければ友だち追加のボタン）
+- DB: migration 125（short_shops・short_shop_members・short_tests.shop_id・short_test_ratings.via_shop）
+- お店のテストの「見てほしい人」はそのお店の常連（属性の条件は見ない）。常連でない Hibi 会員にもポイントなしで後ろに出し、お店には「常連」と「ほかの人」を分けて返す。目標は 1 候補 30（届いたら自動で終わり）。補充の「出している本数」には数えない
+- 受け口（ミセトモのサーバーから・`Authorization: Bearer SHORT_INTAKE_TOKEN`）: `POST /api/short-shops/upsert {shopRef,name,reward?}` → 印・リンク・常連の数 / `upload-url {shopRef,mimeType}` → 署名付き URL（Storage の short-tests/shops/<お店>/）/ `tests {shopRef,title?,question?,items:[{url,label?,durationSec?}]}`（候補はそのお店の置き場の URL だけ）/ `summary {shopRef}` / `tests/close {shopRef,testId}`
+- 回答者: `POST /liff/shorts/join {shop}`、`GET /liff/shorts-data?shop=<印>`（お店の残り・お礼）。お礼は景品表示法の総付景品の上限の中でお店が決める（ミセトモの画面に注意書き）
+
 ## まだやらないこと
 
 - 企業が自分で依頼する画面・支払い（第 3 段）
-- ミセトモのお店が常連に「どっちがいい？」と聞く入口・お店専用のテストをそのお店の常連に優先して出す（第 2 段）
 - 回答者への LINE 通知

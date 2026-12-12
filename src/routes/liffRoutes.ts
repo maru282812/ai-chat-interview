@@ -233,6 +233,8 @@ liffRoutes.get("/shorts", asyncHandler(shortTestController.liffPage));
 liffRoutes.get("/shorts-data", asyncHandler(shortTestController.feed));
 liffRoutes.get("/shorts-available", asyncHandler(shortTestController.available));
 liffRoutes.post("/shorts/rate", asyncHandler(shortTestController.rate));
+// お店（ミセトモ）のリンクで来た人を会員にして常連として記録する（第 2 段）
+liffRoutes.post("/shorts/join", asyncHandler(shortTestController.join));
 
 // 店舗専用アンケート流入（専用URL / QR）
 liffRoutes.get("/store", asyncHandler(liffController.storeEntryPage));

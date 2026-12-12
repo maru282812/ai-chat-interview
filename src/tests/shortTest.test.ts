@@ -108,7 +108,7 @@ test("checkRating: 動画は見た秒数・重複・2 回目の条件を見る",
     test: vTest, testItemIds: ["a", "b"], itemId: "a", otherItemId: null, verdict: "keep", watchMs: 5000,
     isRepeat: false, userRatings: [] as ShortRatingLike[], profile, todayJst: TODAY, todayCount: 0, todayPaid: 0,
   };
-  assert.deepEqual(checkRating(base), { ok: true, pairKey: "a", otherItemId: null, paid: true });
+  assert.deepEqual(checkRating(base), { ok: true, pairKey: "a", otherItemId: null, paid: true, viaShop: false });
   assert.equal(checkRating({ ...base, watchMs: 300 }).ok, false);
   assert.equal(checkRating({ ...base, itemId: "zz" }).ok, false);
   assert.equal(checkRating({ ...base, userRatings: [rating({})] }).ok, false);
@@ -119,7 +119,7 @@ test("checkRating: 動画は見た秒数・重複・2 回目の条件を見る",
   assert.equal(over.ok && over.paid, false);
   assert.equal(over.ok, true);
   const outside = checkRating({ ...base, test: { ...vTest, target: { genders: ["male"] } } });
-  assert.deepEqual(outside, { ok: true, pairKey: "a", otherItemId: null, paid: false });
+  assert.deepEqual(outside, { ok: true, pairKey: "a", otherItemId: null, paid: false, viaShop: false });
   assert.equal(checkRating({ ...base, test: { ...vTest, target: { genders: ["male"] } }, isRepeat: true, userRatings: [rating({})] }).ok, false);
   assert.equal(checkRating({ ...base, test: { ...vTest, status: "paused" } }).ok, false);
 });
@@ -129,7 +129,7 @@ test("checkRating: サムネは同じテストの別の 1 枚と比べたとき�
     test: tTest, testItemIds: ["x", "y"], itemId: "y", otherItemId: "x", verdict: "pick", watchMs: null,
     isRepeat: false, userRatings: [] as ShortRatingLike[], profile, todayJst: TODAY, todayCount: 0, todayPaid: 0,
   };
-  assert.deepEqual(checkRating(base), { ok: true, pairKey: pairKeyOf("x", "y"), otherItemId: "x", paid: true });
+  assert.deepEqual(checkRating(base), { ok: true, pairKey: pairKeyOf("x", "y"), otherItemId: "x", paid: true, viaShop: false });
   assert.equal(checkRating({ ...base, otherItemId: "y" }).ok, false);
   assert.equal(checkRating({ ...base, otherItemId: "q" }).ok, false);
   assert.equal(
@@ -219,4 +219,63 @@ test("planRefill: 目標に届いたテストは終わりにし、集め中が�
   assert.deepEqual(plan.promote, ["q1"]);
   const none = planRefill(tests, items, new Map());
   assert.deepEqual(none, { close: [], promote: [] });
+});
+
+// ── お店（ミセトモ）のテスト（第 2 段）────────────────────────
+
+const shopTest: ShortTestLike = { id: "s1", kind: "thumbnail", status: "active", target: { genders: ["male"] }, goal_per_item: 30, reward_points: 1, shop_id: "shopA" };
+const shopItems: ShortItemLike[] = ["p", "q"].map((id, i) => ({ id, test_id: "s1", duration_sec: null, sort_order: i }));
+
+test("お店のテストは、そのお店の常連に一番先に・ポイント付きで出る（属性の条件は見ない）", () => {
+  const cards = buildFeed({
+    tests: [vTest, shopTest], items: [...vItems, ...shopItems], userRatings: [], itemCounts: new Map(),
+    profile, todayJst: TODAY, todayCount: 0, todayPaid: 0, rng: fixed, shopIds: new Set(["shopA"]),
+  });
+  assert.equal(cards[0]?.testId, "s1");
+  assert.equal(cards[0]?.paid, true);
+});
+
+test("常連でない人には、お店のテストはポイントなしで後ろに出る", () => {
+  const cards = buildFeed({
+    tests: [vTest, shopTest], items: [...vItems, ...shopItems], userRatings: [], itemCounts: new Map(),
+    profile, todayJst: TODAY, todayCount: 0, todayPaid: 0, rng: fixed,
+  });
+  const s = cards.find((c) => c.testId === "s1");
+  assert.ok(s);
+  assert.equal(s.paid, false);
+  assert.equal(cards[cards.length - 1]?.testId, "s1");
+});
+
+test("お店のテストの評価: 常連なら viaShop・ポイントあり、常連でなければどちらもなし", () => {
+  const base = { test: shopTest, testItemIds: ["p", "q"], itemId: "p", otherItemId: "q", verdict: "pick", watchMs: 1500, isRepeat: false, userRatings: [], profile, todayJst: TODAY, todayCount: 0, todayPaid: 0 };
+  const a = checkRating({ ...base, shopIds: new Set(["shopA"]) });
+  assert.ok(a.ok && a.viaShop && a.paid);
+  const b = checkRating(base);
+  assert.ok(b.ok && !b.viaShop && !b.paid);
+});
+
+test("お店のテストの集計・数え上げは常連の評価（via_shop）だけが本体", () => {
+  const rows = [
+    rating({ test_id: "s1", item_id: "p", other_item_id: "q", verdict: "pick", pair_key: "p|q", line_user_id: "U1", via_shop: true, gender: "female" }),
+    rating({ test_id: "s1", item_id: "q", other_item_id: "p", verdict: "pick", pair_key: "p|q", line_user_id: "U2", via_shop: false }),
+  ];
+  const counts = countInTarget([shopTest], rows);
+  assert.equal(counts.get("p"), 1);
+  const r = aggregate("thumbnail", shopItems, rows, shopTest.target, "shopA");
+  assert.equal(r.used, 1);
+  assert.equal(r.othersUsed, 1);
+  assert.equal(r.items.find((x) => x.itemId === "p")?.rate, 1);
+});
+
+test("補充: お店のテストは出している本数に数えない", () => {
+  const plan = planRefill(
+    [
+      { id: "s1", status: "active", goal_per_item: 30, shop_id: "shopA", created_at: "2026-12-01" },
+      { id: "s2", status: "active", goal_per_item: 30, shop_id: "shopB", created_at: "2026-12-01" },
+      { id: "q1", status: "queued", goal_per_item: 100, created_at: "2026-12-02" },
+    ],
+    [{ id: "p", test_id: "s1" }, { id: "x", test_id: "s2" }, { id: "y", test_id: "q1" }],
+    new Map()
+  );
+  assert.deepEqual(plan.promote, ["q1"]);
 });

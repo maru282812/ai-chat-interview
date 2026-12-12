@@ -12,7 +12,8 @@ import {
   SHORT_DAILY_CAP,
   SHORT_MIN_WATCH_MS,
 } from "../lib/shortTest";
-import { shortTestRepository, type ShortTestItem } from "../repositories/shortTestRepository";
+import { shopUnitsLeft } from "../lib/shortShop";
+import { shortShopRepository, shortTestRepository, type ShortTestItem } from "../repositories/shortTestRepository";
 import { userPointService } from "./userPointService";
 import { userRankService } from "./userRankService";
 
@@ -27,11 +28,27 @@ export interface ShortFeedCard {
   question: string;
   isRepeat: boolean;
   rewardPoints: number;
+  /** 常連になっているお店の質問なら、そのお店の名前（「○○ からの質問」と出す） */
+  shopName: string | null;
   items: Array<{ id: string; mediaUrl: string; posterUrl: string | null; durationSec: number | null }>;
 }
 
 function jstMidnightIso(today: string): string {
   return new Date(`${today}T00:00:00+09:00`).toISOString();
+}
+
+/** お店のリンクから来た人に出す、そのお店の様子（残りの数・お礼） */
+export interface ShopProgress {
+  name: string;
+  reward: string | null;
+  left: number;
+  rewardedAt: string | null;
+}
+
+export interface RewardShown {
+  shopName: string;
+  reward: string | null;
+  rewardedAt: string;
 }
 
 export interface IntakeInput {
@@ -52,23 +69,29 @@ let lastRefillAt = 0;
 const DEFAULT_QUESTION = { video: "このまま続けて見たい？", thumbnail: "どっちを押したくなる？" } as const;
 
 export const shortTestService = {
-  async getFeed(lineUserId: string): Promise<{ cards: ShortFeedCard[]; todayCount: number; todayPaid: number; dailyCap: number; minWatchMs: number }> {
+  async getFeed(
+    lineUserId: string,
+    shopId: string | null = null
+  ): Promise<{ cards: ShortFeedCard[]; todayCount: number; todayPaid: number; dailyCap: number; minWatchMs: number; shop: ShopProgress | null }> {
     const today = jstDateString();
     const since = jstMidnightIso(today);
     await this.refillIfDue();
     const tests = await shortTestRepository.listActive();
     const testIds = tests.map((t) => t.id);
-    const [items, profile, userRatings, todayCount, countRows] = await Promise.all([
+    const [items, profile, userRatings, todayCount, countRows, memberships] = await Promise.all([
       shortTestRepository.listItems(testIds),
       shortTestRepository.getProfile(lineUserId),
       shortTestRepository.listUserRatings(lineUserId, testIds),
       shortTestRepository.countUserRatingsSince(lineUserId, since),
       shortTestRepository.listCountRows(testIds),
+      shortShopRepository.listMemberships(lineUserId),
     ]);
     const itemCounts = countInTarget(tests, countRows);
     const todayPaid = countTodayPaid(tests, userRatings, since);
+    const shopIds = new Set(memberships.map((m) => m.shop_id));
+    const shopNames = new Map((await shortShopRepository.listByIds([...shopIds])).map((s) => [s.id, s]));
 
-    const cards = buildFeed({ tests, items, userRatings, itemCounts, profile, todayJst: today, todayCount, todayPaid, rng: Math.random });
+    const cards = buildFeed({ tests, items, userRatings, itemCounts, profile, todayJst: today, todayCount, todayPaid, rng: Math.random, shopIds });
     const testById = new Map(tests.map((t) => [t.id, t]));
     const itemById = new Map(items.map((i) => [i.id, i]));
     const view = (i: ShortTestItem) => ({ id: i.id, mediaUrl: i.media_url, posterUrl: i.poster_url, durationSec: i.duration_sec });
@@ -86,10 +109,24 @@ export const shortTestService = {
         question: t.question_text?.trim() || DEFAULT_QUESTION[t.kind],
         isRepeat: c.type === "video" ? c.isRepeat : false,
         rewardPoints: c.paid ? t.reward_points : 0,
+        shopName: t.shop_id && shopIds.has(t.shop_id) ? (shopNames.get(t.shop_id)?.name ?? null) : null,
         items: its.map(view),
       });
     }
-    return { cards: out, todayCount, todayPaid, dailyCap: SHORT_DAILY_CAP, minWatchMs: SHORT_MIN_WATCH_MS };
+
+    let shop: ShopProgress | null = null;
+    const mine = shopId ? memberships.find((m) => m.shop_id === shopId) : undefined;
+    const s = shopId ? shopNames.get(shopId) : undefined;
+    if (mine && s) {
+      const shopTests = tests.filter((t) => t.shop_id === s.id);
+      shop = {
+        name: s.name,
+        reward: s.reward,
+        left: shopUnitsLeft(shopTests, items, userRatings),
+        rewardedAt: mine.rewarded_at,
+      };
+    }
+    return { cards: out, todayCount, todayPaid, dailyCap: SHORT_DAILY_CAP, minWatchMs: SHORT_MIN_WATCH_MS, shop };
   },
 
   /**
@@ -175,7 +212,7 @@ export const shortTestService = {
   async rate(
     lineUserId: string,
     input: { testId: string; itemId: string; otherItemId: string | null; verdict: string; watchMs: number | null; isRepeat: boolean }
-  ): Promise<{ pointsAwarded: number; todayCount: number; todayPaid: number }> {
+  ): Promise<{ pointsAwarded: number; todayCount: number; todayPaid: number; reward: RewardShown | null }> {
     const today = jstDateString();
     const since = jstMidnightIso(today);
     const test = await shortTestRepository.getById(input.testId).catch(() => null);
@@ -189,6 +226,8 @@ export const shortTestService = {
     const activeTests = await shortTestRepository.listActive();
     const allMine = await shortTestRepository.listUserRatings(lineUserId, activeTests.map((t) => t.id));
     const todayPaid = countTodayPaid(activeTests, allMine, since);
+    const memberships = await shortShopRepository.listMemberships(lineUserId);
+    const shopIds = new Set(memberships.map((m) => m.shop_id));
 
     const check = checkRating({
       test,
@@ -203,9 +242,12 @@ export const shortTestService = {
       todayJst: today,
       todayCount,
       todayPaid,
+      shopIds,
     });
     if (!check.ok) throw new HttpError(check.status, check.message);
     if (!test) throw new HttpError(404, "このテストは終わりました。");
+    // 評価は user_profiles への FK。お店のリンクから来たばかりの人（プロフィール未入力）でも落ちないように
+    await shortTestRepository.ensureProfileRow(lineUserId);
 
     const saved = await shortTestRepository.insertRating({
       test_id: test.id,
@@ -219,6 +261,7 @@ export const shortTestService = {
       gender: profile.gender,
       age: ageOn(profile.birth_date, today),
       prefecture: profile.prefecture,
+      via_shop: check.viaShop,
     });
 
     let pointsAwarded = 0;
@@ -236,6 +279,21 @@ export const shortTestService = {
       pointsAwarded = test.reward_points;
     }
     await userRankService.syncRank(lineUserId);
-    return { pointsAwarded, todayCount: todayCount + 1, todayPaid: todayPaid + (check.paid ? 1 : 0) };
+
+    // お店の質問を全部答えたら、そのお店のお礼を出す（最初の 1 回の日時を残す）
+    let reward: RewardShown | null = null;
+    if (check.viaShop && test.shop_id) {
+      const shopTests = activeTests.filter((t) => t.shop_id === test.shop_id);
+      const shopItems = await shortTestRepository.listItems(shopTests.map((t) => t.id));
+      const done = [...allMine.filter((r) => r.test_id !== test.id), ...userRatings, { test_id: test.id, pair_key: check.pairKey, is_repeat: input.isRepeat }];
+      if (shopUnitsLeft(shopTests, shopItems, done) === 0) {
+        const [shop] = await shortShopRepository.listByIds([test.shop_id]);
+        const marked = await shortShopRepository.markRewarded(test.shop_id, lineUserId);
+        const member = marked ? null : await shortShopRepository.getMembership(test.shop_id, lineUserId);
+        const at = marked ?? member?.rewarded_at ?? null;
+        if (shop && at) reward = { shopName: shop.name, reward: shop.reward, rewardedAt: at };
+      }
+    }
+    return { pointsAwarded, todayCount: todayCount + 1, todayPaid: todayPaid + (check.paid ? 1 : 0), reward };
   },
 };
