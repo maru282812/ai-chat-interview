@@ -7,8 +7,9 @@ import {
   checkRating,
   countInTarget,
   countTodayPaid,
+  parseTarget,
+  planRefill,
   SHORT_DAILY_CAP,
-  SHORT_DAILY_TOTAL_CAP,
   SHORT_MIN_WATCH_MS,
 } from "../lib/shortTest";
 import { shortTestRepository, type ShortTestItem } from "../repositories/shortTestRepository";
@@ -33,12 +34,28 @@ function jstMidnightIso(today: string): string {
   return new Date(`${today}T00:00:00+09:00`).toISOString();
 }
 
+export interface IntakeInput {
+  source: string;
+  sourceRef: string;
+  title?: string;
+  kind?: string;
+  medium?: string;
+  question?: string;
+  target?: unknown;
+  goalPerItem?: unknown;
+  note?: string;
+  items?: Array<{ label?: string; url?: string; durationSec?: unknown }>;
+}
+
+let lastRefillAt = 0;
+
 const DEFAULT_QUESTION = { video: "このまま続けて見たい？", thumbnail: "どっちを押したくなる？" } as const;
 
 export const shortTestService = {
-  async getFeed(lineUserId: string): Promise<{ cards: ShortFeedCard[]; todayCount: number; todayPaid: number; dailyCap: number; dailyTotalCap: number; minWatchMs: number }> {
+  async getFeed(lineUserId: string): Promise<{ cards: ShortFeedCard[]; todayCount: number; todayPaid: number; dailyCap: number; minWatchMs: number }> {
     const today = jstDateString();
     const since = jstMidnightIso(today);
+    await this.refillIfDue();
     const tests = await shortTestRepository.listActive();
     const testIds = tests.map((t) => t.id);
     const [items, profile, userRatings, todayCount, countRows] = await Promise.all([
@@ -72,7 +89,79 @@ export const shortTestService = {
         items: its.map(view),
       });
     }
-    return { cards: out, todayCount, todayPaid, dailyCap: SHORT_DAILY_CAP, dailyTotalCap: SHORT_DAILY_TOTAL_CAP, minWatchMs: SHORT_MIN_WATCH_MS };
+    return { cards: out, todayCount, todayPaid, dailyCap: SHORT_DAILY_CAP, minWatchMs: SHORT_MIN_WATCH_MS };
+  },
+
+  /**
+   * 補充: 目標に届いたテストを終わりにし、目標に届いていない出しているテストが少なくなったら
+   * 控え（queued）を古い順に出す。回答者の画面を開くたび・管理画面を開くたびに呼ぶが、1 分に 1 回まで。
+   */
+  async refillIfDue(force = false): Promise<{ closed: string[]; promoted: string[] }> {
+    const now = Date.now();
+    if (!force && now - lastRefillAt < 60_000) return { closed: [], promoted: [] };
+    lastRefillAt = now;
+    const tests = await shortTestRepository.listByStatus(["active", "queued"]);
+    if (tests.length === 0) return { closed: [], promoted: [] };
+    const ids = tests.map((t) => t.id);
+    const [items, rows] = await Promise.all([shortTestRepository.listItems(ids), shortTestRepository.listCountRows(ids)]);
+    const plan = planRefill(tests, items, countInTarget(tests, rows));
+    await shortTestRepository.setStatusMany(plan.close, "closed", "active");
+    await shortTestRepository.setStatusMany(plan.promote, "active", "queued");
+    return { closed: plan.close, promoted: plan.promote };
+  },
+
+  /**
+   * 補充の受け口（POST /api/short-tests/intake）。動画づくり（resto-sns studio）などが、
+   * 広告の候補になる自前の動画を控えとして入れる。ファイルはこちらの Storage に写してから使う
+   * （元の URL は期限つきでよい）。同じ source + sourceRef は二重に入れない。
+   */
+  async intake(input: IntakeInput): Promise<{ id: string; duplicate: boolean }> {
+    const source = input.source.trim().slice(0, 40);
+    const sourceRef = input.sourceRef.trim().slice(0, 200);
+    if (!/^[a-z0-9_-]{2,40}$/.test(source) || !sourceRef) throw new HttpError(400, "source と sourceRef が要ります。");
+    const kind = input.kind === "thumbnail" ? "thumbnail" : "video";
+    const items = (input.items ?? []).slice(0, 8);
+    if (items.length < (kind === "thumbnail" ? 2 : 1)) throw new HttpError(400, "候補が足りません。");
+    const existing = await shortTestRepository.findBySource(source, sourceRef);
+    if (existing) return { id: existing.id, duplicate: true };
+
+    const copied: Array<{ label: string; media_url: string; duration_sec: number | null }> = [];
+    const stamp = `${source}/${Date.now()}`;
+    for (const [i, it] of items.entries()) {
+      const url = String(it.url ?? "");
+      if (!url.startsWith("https://")) throw new HttpError(400, "候補の URL は https にしてください。");
+      const res = await fetch(url);
+      if (!res.ok) throw new HttpError(502, `候補 ${i + 1} を取れませんでした（${res.status}）。`);
+      const type = res.headers.get("content-type") ?? "";
+      const ok = kind === "video" ? /^video\/(mp4|quicktime|webm)/.test(type) : /^image\/(jpeg|png|webp)/.test(type);
+      if (!ok) throw new HttpError(400, `候補 ${i + 1} の形式が違います（${type || "不明"}）。`);
+      const buf = await res.arrayBuffer();
+      if (buf.byteLength > 100 * 1024 * 1024) throw new HttpError(400, `候補 ${i + 1} が大きすぎます。`);
+      const ext = type.includes("webm") ? "webm" : type.includes("quicktime") ? "mov" : type.includes("png") ? "png" : type.includes("webp") ? "webp" : kind === "video" ? "mp4" : "jpg";
+      const publicUrl = await shortTestRepository.uploadFile(`${stamp}-${i + 1}.${ext}`, buf, type.split(";")[0] ?? type);
+      const dur = Number(it.durationSec);
+      copied.push({ label: String(it.label ?? `候補 ${i + 1}`).slice(0, 40), media_url: publicUrl, duration_sec: Number.isFinite(dur) && dur > 0 ? Math.min(600, dur) : null });
+    }
+
+    const goal = Math.round(Number(input.goalPerItem));
+    const test = await shortTestRepository.create({
+      title: String(input.title ?? "").trim().slice(0, 80) || "補充の候補",
+      kind,
+      medium: (["instagram", "youtube", "tiktok", "other"] as const).find((m) => m === input.medium) ?? "instagram",
+      question_text: input.question ? String(input.question).slice(0, 60) : null,
+      target: parseTarget((input.target ?? {}) as Record<string, unknown>),
+      goal_per_item: Number.isFinite(goal) && goal >= 1 ? Math.min(5000, goal) : 100,
+      reward_points: 1,
+      status: "queued",
+      note: input.note ? String(input.note).slice(0, 500) : null,
+      source,
+      source_ref: sourceRef,
+    });
+    for (const [i, c] of copied.entries()) {
+      await shortTestRepository.addItem({ test_id: test.id, label: c.label, media_url: c.media_url, poster_url: null, duration_sec: c.duration_sec, sort_order: i });
+    }
+    lastRefillAt = 0;
+    return { id: test.id, duplicate: false };
   },
 
   /** 今出せるカードがあるか（案件一覧の入口を出すかどうか）。 */

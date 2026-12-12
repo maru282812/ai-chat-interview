@@ -28,6 +28,8 @@ export interface ShortTest {
   status: ShortTestStatus;
   client_id: string | null;
   note: string | null;
+  source: string;
+  source_ref: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -55,6 +57,35 @@ export const shortTestRepository = {
     const { data, error } = await supabase.from("short_tests").select("*").eq("status", "active");
     throwIfError(error);
     return (data ?? []) as ShortTest[];
+  },
+
+  async listByStatus(statuses: ShortTestStatus[]): Promise<ShortTest[]> {
+    const { data, error } = await supabase.from("short_tests").select("*").in("status", statuses);
+    throwIfError(error);
+    return (data ?? []) as ShortTest[];
+  },
+
+  async findBySource(source: string, sourceRef: string): Promise<ShortTest | null> {
+    const { data, error } = await supabase
+      .from("short_tests").select("*").eq("source", source).eq("source_ref", sourceRef).maybeSingle();
+    throwIfError(error);
+    return (data as ShortTest | null) ?? null;
+  },
+
+  async setStatusMany(ids: string[], status: ShortTestStatus, onlyFrom: ShortTestStatus): Promise<void> {
+    if (ids.length === 0) return;
+    const { error } = await supabase
+      .from("short_tests")
+      .update({ status, updated_at: new Date().toISOString() })
+      .in("id", ids)
+      .eq("status", onlyFrom);
+    throwIfError(error);
+  },
+
+  async uploadFile(path: string, body: ArrayBuffer, contentType: string): Promise<string> {
+    const { error } = await supabase.storage.from(SHORT_BUCKET).upload(path, body, { contentType, upsert: false });
+    throwIfError(error);
+    return supabase.storage.from(SHORT_BUCKET).getPublicUrl(path).data.publicUrl;
   },
 
   async getById(id: string): Promise<ShortTest> {

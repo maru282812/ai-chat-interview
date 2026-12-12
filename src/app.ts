@@ -5,6 +5,7 @@ import { adminActionLog } from "./middleware/adminActionLog";
 import { adminCsrfMiddleware } from "./middleware/adminCsrf";
 import { adminLocals } from "./middleware/adminLocals";
 import { perfTiming } from "./middleware/perfTiming";
+import { shortTestController } from "./controllers/shortTestController";
 import { asyncHandler, errorHandler } from "./lib/http";
 import { adminRoutes } from "./routes/adminRoutes";
 import { liffRoutes } from "./routes/liffRoutes";
@@ -170,6 +171,8 @@ export function createApp() {
 
   app.use("/webhooks", webhookRoutes);
   app.use("/api/cron", cronRoutes);
+  // ショート評価の補充（動画づくりなどが控えの候補を入れる）。鍵は SHORT_INTAKE_TOKEN。docs/spec-short-tests.md
+  app.post("/api/short-tests/intake", asyncHandler(shortTestController.intake));
   app.use("/api/mental", mentalProxyRoutes);
   // 調査票プレビュー（読み取り専用・HTML を返す）。
   // **partnerRoutes より先に置く**。partnerRoutes はルータ全体に JSON 前提の

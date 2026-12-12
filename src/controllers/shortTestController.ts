@@ -8,13 +8,14 @@ import {
   GENDER_LABELS,
   MEDIUM_LABELS,
   parseTarget,
+  SHORT_MIN_OPEN,
   type ShortTestKind,
   type ShortTestMedium,
   type ShortTestStatus,
 } from "../lib/shortTest";
 import { shortTestRepository } from "../repositories/shortTestRepository";
 import { liffAuthService } from "../services/liffAuthService";
-import { shortTestService } from "../services/shortTestService";
+import { type IntakeInput, shortTestService } from "../services/shortTestService";
 
 /**
  * ショート評価（動画・サムネの判定）のコントローラ。docs/spec-short-tests.md。
@@ -40,8 +41,8 @@ function uuidOr404(value: unknown, message = "見つかりません。"): string
 
 const KINDS: ShortTestKind[] = ["video", "thumbnail"];
 const MEDIUMS: ShortTestMedium[] = ["instagram", "youtube", "tiktok", "other"];
-const STATUSES: ShortTestStatus[] = ["draft", "active", "paused", "closed"];
-const STATUS_LABELS: Record<ShortTestStatus, string> = { draft: "下書き", active: "出している", paused: "止めている", closed: "終わり" };
+const STATUSES: ShortTestStatus[] = ["draft", "queued", "active", "paused", "closed"];
+const STATUS_LABELS: Record<ShortTestStatus, string> = { draft: "下書き", queued: "控え", active: "出している", paused: "止めている", closed: "終わり" };
 
 export const PREFECTURES = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県",
@@ -128,7 +129,24 @@ export const shortTestController = {
 
   // ── 管理画面 ──────────────────────────────────────────────
 
+  /** 補充の受け口。Authorization: Bearer SHORT_INTAKE_TOKEN。 */
+  async intake(req: Request, res: Response): Promise<void> {
+    const token = env.SHORT_INTAKE_TOKEN;
+    if (!token) {
+      res.status(503).json({ ok: false, error: "SHORT_INTAKE_TOKEN is not configured" });
+      return;
+    }
+    if (req.headers.authorization !== `Bearer ${token}`) {
+      res.status(401).json({ ok: false, error: "unauthorized" });
+      return;
+    }
+    const body = (req.body ?? {}) as IntakeInput;
+    const out = await shortTestService.intake(body);
+    res.status(out.duplicate ? 200 : 201).json({ ok: true, ...out });
+  },
+
   async adminIndex(_req: Request, res: Response): Promise<void> {
+    await shortTestService.refillIfDue(true);
     const tests = await shortTestRepository.list();
     const items = await shortTestRepository.listItems(tests.map((t) => t.id));
     const counts = countInTarget(tests, await shortTestRepository.listCountRows(tests.map((t) => t.id)));
@@ -138,9 +156,14 @@ export const shortTestController = {
       const goal = its.length * t.goal_per_item;
       return { ...t, itemCount: its.length, got, goal };
     });
+    const openCount = rows.filter((r) => r.status === "active" && r.got < r.goal).length;
+    const queuedCount = rows.filter((r) => r.status === "queued").length;
     res.render("admin/short-tests/index", {
       title: "ショート評価",
       rows,
+      openCount,
+      queuedCount,
+      SHORT_MIN_OPEN,
       MEDIUM_LABELS,
       STATUS_LABELS,
     });
@@ -197,11 +220,11 @@ export const shortTestController = {
     const id = uuidOr404(req.params.id);
     const next = str(req.params.status) as ShortTestStatus;
     if (!STATUSES.includes(next)) throw new HttpError(400, "状態が不正です。");
-    if (next === "active") {
+    if (next === "active" || next === "queued") {
       const test = await shortTestRepository.getById(id);
       const items = await shortTestRepository.listItems([id]);
       const need = test.kind === "thumbnail" ? 2 : 1;
-      if (items.length < need) throw new HttpError(400, `候補を ${need} つ以上入れてから出してください。`);
+      if (items.length < need) throw new HttpError(400, `候補を ${need} つ以上入れてからにしてください。`);
     }
     await shortTestRepository.update(id, { status: next });
     res.redirect(`/admin/short-tests/${id}`);
