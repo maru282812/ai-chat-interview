@@ -402,6 +402,39 @@ export const ADMIN_SCREENS: AdminScreenEntry[] = [
     related: ["pool-question-new", "pool-questions-bulk", "quality-scoring-index"]
   },
   {
+    key: "short-tests-index",
+    path: "/admin/short-tests",
+    label: "ショート評価",
+    group: "調査",
+    nav: true,
+    description: "自前の動画・サムネの候補を、見てほしい人（性別・年齢・地域）の回答者に縦スワイプで判定してもらう。1 評価 1pt。結果は続けて見たい率・選ばれた率で並ぶ。",
+    settings: ["テストの作成", "候補の動画・画像", "見てほしい人", "1 候補あたりの目標数", "出す・止める"],
+    synonyms: ["動画評価", "リール評価", "サムネ評価", "ショート", "shorts"],
+    related: ["short-test-new", "short-test-detail"]
+  },
+  {
+    key: "short-test-new",
+    path: "/admin/short-tests/new",
+    label: "ショート評価を作る",
+    group: "調査",
+    nav: false,
+    description: "ショート評価のテストを 1 件作る（動画かサムネか・媒体・見てほしい人・目標数・ポイント）。",
+    settings: ["名前", "動画 / サムネ", "媒体", "見てほしい人", "目標数", "ポイント"],
+    synonyms: ["動画評価を作る", "サムネ評価を作る"],
+    related: ["short-tests-index"]
+  },
+  {
+    key: "short-test-detail",
+    path: "/admin/short-tests/:id",
+    label: "ショート評価の候補と結果",
+    group: "調査",
+    nav: false,
+    description: "テスト 1 件の候補（動画・画像の上げ込み）、出す・止める、結果（続けて見たい率・年代別・性別・外した評価の数）を見る。",
+    settings: ["候補の追加・削除", "出す・止める・終わり", "見てほしい人の変更"],
+    synonyms: ["動画評価の結果", "サムネ評価の結果"],
+    related: ["short-tests-index"]
+  },
+  {
     key: "pool-question-new",
     path: "/admin/pool-questions/new",
     label: "ついでスワイプ設問の新規作成",

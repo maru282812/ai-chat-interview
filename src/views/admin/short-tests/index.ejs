@@ -1,0 +1,42 @@
+<%- include("../../partials/header", { title }) %>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;flex-wrap:wrap">
+  <h2>ショート評価</h2>
+  <a href="/admin/short-tests/new" class="btn">＋ 作る</a>
+</div>
+
+<details class="card" style="margin-bottom:1rem">
+  <summary style="cursor:pointer;font-weight:700">? これは何</summary>
+  <p style="font-size:13px;margin-top:8px;line-height:1.8">
+    自前の動画・サムネの候補を、見てほしい人（性別・年齢・地域）の回答者に縦スワイプで判定してもらう。1 評価 1pt。<br>
+    見せてよいのは<b>こちらに権利がある動画・画像だけ</b>（他人の YouTube などは報酬付きで見せられない）。<br>
+    回答者の入口は LIFF の <code>/liff/shorts</code>（案件一覧の上にも出る）。
+  </p>
+</details>
+
+<% if (rows.length === 0) { %>
+  <div class="card"><p>まだありません。「＋ 作る」から始めてください。</p></div>
+<% } else { %>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>名前</th><th>種類</th><th>媒体</th><th>候補</th><th>集まり</th><th>状態</th></tr></thead>
+      <tbody>
+        <% for (const t of rows) { const pct = t.goal > 0 ? Math.min(100, Math.round(t.got / t.goal * 100)) : 0; %>
+          <tr>
+            <td><a href="/admin/short-tests/<%= t.id %>"><%= t.title %></a></td>
+            <td><%= t.kind === "video" ? "動画" : "サムネ" %></td>
+            <td><%= MEDIUM_LABELS[t.medium] %></td>
+            <td><%= t.itemCount %></td>
+            <td style="min-width:140px">
+              <div style="height:8px;background:#eee;border-radius:4px;overflow:hidden"><div style="height:100%;width:<%= pct %>%;background:#2c6be0"></div></div>
+              <span style="font-size:12px;color:#666"><%= t.got %> / <%= t.goal %></span>
+            </td>
+            <td><span class="badge <%= t.status === 'active' ? 'badge-green' : t.status === 'paused' ? 'badge-yellow' : t.status === 'closed' ? 'badge-gray' : '' %>"><%= STATUS_LABELS[t.status] %></span></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include("../../partials/footer") %>

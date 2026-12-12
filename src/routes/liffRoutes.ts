@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { liffController } from "../controllers/liffController";
 import { missionController } from "../controllers/missionController";
+import { shortTestController } from "../controllers/shortTestController";
 import { asyncHandler } from "../lib/http";
 import { liffStatePath, parseLiffStateQuery } from "../lib/liffState";
 import { logger } from "../lib/logger";
@@ -226,6 +227,12 @@ liffRoutes.post("/daily-survey/:surveyId/answer", asyncHandler(liffController.su
 liffRoutes.get("/pool-questions-today", asyncHandler(liffController.getTodayPoolQuestions));
 liffRoutes.post("/pool-questions/:questionId/answer", asyncHandler(liffController.submitPoolQuestionAnswer));
 liffRoutes.post("/pool-questions/:questionId/skip", asyncHandler(liffController.skipPoolQuestion));
+
+// ショート評価（動画・サムネの判定）。縦スワイプで 1 本 1pt。docs/spec-short-tests.md
+liffRoutes.get("/shorts", asyncHandler(shortTestController.liffPage));
+liffRoutes.get("/shorts-data", asyncHandler(shortTestController.feed));
+liffRoutes.get("/shorts-available", asyncHandler(shortTestController.available));
+liffRoutes.post("/shorts/rate", asyncHandler(shortTestController.rate));
 
 // 店舗専用アンケート流入（専用URL / QR）
 liffRoutes.get("/store", asyncHandler(liffController.storeEntryPage));

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { adminAuthController } from "../controllers/adminAuthController";
 import { adminController } from "../controllers/adminController";
 import { missionController } from "../controllers/missionController";
+import { shortTestController } from "../controllers/shortTestController";
 import { testOperatorController } from "../controllers/testOperatorController";
 import { asyncHandler } from "../lib/http";
 
@@ -340,6 +341,18 @@ adminRoutes.get("/pool-questions/:id/edit", asyncHandler(adminController.editPoo
 adminRoutes.post("/pool-questions/:id/status/:action", asyncHandler(adminController.updatePoolQuestionStatus));
 adminRoutes.post("/pool-questions/:id/delete", asyncHandler(adminController.deletePoolQuestion));
 adminRoutes.post("/pool-questions/:id", asyncHandler(adminController.updatePoolQuestion));
+
+// ショート評価（動画・サムネの判定）。docs/spec-short-tests.md
+adminRoutes.get("/short-tests", asyncHandler(shortTestController.adminIndex));
+adminRoutes.get("/short-tests/new", asyncHandler(shortTestController.adminNew));
+adminRoutes.post("/short-tests", asyncHandler(shortTestController.adminCreate));
+adminRoutes.get("/short-tests/:id", asyncHandler(shortTestController.adminDetail));
+adminRoutes.post("/short-tests/:id", asyncHandler(shortTestController.adminUpdate));
+adminRoutes.post("/short-tests/:id/status/:status", asyncHandler(shortTestController.adminStatus));
+adminRoutes.post("/short-tests/:id/delete", asyncHandler(shortTestController.adminDelete));
+adminRoutes.post("/short-tests/:id/items", asyncHandler(shortTestController.adminAddItem));
+adminRoutes.post("/short-tests/:id/items/:itemId/delete", asyncHandler(shortTestController.adminRemoveItem));
+adminRoutes.post("/short-tests/:id/upload-url", asyncHandler(shortTestController.adminUploadUrl));
 
 // AI 不足属性自動判定 API
 adminRoutes.get("/api/missing-attributes/coverage", asyncHandler(adminController.apiMissingAttributeCoverage));

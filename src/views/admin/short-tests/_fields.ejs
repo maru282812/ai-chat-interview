@@ -1,0 +1,60 @@
+<% const v = test || { kind: "video", medium: "instagram", target: {}, goal_per_item: 100, reward_points: 1 };
+   const tg = v.target || {};
+   const has = (arr, x) => Array.isArray(arr) && arr.includes(x);
+   const locked = test && test.status !== "draft"; %>
+<div class="form-group">
+  <label>名前（回答者には見えない）</label>
+  <input type="text" name="title" value="<%= v.title || '' %>" required maxlength="120" style="width:100%">
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+  <div class="form-group">
+    <label>判定するもの</label>
+    <select name="kind" <%= locked ? 'disabled' : '' %>>
+      <option value="video" <%= v.kind === 'video' ? 'selected' : '' %>>動画（続けて見たい / 飛ばす）</option>
+      <option value="thumbnail" <%= v.kind === 'thumbnail' ? 'selected' : '' %>>サムネ（2 枚から選ぶ）</option>
+    </select>
+    <% if (locked) { %><input type="hidden" name="kind" value="<%= v.kind %>"><% } %>
+  </div>
+  <div class="form-group">
+    <label>どこに出す動画か</label>
+    <select name="medium">
+      <% for (const [k, l] of Object.entries(MEDIUM_LABELS)) { %>
+        <option value="<%= k %>" <%= v.medium === k ? 'selected' : '' %>><%= l %></option>
+      <% } %>
+    </select>
+  </div>
+</div>
+<div class="form-group">
+  <label>回答者への問い（空なら「このまま続けて見たい？」/「どっちを押したくなる？」）</label>
+  <input type="text" name="question_text" value="<%= v.question_text || '' %>" maxlength="60" style="width:100%">
+</div>
+<fieldset class="form-group" style="border:1px solid #ddd;border-radius:8px;padding:10px 12px">
+  <legend style="padding:0 4px">見てほしい人（空ならしぼらない）</legend>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px">
+    <% for (const [k, l] of Object.entries(GENDER_LABELS)) { if (k === 'prefer_not_to_say') continue; %>
+      <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" name="genders" value="<%= k %>" <%= has(tg.genders, k) ? 'checked' : '' %>><%= l %></label>
+    <% } %>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+    年齢 <input type="number" name="age_min" min="0" max="120" value="<%= tg.age_min ?? '' %>" style="width:80px"> 〜
+    <input type="number" name="age_max" min="0" max="120" value="<%= tg.age_max ?? '' %>" style="width:80px"> 歳
+  </div>
+  <label style="font-size:13px">都道府県（Ctrl / ⌘ で複数）</label>
+  <select name="prefectures" multiple size="5" style="width:100%;max-width:280px">
+    <% for (const p of PREFECTURES) { %><option value="<%= p %>" <%= has(tg.prefectures, p) ? 'selected' : '' %>><%= p %></option><% } %>
+  </select>
+</fieldset>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+  <div class="form-group">
+    <label>1 候補あたり集める数</label>
+    <input type="number" name="goal_per_item" min="1" max="5000" value="<%= v.goal_per_item %>" style="width:120px">
+  </div>
+  <div class="form-group">
+    <label>1 評価のポイント（0〜3）</label>
+    <input type="number" name="reward_points" min="0" max="3" value="<%= v.reward_points %>" style="width:120px">
+  </div>
+</div>
+<div class="form-group">
+  <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>
+  <textarea name="note" rows="2" style="width:100%"><%= v.note || '' %></textarea>
+</div>

@@ -1,0 +1,13 @@
+<%- include("../../partials/header", { title }) %>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+  <h2>ショート評価を作る</h2>
+  <a href="/admin/short-tests" class="btn-secondary">← 一覧</a>
+</div>
+
+<form method="POST" action="/admin/short-tests" class="card">
+  <%- include("_fields", { test, MEDIUM_LABELS, GENDER_LABELS, PREFECTURES }) %>
+  <button type="submit" class="btn">作って候補を入れる</button>
+</form>
+
+<%- include("../../partials/footer") %>

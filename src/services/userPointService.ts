@@ -12,7 +12,7 @@ export interface AwardPointsInput {
   transactionType: UserPointTransactionType;
   points: number;
   reason: string;
-  referenceType?: "daily_survey_answer" | "project_assignment" | "campaign" | "session" | "manual" | "exchange_request" | "pool_question_answer";
+  referenceType?: "daily_survey_answer" | "project_assignment" | "campaign" | "session" | "manual" | "exchange_request" | "pool_question_answer" | "short_test_rating";
   referenceId?: string;
   idempotencyKey?: string;
   /**

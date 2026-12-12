@@ -4,7 +4,7 @@
 // テンプレート本文は EJS が生成した JS をそのまま埋めているため、
 // tsconfig の strict / noUncheckedIndexedAccess は満たせない（満たす必要もない）。
 // 型検査は呼び出し側（src/lib/compiledViews.ts）の CompiledTemplate 型で担保する。
-// 生成元: src/views/**/*.ejs（115 ファイル）
+// 生成元: src/views/**/*.ejs（120 ファイル）
 /* eslint-disable */
 // biome-ignore-all
 
@@ -6384,7 +6384,7 @@ function encode_char(c) {
   function __append(s) { if (s !== undefined && s !== null) __output += s }
     ; __append("﻿")
     ; __append( include("../../partials/header", { title }) )
-    ; __append("\n")
+    ; __append("\r\n")
     ; 
   const form = projectForm || {};
   const aiState = aiStateDisplay || form.ai_state_summary || {};
@@ -6415,78 +6415,78 @@ function encode_char(c) {
   const safeTemplateWarnings = typeof templateWarnings !== "undefined" ? templateWarnings : [];
   const safePromptKeyDefs = typeof promptKeyDefs !== "undefined" ? promptKeyDefs : [];
 
-    ; __append("\n\n<style>\n  .editor-section {\n    border: 1px solid #d8e3e0;\n    border-radius: 14px;\n    padding: 18px;\n    background: #f8fbfa;\n  }\n  .editor-section h2,\n  .editor-section h3 {\n    margin: 0 0 10px;\n  }\n  .helper-text {\n    margin: 0;\n    font-size: 12px;\n    color: #60726f;\n  }\n  .summary-toggle {\n    cursor: pointer;\n    font-weight: 600;\n  }\n  .preview-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n    gap: 12px;\n  }\n  .preview-card {\n    border: 1px solid #d8e3e0;\n    border-radius: 12px;\n    padding: 12px;\n    background: #fff;\n  }\n  .slot-list {\n    display: grid;\n    gap: 8px;\n  }\n  .slot-item {\n    border: 1px solid #d8e3e0;\n    border-radius: 10px;\n    padding: 10px;\n    background: #fff;\n  }\n  .sc-cond-block {\n    border: 1px solid #e0e8e4;\n    border-radius: 8px;\n    padding: 10px 12px;\n    margin-bottom: 6px;\n    background: #fff;\n  }\n  .sc-cond-label {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-weight: 500;\n    cursor: pointer;\n    margin: 0;\n  }\n  .sc-cond-fields {\n    margin-top: 8px;\n    padding-left: 24px;\n  }\n  .sc-cond-checks {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px 16px;\n  }\n  .sc-cond-checks label {\n    display: flex;\n    align-items: center;\n    gap: 4px;\n    margin: 0;\n    font-weight: normal;\n  }\n  .sc-pref-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));\n    gap: 4px;\n    max-height: 200px;\n    overflow-y: auto;\n    border: 1px solid #d8e3e0;\n    border-radius: 6px;\n    padding: 8px;\n    background: #f8fbfa;\n  }\n  .sc-pref-grid label {\n    display: flex;\n    align-items: center;\n    gap: 4px;\n    font-size: 12px;\n    white-space: nowrap;\n    font-weight: normal;\n    margin: 0;\n  }\n</style>\n\n")
+    ; __append("\r\n\r\n<style>\r\n  .editor-section {\r\n    border: 1px solid #d8e3e0;\r\n    border-radius: 14px;\r\n    padding: 18px;\r\n    background: #f8fbfa;\r\n  }\r\n  .editor-section h2,\r\n  .editor-section h3 {\r\n    margin: 0 0 10px;\r\n  }\r\n  .helper-text {\r\n    margin: 0;\r\n    font-size: 12px;\r\n    color: #60726f;\r\n  }\r\n  .summary-toggle {\r\n    cursor: pointer;\r\n    font-weight: 600;\r\n  }\r\n  .preview-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\r\n    gap: 12px;\r\n  }\r\n  .preview-card {\r\n    border: 1px solid #d8e3e0;\r\n    border-radius: 12px;\r\n    padding: 12px;\r\n    background: #fff;\r\n  }\r\n  .slot-list {\r\n    display: grid;\r\n    gap: 8px;\r\n  }\r\n  .slot-item {\r\n    border: 1px solid #d8e3e0;\r\n    border-radius: 10px;\r\n    padding: 10px;\r\n    background: #fff;\r\n  }\r\n  .sc-cond-block {\r\n    border: 1px solid #e0e8e4;\r\n    border-radius: 8px;\r\n    padding: 10px 12px;\r\n    margin-bottom: 6px;\r\n    background: #fff;\r\n  }\r\n  .sc-cond-label {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    font-weight: 500;\r\n    cursor: pointer;\r\n    margin: 0;\r\n  }\r\n  .sc-cond-fields {\r\n    margin-top: 8px;\r\n    padding-left: 24px;\r\n  }\r\n  .sc-cond-checks {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    gap: 6px 16px;\r\n  }\r\n  .sc-cond-checks label {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    margin: 0;\r\n    font-weight: normal;\r\n  }\r\n  .sc-pref-grid {\r\n    display: grid;\r\n    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));\r\n    gap: 4px;\r\n    max-height: 200px;\r\n    overflow-y: auto;\r\n    border: 1px solid #d8e3e0;\r\n    border-radius: 6px;\r\n    padding: 8px;\r\n    background: #f8fbfa;\r\n  }\r\n  .sc-pref-grid label {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 4px;\r\n    font-size: 12px;\r\n    white-space: nowrap;\r\n    font-weight: normal;\r\n    margin: 0;\r\n  }\r\n</style>\r\n\r\n")
     ; __append( include("../../partials/partner-store-warning", { project }) )
-    ; __append("\n\n")
+    ; __append("\r\n\r\n")
     ;  if (project && project.id && typeof distribution !== 'undefined' && distribution) { 
-    ; __append("\n  <details class=\"card\" id=\"distribution-qr\">\n    <summary style=\"cursor:pointer;font-weight:bold\">配布用URL / QRコード</summary>\n    ")
+    ; __append("\r\n  <details class=\"card\" id=\"distribution-qr\">\r\n    <summary style=\"cursor:pointer;font-weight:bold\">配布用URL / QRコード</summary>\r\n    ")
     ;  if (distribution.url) { 
-    ; __append("\n      <div style=\"display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px\">\n        <img alt=\"配布用QRコード\" class=\"qr-img\" data-src=\"/admin/projects/")
+    ; __append("\r\n      <div style=\"display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:10px\">\r\n        <img alt=\"配布用QRコード\" class=\"qr-img\" data-src=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
-    ; __append("/qr.svg?size=180\"\n             width=\"180\" height=\"180\" style=\"border:1px solid #ddd;border-radius:4px\" />\n        <div style=\"flex:1;min-width:220px;font-size:13px\">\n          <div style=\"color:#666\">")
+    ; __append("/qr.svg?size=180\"\r\n             width=\"180\" height=\"180\" style=\"border:1px solid #ddd;border-radius:4px\" />\r\n        <div style=\"flex:1;min-width:220px;font-size:13px\">\r\n          <div style=\"color:#666\">")
     ; __append(escapeFn( distribution.kind === 'demo_entry' ? 'デモ用URL（このQRを読めばすぐ回答できます）' : distribution.kind === 'store_entry' ? '店舗専用URL（entry_code）' : '案件詳細ページURL' ))
-    ; __append("</div>\n          <code id=\"distribution-url\" style=\"word-break:break-all\">")
+    ; __append("</div>\r\n          <code id=\"distribution-url\" style=\"word-break:break-all\">")
     ; __append(escapeFn( distribution.url ))
-    ; __append("</code>\n          <div style=\"margin-top:8px;display:flex;gap:8px;flex-wrap:wrap\">\n            <button type=\"button\" class=\"btn-secondary\" id=\"copy-distribution-url\" data-copy-text=\"")
+    ; __append("</code>\r\n          <div style=\"margin-top:8px;display:flex;gap:8px;flex-wrap:wrap\">\r\n            <button type=\"button\" class=\"btn-secondary\" id=\"copy-distribution-url\" data-copy-text=\"")
     ; __append(escapeFn( distribution.url ))
-    ; __append("\" data-copy-select=\"#distribution-url\">URLをコピー</button>\n            <button type=\"button\" class=\"btn-secondary\" id=\"copy-distribution-qr\" data-copy-qr=\"/admin/projects/")
+    ; __append("\" data-copy-select=\"#distribution-url\">URLをコピー</button>\r\n            <button type=\"button\" class=\"btn-secondary\" id=\"copy-distribution-qr\" data-copy-qr=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
-    ; __append("/qr.svg?size=600\">QR画像をコピー</button>\n          </div>\n          ")
+    ; __append("/qr.svg?size=600\">QR画像をコピー</button>\r\n          </div>\r\n          ")
     ;  if (distribution.kind === 'demo_entry' && !project.entry_code) { 
-    ; __append("\n            <p class=\"muted\" style=\"margin:6px 0 0;font-size:12px\">「店舗コード（entry_code）」を設定すると、URLが短くなり案件IDも出なくなります（例: tsukuba-wanwan-land-demo）。</p>\n          ")
+    ; __append("\r\n            <p class=\"muted\" style=\"margin:6px 0 0;font-size:12px\">「店舗コード（entry_code）」を設定すると、URLが短くなり案件IDも出なくなります（例: tsukuba-wanwan-land-demo）。</p>\r\n          ")
     ;  } 
-    ; __append("\n          <p id=\"copy-distribution-status\" data-copy-status role=\"status\" aria-live=\"polite\" style=\"margin:6px 0 0;font-size:12px;color:#2a6;min-height:1em\"></p>\n          <div style=\"margin-top:4px;display:flex;gap:12px;flex-wrap:wrap\">\n            <a href=\"/admin/projects/")
+    ; __append("\r\n          <p id=\"copy-distribution-status\" data-copy-status role=\"status\" aria-live=\"polite\" style=\"margin:6px 0 0;font-size:12px;color:#2a6;min-height:1em\"></p>\r\n          <div style=\"margin-top:4px;display:flex;gap:12px;flex-wrap:wrap\">\r\n            <a href=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
     ; __append("/qr.svg?size=1000\" download=\"qr-")
     ; __append(escapeFn( project.entry_code || project.id ))
-    ; __append(".svg\">QRをダウンロード（SVG）</a>\n            <a href=\"/admin/projects/")
+    ; __append(".svg\">QRをダウンロード（SVG）</a>\r\n            <a href=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
-    ; __append("/flyer\" target=\"_blank\" rel=\"noopener\">印刷用チラシを開く</a>\n          </div>\n        </div>\n      </div>\n    ")
+    ; __append("/flyer\" target=\"_blank\" rel=\"noopener\">印刷用チラシを開く</a>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  for (const w of distribution.warnings) { 
-    ; __append("\n      <p class=\"danger-text\" style=\"margin:8px 0 0;font-size:13px\">⚠ ")
+    ; __append("\r\n      <p class=\"danger-text\" style=\"margin:8px 0 0;font-size:13px\">⚠ ")
     ; __append(escapeFn( w ))
-    ; __append("</p>\n    ")
+    ; __append("</p>\r\n    ")
     ;  } 
-    ; __append("\n  </details>\n  <script>\n    // QR 画像は開いたときに初めて読み込む\n    (function () {\n      const d = document.getElementById('distribution-qr');\n      if (!d) return;\n      d.addEventListener('toggle', function () {\n        if (!d.open) return;\n        d.querySelectorAll('img.qr-img[data-src]').forEach(function (img) {\n          img.src = img.getAttribute('data-src');\n          img.removeAttribute('data-src');\n        });\n      });\n    })();\n  </script>\n  ")
+    ; __append("\r\n  </details>\r\n  <script>\r\n    // QR 画像は開いたときに初めて読み込む\r\n    (function () {\r\n      const d = document.getElementById('distribution-qr');\r\n      if (!d) return;\r\n      d.addEventListener('toggle', function () {\r\n        if (!d.open) return;\r\n        d.querySelectorAll('img.qr-img[data-src]').forEach(function (img) {\r\n          img.src = img.getAttribute('data-src');\r\n          img.removeAttribute('data-src');\r\n        });\r\n      });\r\n    })();\r\n  </script>\r\n  ")
     ; __append( include("../../partials/copy-share-script") )
-    ; __append("\n")
+    ; __append("\r\n")
     ;  } 
-    ; __append("\n\n<form class=\"card stack\" method=\"post\" action=\"")
+    ; __append("\r\n\r\n<form class=\"card stack\" method=\"post\" action=\"")
     ; __append(escapeFn( action ))
-    ; __append("\" onsubmit=\"return confirmPromptPackageSelection();\">\n  ")
+    ; __append("\" onsubmit=\"return confirmPromptPackageSelection();\">\r\n  ")
     ;  if (successMessage) { 
-    ; __append("\n    <section class=\"card subtle-card success-card\">\n      <strong class=\"success-text\">")
+    ; __append("\r\n    <section class=\"card subtle-card success-card\">\r\n      <strong class=\"success-text\">")
     ; __append(escapeFn( successMessage ))
-    ; __append("</strong>\n    </section>\n  ")
+    ; __append("</strong>\r\n    </section>\r\n  ")
     ;  } 
-    ; __append("\n\n  ")
+    ; __append("\r\n\r\n  ")
     ;  if (errorMessage) { 
-    ; __append("\n    <section class=\"card subtle-card\">\n      <strong class=\"danger-text\">入力内容を確認してください</strong>\n      <p class=\"danger-text\">")
+    ; __append("\r\n    <section class=\"card subtle-card\">\r\n      <strong class=\"danger-text\">入力内容を確認してください</strong>\r\n      <p class=\"danger-text\">")
     ; __append(escapeFn( errorMessage ))
-    ; __append("</p>\n    </section>\n  ")
+    ; __append("</p>\r\n    </section>\r\n  ")
     ;  } 
-    ; __append("\n\n  ")
+    ; __append("\r\n\r\n  ")
     ;  if (safeTemplateWarnings.length > 0) { 
-    ; __append("\n    <section class=\"card subtle-card\" style=\"border-left:4px solid #f5a623\">\n      <strong style=\"color:#b36000\">⚠ テンプレートに使用できないプレースホルダーがあります</strong>\n      <ul style=\"margin:6px 0 0;padding-left:18px;font-size:13px;color:#b36000\">\n        ")
+    ; __append("\r\n    <section class=\"card subtle-card\" style=\"border-left:4px solid #f5a623\">\r\n      <strong style=\"color:#b36000\">⚠ テンプレートに使用できないプレースホルダーがあります</strong>\r\n      <ul style=\"margin:6px 0 0;padding-left:18px;font-size:13px;color:#b36000\">\r\n        ")
     ;  for (const w of safeTemplateWarnings) { 
-    ; __append("\n          <li>")
+    ; __append("\r\n          <li>")
     ; __append(escapeFn( w ))
-    ; __append("</li>\n        ")
+    ; __append("</li>\r\n        ")
     ;  } 
-    ; __append("\n      </ul>\n      <p class=\"helper-text\" style=\"margin-top:6px\">保存は完了しています。プロンプト実行時に該当プレースホルダーは空文字に置換されます。</p>\n    </section>\n  ")
+    ; __append("\r\n      </ul>\r\n      <p class=\"helper-text\" style=\"margin-top:6px\">保存は完了しています。プロンプト実行時に該当プレースホルダーは空文字に置換されます。</p>\r\n    </section>\r\n  ")
     ;  } 
-    ; __append("\n\n  <section class=\"editor-section stack\">\n    <h2>1. 基本設定</h2>\n    <p class=\"helper-text\">調査内容とクライアントを設定します。管理年・確定番号は調査票の値を入力してください。</p>\n\n    ")
-    ; __append("\n    <div class=\"demo-toggle")
+    ; __append("\r\n\r\n  <section class=\"editor-section stack\">\r\n    <h2>1. 基本設定</h2>\r\n    <p class=\"helper-text\">調査内容とクライアントを設定します。管理年・確定番号は調査票の値を入力してください。</p>\r\n\r\n    ")
+    ; __append("\r\n    <div class=\"demo-toggle")
     ; __append(escapeFn( project?.is_demo ? ' is-on' : '' ))
-    ; __append("\" id=\"demo-toggle\">\n      <input type=\"hidden\" name=\"is_demo_present\" value=\"1\" />\n      <label class=\"demo-toggle__label\">\n        <input type=\"checkbox\" name=\"is_demo\" value=\"true\" id=\"demo-toggle-input\" ")
+    ; __append("\" id=\"demo-toggle\">\r\n      <input type=\"hidden\" name=\"is_demo_present\" value=\"1\" />\r\n      <label class=\"demo-toggle__label\">\r\n        <input type=\"checkbox\" name=\"is_demo\" value=\"true\" id=\"demo-toggle-input\" ")
     ; __append(escapeFn( project?.is_demo ? "checked" : "" ))
     ; __append(" data-was-demo=\"")
     ; __append(escapeFn( project?.is_demo ? '1' : '0' ))
     ; __append("\" data-existing=\"")
     ; __append(escapeFn( project?.id ? '1' : '0' ))
-    ; __append("\" />\n        <span class=\"demo-toggle__badge\">DEMO</span>\n        デモ案件にする（何度でも回答し直せる体験用）\n      </label>\n      <ul class=\"demo-toggle__rules\">\n        <li>上の「配布用URL / QRコード」を読めばすぐ回答できます（ステータス・公開区分・一覧に出すの設定は関係ありません。保存後にQRが切り替わります）</li>\n        <li>開くたびに 1 問目から回答し直せます（回答済み画面は出ません）</li>\n        <li>ポイントは必ず 0（下のポイント設定に関係なく付与しません）</li>\n        <li>ABCサイクルに入っていても、この案件だけで完結します（B/C の案内は送りません）</li>\n        <li>統計・エクスポート・店舗への開示・LIFFの案件一覧には出ません。回答は 30 日で自動削除されます</li>\n      </ul>\n    </div>\n    <style>\n      .demo-toggle { border: 2px dashed #c9cfd6; border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; background: #fafbfc; }\n      .demo-toggle.is-on { border-color: #e8590c; background: #fff4e6; }\n      .demo-toggle__label { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }\n      /* フォーム共通の input { width:100% } を打ち消す（チェックボックスが横に伸びて文言が右へ飛ぶ） */\n      .demo-toggle__label input[type=\"checkbox\"] { width: 18px; height: 18px; flex: none; margin: 0; }\n      .demo-toggle__badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #e8590c; color: #fff; font-size: 12px; letter-spacing: .08em; }\n      .demo-toggle:not(.is-on) .demo-toggle__badge { background: #adb5bd; }\n      .demo-toggle__rules { margin: 6px 0 0 1.4em; padding: 0; font-size: 12px; color: #555; line-height: 1.7; }\n    </style>\n    <script>\n      (() => {\n        const box = document.getElementById('demo-toggle');\n        const input = document.getElementById('demo-toggle-input');\n        input.addEventListener('change', () => {\n          // 既存の本番案件をデモへ切り替えるときだけ確認する（回答が統計から消え、30日で削除されるため）。\n          if (input.checked && input.dataset.existing === '1' && input.dataset.wasDemo !== '1') {\n            const ok = confirm('この案件をデモにします。\\n\\nすでに集まっている回答も統計・エクスポート・店舗開示から外れ、30日を過ぎた回答は自動で削除されます。\\n本番の回答がある案件なら、コピーしてデモ用を作るほうが安全です。\\n\\n続けますか？');\n            if (!ok) { input.checked = false; }\n          }\n          box.classList.toggle('is-on', input.checked);\n        });\n      })();\n    </script>\n\n    <div class=\"form-grid\">\n      <label>クライアント\n        <select name=\"client_id\" id=\"management-client\">\n          <option value=\"\">未設定（既存の自由入力名を保持）</option>\n          ")
+    ; __append("\" />\r\n        <span class=\"demo-toggle__badge\">DEMO</span>\r\n        デモ案件にする（何度でも回答し直せる体験用）\r\n      </label>\r\n      <ul class=\"demo-toggle__rules\">\r\n        <li>上の「配布用URL / QRコード」を読めばすぐ回答できます（ステータス・公開区分・一覧に出すの設定は関係ありません。保存後にQRが切り替わります）</li>\r\n        <li>開くたびに 1 問目から回答し直せます（回答済み画面は出ません）</li>\r\n        <li>ポイントは必ず 0（下のポイント設定に関係なく付与しません）</li>\r\n        <li>ABCサイクルに入っていても、この案件だけで完結します（B/C の案内は送りません）</li>\r\n        <li>統計・エクスポート・店舗への開示・LIFFの案件一覧には出ません。回答は 30 日で自動削除されます</li>\r\n      </ul>\r\n    </div>\r\n    <style>\r\n      .demo-toggle { border: 2px dashed #c9cfd6; border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; background: #fafbfc; }\r\n      .demo-toggle.is-on { border-color: #e8590c; background: #fff4e6; }\r\n      .demo-toggle__label { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }\r\n      /* フォーム共通の input { width:100% } を打ち消す（チェックボックスが横に伸びて文言が右へ飛ぶ） */\r\n      .demo-toggle__label input[type=\"checkbox\"] { width: 18px; height: 18px; flex: none; margin: 0; }\r\n      .demo-toggle__badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #e8590c; color: #fff; font-size: 12px; letter-spacing: .08em; }\r\n      .demo-toggle:not(.is-on) .demo-toggle__badge { background: #adb5bd; }\r\n      .demo-toggle__rules { margin: 6px 0 0 1.4em; padding: 0; font-size: 12px; color: #555; line-height: 1.7; }\r\n    </style>\r\n    <script>\r\n      (() => {\r\n        const box = document.getElementById('demo-toggle');\r\n        const input = document.getElementById('demo-toggle-input');\r\n        input.addEventListener('change', () => {\r\n          // 既存の本番案件をデモへ切り替えるときだけ確認する（回答が統計から消え、30日で削除されるため）。\r\n          if (input.checked && input.dataset.existing === '1' && input.dataset.wasDemo !== '1') {\r\n            const ok = confirm('この案件をデモにします。\\n\\nすでに集まっている回答も統計・エクスポート・店舗開示から外れ、30日を過ぎた回答は自動で削除されます。\\n本番の回答がある案件なら、コピーしてデモ用を作るほうが安全です。\\n\\n続けますか？');\r\n            if (!ok) { input.checked = false; }\r\n          }\r\n          box.classList.toggle('is-on', input.checked);\r\n        });\r\n      })();\r\n    </script>\r\n\r\n    <div class=\"form-grid\">\r\n      <label>クライアント\r\n        <select name=\"client_id\" id=\"management-client\">\r\n          <option value=\"\">未設定（既存の自由入力名を保持）</option>\r\n          ")
     ;  managementClients.forEach(function(c) { 
     ; __append("<option value=\"")
     ; __append(escapeFn( c.id ))
@@ -6497,7 +6497,7 @@ function encode_char(c) {
     ; __append(escapeFn( c.name ))
     ; __append("</option>")
     ;  }) 
-    ; __append("\n        </select>\n        <a href=\"/admin/stores\" target=\"_blank\" rel=\"noopener\">クライアントを追加・管理（別タブ）</a>\n        <small>追加後はこの画面を再表示すると選択できます。</small>\n      </label>\n      <label>店舗・施設（任意）\n        <select name=\"store_id\" id=\"management-store\"><option value=\"\">指定なし</option>\n        ")
+    ; __append("\r\n        </select>\r\n        <a href=\"/admin/stores\" target=\"_blank\" rel=\"noopener\">クライアントを追加・管理（別タブ）</a>\r\n        <small>追加後はこの画面を再表示すると選択できます。</small>\r\n      </label>\r\n      <label>店舗・施設（任意）\r\n        <select name=\"store_id\" id=\"management-store\"><option value=\"\">指定なし</option>\r\n        ")
     ;  managementStores.forEach(function(s) { 
     ; __append("<option value=\"")
     ; __append(escapeFn( s.id ))
@@ -6509,62 +6509,62 @@ function encode_char(c) {
     ; __append(escapeFn( s.name ))
     ; __append("</option>")
     ;  }) 
-    ; __append("\n        </select>\n      </label>\n      <label>案件用途\n        <select name=\"survey_purpose\">\n          <option value=\"\">未設定</option>\n          <option value=\"monitor\" ")
+    ; __append("\r\n        </select>\r\n      </label>\r\n      <label>案件用途\r\n        <select name=\"survey_purpose\">\r\n          <option value=\"\">未設定</option>\r\n          <option value=\"monitor\" ")
     ; __append(escapeFn( form.survey_purpose === 'monitor' ? 'selected' : '' ))
-    ; __append(">モニター配信</option>\n          <option value=\"store\" ")
+    ; __append(">モニター配信</option>\r\n          <option value=\"store\" ")
     ; __append(escapeFn( form.survey_purpose === 'store' ? 'selected' : '' ))
-    ; __append(">店舗専用アンケート</option>\n        </select><small>公開範囲・配信設定は詳細設定で別に指定します。</small>\n      </label>\n      <label>管理年<input name=\"management_year\" type=\"number\" min=\"1900\" max=\"9999\" value=\"")
+    ; __append(">店舗専用アンケート</option>\r\n        </select><small>公開範囲・配信設定は詳細設定で別に指定します。</small>\r\n      </label>\r\n      <label>管理年<input name=\"management_year\" type=\"number\" min=\"1900\" max=\"9999\" value=\"")
     ; __append(escapeFn( form.management_year ))
-    ; __append("\" placeholder=\"2026\"></label>\n      <label>確定番号<input name=\"confirmed_number\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]+\" value=\"")
+    ; __append("\" placeholder=\"2026\"></label>\r\n      <label>確定番号<input name=\"confirmed_number\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]+\" value=\"")
     ; __append(escapeFn( form.confirmed_number ))
-    ; __append("\" placeholder=\"0001\"><small>クライアントごとの番号。自動採番はしません。</small></label>\n    </div>\n    <script>\n      (() => {\n        const client = document.getElementById('management-client');\n        const store = document.getElementById('management-store');\n        function sync() {\n          Array.from(store.options).forEach(o => { if (o.value) o.hidden = o.dataset.client !== client.value; });\n          if (store.selectedOptions[0]?.hidden) store.value = '';\n        }\n        client.addEventListener('change', sync); sync();\n      })();\n    </script>\n\n    <div class=\"form-grid\">\n      <label>\n        管理用プロジェクト名\n        <small class=\"helper-text\">管理画面で使用する内部管理用の名前です。USERには表示されません。</small>\n        <input type=\"text\" name=\"name\" value=\"")
+    ; __append("\" placeholder=\"0001\"><small>クライアントごとの番号。自動採番はしません。</small></label>\r\n    </div>\r\n    <script>\r\n      (() => {\r\n        const client = document.getElementById('management-client');\r\n        const store = document.getElementById('management-store');\r\n        function sync() {\r\n          Array.from(store.options).forEach(o => { if (o.value) o.hidden = o.dataset.client !== client.value; });\r\n          if (store.selectedOptions[0]?.hidden) store.value = '';\r\n        }\r\n        client.addEventListener('change', sync); sync();\r\n      })();\r\n    </script>\r\n\r\n    <div class=\"form-grid\">\r\n      <label>\r\n        管理用プロジェクト名\r\n        <small class=\"helper-text\">管理画面で使用する内部管理用の名前です。USERには表示されません。</small>\r\n        <input type=\"text\" name=\"name\" value=\"")
     ; __append(escapeFn( form.name || '' ))
-    ; __append("\" required />\n      </label>\n      <label>\n        USER表示タイトル\n        <small class=\"helper-text\">LINE送付時や回答画面でUSERに表示されるタイトルです。空白の場合は管理用プロジェクト名が使われます。</small>\n        <input type=\"text\" name=\"user_display_title\" value=\"")
+    ; __append("\" required />\r\n      </label>\r\n      <label>\r\n        USER表示タイトル\r\n        <small class=\"helper-text\">LINE送付時や回答画面でUSERに表示されるタイトルです。空白の場合は管理用プロジェクト名が使われます。</small>\r\n        <input type=\"text\" name=\"user_display_title\" value=\"")
     ; __append(escapeFn( form.user_display_title || '' ))
-    ; __append("\" placeholder=\"例: 飲食店の利用体験に関するアンケート\" />\n      </label>\n      <label>\n        送信完了画面のお礼文\n        <small class=\"helper-text\">回答を送信し終えた画面に表示します。空白なら「ご協力ありがとうございます。」が出ます。<br>⚠ お礼は設問の「下部コメント」に書かないでください。そちらは<strong>送信前</strong>の画面に出るため、回答者には「お礼が出たのにまだ送信していない」ように見えます。</small>\n        <textarea name=\"completion_message\" rows=\"3\" placeholder=\"例: ご協力ありがとうございました。続きは施術後にお答えください。\">")
+    ; __append("\" placeholder=\"例: 飲食店の利用体験に関するアンケート\" />\r\n      </label>\r\n      <label>\r\n        送信完了画面のお礼文\r\n        <small class=\"helper-text\">回答を送信し終えた画面に表示します。空白なら「ご協力ありがとうございます。」が出ます。<br>⚠ お礼は設問の「下部コメント」に書かないでください。そちらは<strong>送信前</strong>の画面に出るため、回答者には「お礼が出たのにまだ送信していない」ように見えます。</small>\r\n        <textarea name=\"completion_message\" rows=\"3\" placeholder=\"例: ご協力ありがとうございました。続きは施術後にお答えください。\">")
     ; __append(escapeFn( form.completion_message || "" ))
-    ; __append("</textarea>\n      </label>\n      <label>\n        調査モード\n        <select name=\"research_mode\">\n          ")
+    ; __append("</textarea>\r\n      </label>\r\n      <label>\r\n        調査モード\r\n        <select name=\"research_mode\">\r\n          ")
     ;  for (const mode of modeOptions) { 
-    ; __append("\n            <option value=\"")
+    ; __append("\r\n            <option value=\"")
     ; __append(escapeFn( mode.value ))
     ; __append("\" ")
     ; __append(escapeFn( form.research_mode === mode.value ? "selected" : "" ))
     ; __append(">")
     ; __append(escapeFn( mode.label ))
-    ; __append("</option>\n          ")
+    ; __append("</option>\r\n          ")
     ;  } 
-    ; __append("\n        </select>\n      </label>\n      <label>\n        回答画面の表示モード\n        <small class=\"helper-text\">回答者に見せる画面の形式です。「AIチャット」を選ぶと会話形式のインタビュー画面になります。スワイプ等の回答UIプリセットは「1問1答」でのみ適用されます。</small>\n        <select name=\"display_mode\">\n          ")
+    ; __append("\r\n        </select>\r\n      </label>\r\n      <label>\r\n        回答画面の表示モード\r\n        <small class=\"helper-text\">回答者に見せる画面の形式です。「AIチャット」を選ぶと会話形式のインタビュー画面になります。スワイプ等の回答UIプリセットは「1問1答」でのみ適用されます。</small>\r\n        <select name=\"display_mode\">\r\n          ")
     ;  for (const dm of displayModeOptions) { 
-    ; __append("\n            <option value=\"")
+    ; __append("\r\n            <option value=\"")
     ; __append(escapeFn( dm.value ))
     ; __append("\" ")
     ; __append(escapeFn( form.display_mode === dm.value ? "selected" : "" ))
     ; __append(">")
     ; __append(escapeFn( dm.label ))
-    ; __append("</option>\n          ")
+    ; __append("</option>\r\n          ")
     ;  } 
-    ; __append("\n        </select>\n      </label>\n    </div>\n\n    <label>\n      調査目的\n      <textarea name=\"objective\" required placeholder=\"例: どの利用シーンで不満が出るのか把握したい\">")
+    ; __append("\r\n        </select>\r\n      </label>\r\n    </div>\r\n\r\n    <label>\r\n      調査目的\r\n      <textarea name=\"objective\" required placeholder=\"例: どの利用シーンで不満が出るのか把握したい\">")
     ; __append(escapeFn( form.objective || '' ))
-    ; __append("</textarea>\n    </label>\n  </section>\n\n  <details class=\"editor-section\">\n    <summary class=\"summary-toggle\">2. 詳細設定</summary>\n    <div class=\"stack\" style=\"margin-top: 14px;\">\n      <div class=\"form-grid\">\n        <label>\n          <input type=\"checkbox\" name=\"deep_probe_enabled\" ")
+    ; __append("</textarea>\r\n    </label>\r\n  </section>\r\n\r\n  <details class=\"editor-section\">\r\n    <summary class=\"summary-toggle\">2. 詳細設定</summary>\r\n    <div class=\"stack\" style=\"margin-top: 14px;\">\r\n      <div class=\"form-grid\">\r\n        <label>\r\n          <input type=\"checkbox\" name=\"deep_probe_enabled\" ")
     ; __append(escapeFn( form.deep_probe_enabled ? "checked" : "" ))
-    ; __append(" />\n          深掘りを有効にする\n        </label>\n        <label>\n          最大深掘り回数\n          <input type=\"number\" name=\"max_probe_depth\" min=\"0\" value=\"")
+    ; __append(" />\r\n          深掘りを有効にする\r\n        </label>\r\n        <label>\r\n          最大深掘り回数\r\n          <input type=\"number\" name=\"max_probe_depth\" min=\"0\" value=\"")
     ; __append(escapeFn( form.max_probe_depth_text || '1' ))
-    ; __append("\" />\n        </label>\n        <label>\n          表示スタイル\n          <select name=\"display_style\">\n            <option value=\"survey\" ")
+    ; __append("\" />\r\n        </label>\r\n        <label>\r\n          表示スタイル\r\n          <select name=\"display_style\">\r\n            <option value=\"survey\" ")
     ; __append(escapeFn( form.display_style === "survey" ? "selected" : "" ))
-    ; __append(">survey</option>\n            <option value=\"interview\" ")
+    ; __append(">survey</option>\r\n            <option value=\"interview\" ")
     ; __append(escapeFn( form.display_style === "interview" ? "selected" : "" ))
-    ; __append(">interview</option>\n          </select>\n        </label>\n      </div>\n\n      <label>\n        比較条件\n        <textarea name=\"comparison_constraints\" rows=\"4\" placeholder=\"1行に1件ずつ入力\">")
+    ; __append(">interview</option>\r\n          </select>\r\n        </label>\r\n      </div>\r\n\r\n      <label>\r\n        比較条件\r\n        <textarea name=\"comparison_constraints\" rows=\"4\" placeholder=\"1行に1件ずつ入力\">")
     ; __append(escapeFn( form.comparison_constraints_text || '' ))
-    ; __append("</textarea>\n      </label>\n\n      <div class=\"form-grid\">\n        <label>\n          旧クライアント名（マスタ未選択時のみ）\n          <input type=\"text\" name=\"client_name\" value=\"")
+    ; __append("</textarea>\r\n      </label>\r\n\r\n      <div class=\"form-grid\">\r\n        <label>\r\n          旧クライアント名（マスタ未選択時のみ）\r\n          <input type=\"text\" name=\"client_name\" value=\"")
     ; __append(escapeFn( form.client_name || '' ))
-    ; __append("\" />\n        </label>\n        <label>\n          報酬ポイント\n          <input type=\"number\" name=\"reward_points\" value=\"")
+    ; __append("\" />\r\n        </label>\r\n        <label>\r\n          報酬ポイント\r\n          <input type=\"number\" name=\"reward_points\" value=\"")
     ; __append(escapeFn( form.reward_points_text || '30' ))
-    ; __append("\" />\n        </label>\n        <label>\n          ステータス\n          ")
-    ; __append("\n          ")
+    ; __append("\" />\r\n        </label>\r\n        <label>\r\n          ステータス\r\n          ")
+    ; __append("\r\n          ")
     ;  const isStoreForm = project?.visibility_type === 'private_store'; 
-    ; __append("\n          <select name=\"status\" id=\"project_status_select\">\n            ")
+    ; __append("\r\n          <select name=\"status\" id=\"project_status_select\">\r\n            ")
     ;  for (const status of statusOptions) { 
-    ; __append("\n              <option value=\"")
+    ; __append("\r\n              <option value=\"")
     ; __append(escapeFn( status.value ))
     ; __append("\" ")
     ; __append(escapeFn( form.status === status.value ? "selected" : "" ))
@@ -6575,127 +6575,127 @@ function encode_char(c) {
     ;  } 
     ; __append(">")
     ; __append(escapeFn( status.value === "published" && isStoreForm ? "回答受付中" : status.label ))
-    ; __append("</option>\n            ")
+    ; __append("</option>\r\n            ")
     ;  } 
-    ; __append("\n          </select>\n          <small class=\"helper-text\" id=\"project_status_store_hint\"")
+    ; __append("\r\n          </select>\r\n          <small class=\"helper-text\" id=\"project_status_store_hint\"")
     ;  if (!isStoreForm) { 
     ; __append(" hidden")
     ;  } 
-    ; __append(">店舗専用アンケートは「回答受付中」にするとQR・専用URLから回答できます（下書きのままでは開けません）。</small>\n        </label>\n        <label>\n          カテゴリ（LIFF案件一覧）\n          <select name=\"category\">\n            <option value=\"\">未設定</option>\n            ")
+    ; __append(">店舗専用アンケートは「回答受付中」にするとQR・専用URLから回答できます（下書きのままでは開けません）。</small>\r\n        </label>\r\n        <label>\r\n          カテゴリ（LIFF案件一覧）\r\n          <select name=\"category\">\r\n            <option value=\"\">未設定</option>\r\n            ")
     ;  for (const cat of ["生活系","仕事系","子育て","健康","趣味","その他"]) { 
-    ; __append("\n              <option value=\"")
+    ; __append("\r\n              <option value=\"")
     ; __append(escapeFn( cat ))
     ; __append("\" ")
     ; __append(escapeFn( (project?.category === cat) ? "selected" : "" ))
     ; __append(">")
     ; __append(escapeFn( cat ))
-    ; __append("</option>\n            ")
+    ; __append("</option>\r\n            ")
     ;  } 
-    ; __append("\n          </select>\n        </label>\n        <label>\n          所要時間（分）\n          <input type=\"number\" name=\"estimated_minutes\" value=\"")
+    ; __append("\r\n          </select>\r\n        </label>\r\n        <label>\r\n          所要時間（分）\r\n          <input type=\"number\" name=\"estimated_minutes\" value=\"")
     ; __append(escapeFn( project?.estimated_minutes || '' ))
-    ; __append("\" placeholder=\"例: 10\" min=\"1\" />\n        </label>\n        <label>\n          最大応募人数\n          <input type=\"number\" name=\"max_respondents\" value=\"")
+    ; __append("\" placeholder=\"例: 10\" min=\"1\" />\r\n        </label>\r\n        <label>\r\n          最大応募人数\r\n          <input type=\"number\" name=\"max_respondents\" value=\"")
     ; __append(escapeFn( project?.max_respondents || '' ))
-    ; __append("\" placeholder=\"未設定で無制限\" min=\"1\" />\n        </label>\n        <label style=\"display:flex;align-items:center;gap:8px;cursor:pointer\">\n          <input type=\"checkbox\" name=\"is_discoverable\" value=\"true\" ")
+    ; __append("\" placeholder=\"未設定で無制限\" min=\"1\" />\r\n        </label>\r\n        <label style=\"display:flex;align-items:center;gap:8px;cursor:pointer\">\r\n          <input type=\"checkbox\" name=\"is_discoverable\" value=\"true\" ")
     ; __append(escapeFn( project?.is_discoverable ? "checked" : "" ))
-    ; __append(" />\n          LIFF案件一覧に公開する\n        </label>\n        <label>\n          応募方式\n          <select name=\"apply_mode\">\n            <option value=\"manual\" ")
+    ; __append(" />\r\n          LIFF案件一覧に公開する\r\n        </label>\r\n        <label>\r\n          応募方式\r\n          <select name=\"apply_mode\">\r\n            <option value=\"manual\" ")
     ; __append(escapeFn( (project?.apply_mode ?? 'manual') === 'manual' ? "selected" : "" ))
-    ; __append(">手動選考（応募→管理者が当選/落選を決める）</option>\n            <option value=\"auto\" ")
+    ; __append(">手動選考（応募→管理者が当選/落選を決める）</option>\r\n            <option value=\"auto\" ")
     ; __append(escapeFn( project?.apply_mode === 'auto' ? "selected" : "" ))
-    ; __append(">自動承認（応募と同時に回答開始できる・AI/アンケート向け）</option>\n          </select>\n        </label>\n        <label>\n          表示タグ（カンマ区切り）\n          <input type=\"text\" name=\"tags\" value=\"")
+    ; __append(">自動承認（応募と同時に回答開始できる・AI/アンケート向け）</option>\r\n          </select>\r\n        </label>\r\n        <label>\r\n          表示タグ（カンマ区切り）\r\n          <input type=\"text\" name=\"tags\" value=\"")
     ; __append(escapeFn( (project?.tags || []).join(',') ))
-    ; __append("\" placeholder=\"例: 顔出しなし,既婚,美容・コスメ\" />\n        </label>\n        <label>\n          NG条件（1行1条件・詳細ページに赤枠表示）\n          <textarea name=\"ng_conditions\" rows=\"2\" placeholder=\"例: 美容業界に従事されている方\">")
+    ; __append("\" placeholder=\"例: 顔出しなし,既婚,美容・コスメ\" />\r\n        </label>\r\n        <label>\r\n          NG条件（1行1条件・詳細ページに赤枠表示）\r\n          <textarea name=\"ng_conditions\" rows=\"2\" placeholder=\"例: 美容業界に従事されている方\">")
     ; __append(escapeFn( project?.ng_conditions || '' ))
-    ; __append("</textarea>\n        </label>\n        <label>\n          募集期限（過ぎると一覧非表示・応募不可）\n          <input type=\"datetime-local\" name=\"recruit_deadline\" value=\"")
+    ; __append("</textarea>\r\n        </label>\r\n        <label>\r\n          募集期限（過ぎると一覧非表示・応募不可）\r\n          <input type=\"datetime-local\" name=\"recruit_deadline\" value=\"")
     ; __append(escapeFn( project?.recruit_deadline ? new Date(new Date(project.recruit_deadline).getTime() + 9*3600*1000).toISOString().slice(0,16) : '' ))
-    ; __append("\" />\n          <span class=\"muted\" style=\"font-size:11px\">日本時間で入力</span>\n        </label>\n        <label>\n          実施形式の表示（詳細ページ用）\n          <input type=\"text\" name=\"interview_format\" value=\"")
+    ; __append("\" />\r\n          <span class=\"muted\" style=\"font-size:11px\">日本時間で入力</span>\r\n        </label>\r\n        <label>\r\n          実施形式の表示（詳細ページ用）\r\n          <input type=\"text\" name=\"interview_format\" value=\"")
     ; __append(escapeFn( project?.interview_format || '' ))
-    ; __append("\" placeholder=\"例: AIチャット（顔出しなし）/ Google Meet\" />\n        </label>\n        <label style=\"display:flex;align-items:center;gap:8px;cursor:pointer\">\n          <input type=\"checkbox\" name=\"randomize_question_order\" value=\"true\" ")
+    ; __append("\" placeholder=\"例: AIチャット（顔出しなし）/ Google Meet\" />\r\n        </label>\r\n        <label style=\"display:flex;align-items:center;gap:8px;cursor:pointer\">\r\n          <input type=\"checkbox\" name=\"randomize_question_order\" value=\"true\" ")
     ; __append(escapeFn( project?.randomize_question_order ? "checked" : "" ))
-    ; __append(" />\n          設問をランダム表示する（回答者ごとに設問順を入替・依存順は自動保持）\n        </label>\n        <label>\n          回答UIプリセット（1問1画面の survey_question モードのみ適用）\n          ")
-    ; __append("\n          <select name=\"answer_ui_preset\">\n            <option value=\"\" ")
+    ; __append(" />\r\n          設問をランダム表示する（回答者ごとに設問順を入替・依存順は自動保持）\r\n        </label>\r\n        <label>\r\n          回答UIプリセット（1問1画面の survey_question モードのみ適用）\r\n          ")
+    ; __append("\r\n          <select name=\"answer_ui_preset\">\r\n            <option value=\"\" ")
     ; __append(escapeFn( project ? "" : "selected" ))
-    ; __append(">（全体既定に従う）— 保存時に体験設定の既定を書き込みます</option>\n            <option value=\"standard\" ")
+    ; __append(">（全体既定に従う）— 保存時に体験設定の既定を書き込みます</option>\r\n            <option value=\"standard\" ")
     ; __append(escapeFn( project?.answer_ui_preset === 'standard' ? "selected" : "" ))
-    ; __append(">標準（B）タップ操作 — 大型タップカード/チップ/スライダー</option>\n            <option value=\"casual\" ")
+    ; __append(">標準（B）タップ操作 — 大型タップカード/チップ/スライダー</option>\r\n            <option value=\"casual\" ")
     ; __append(escapeFn( project?.answer_ui_preset === 'casual' ? "selected" : "" ))
-    ; __append(">カジュアル（A）スワイプ操作 — スワイプ/カルーセル/スライダー</option>\n            <option value=\"formal\" ")
+    ; __append(">カジュアル（A）スワイプ操作 — スワイプ/カルーセル/スライダー</option>\r\n            <option value=\"formal\" ")
     ; __append(escapeFn( project?.answer_ui_preset === 'formal' ? "selected" : "" ))
-    ; __append(">フォーマル（C）従来のラジオ/チェック/マトリクス（見た目そのまま）</option>\n          </select>\n          <span class=\"muted\" style=\"font-size:11px\">設問ごとの上書きは各設問の「表示パターン」で指定できます。保存形式はプリセットに関わらず不変です。</span>\n        </label>\n\n        ")
-    ; __append("\n        <fieldset style=\"border:1px solid #d8e3e0;border-radius:8px;padding:12px;margin:8px 0\">\n          <legend style=\"font-size:13px;font-weight:700;padding:0 6px\">若年層体験オプション（この案件だけの上書き）</legend>\n          <p class=\"muted\" style=\"font-size:11px;margin:0 0 10px\">\n            「継承」のままなら\n            <a href=\"/admin/experience-settings\" target=\"_blank\" rel=\"noopener\">全体既定</a>\n            に従います。ここで ON/OFF を選んだ項目だけがこの案件に保存されます。\n          </p>\n          ")
+    ; __append(">フォーマル（C）従来のラジオ/チェック/マトリクス（見た目そのまま）</option>\r\n          </select>\r\n          <span class=\"muted\" style=\"font-size:11px\">設問ごとの上書きは各設問の「表示パターン」で指定できます。保存形式はプリセットに関わらず不変です。</span>\r\n        </label>\r\n\r\n        ")
+    ; __append("\r\n        <fieldset style=\"border:1px solid #d8e3e0;border-radius:8px;padding:12px;margin:8px 0\">\r\n          <legend style=\"font-size:13px;font-weight:700;padding:0 6px\">若年層体験オプション（この案件だけの上書き）</legend>\r\n          <p class=\"muted\" style=\"font-size:11px;margin:0 0 10px\">\r\n            「継承」のままなら\r\n            <a href=\"/admin/experience-settings\" target=\"_blank\" rel=\"noopener\">全体既定</a>\r\n            に従います。ここで ON/OFF を選んだ項目だけがこの案件に保存されます。\r\n          </p>\r\n          ")
     ;  const expCfg = (project && project.experience_config) || {}; 
-    ; __append("\n          ")
+    ; __append("\r\n          ")
     ;  for (const key of experienceProjectKeys) { 
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  const def = experienceKeyDefs[key]; const cur = Object.prototype.hasOwnProperty.call(expCfg, key) ? expCfg[key] : undefined; 
-    ; __append("\n            <label style=\"display:block;margin-bottom:8px\">\n              <span style=\"font-size:13px;font-weight:600\">")
+    ; __append("\r\n            <label style=\"display:block;margin-bottom:8px\">\r\n              <span style=\"font-size:13px;font-weight:600\">")
     ; __append(escapeFn( def.label ))
-    ; __append("</span>\n              ")
+    ; __append("</span>\r\n              ")
     ;  if (def.type === 'bool') { 
-    ; __append("\n                <select name=\"experience_config[")
+    ; __append("\r\n                <select name=\"experience_config[")
     ; __append(escapeFn( key ))
-    ; __append("]\">\n                  <option value=\"\" ")
+    ; __append("]\">\r\n                  <option value=\"\" ")
     ; __append(escapeFn( cur === undefined ? "selected" : "" ))
-    ; __append(">継承（全体既定）</option>\n                  <option value=\"true\" ")
+    ; __append(">継承（全体既定）</option>\r\n                  <option value=\"true\" ")
     ; __append(escapeFn( cur === true ? "selected" : "" ))
-    ; __append(">ON</option>\n                  <option value=\"false\" ")
+    ; __append(">ON</option>\r\n                  <option value=\"false\" ")
     ; __append(escapeFn( cur === false ? "selected" : "" ))
-    ; __append(">OFF</option>\n                </select>\n              ")
+    ; __append(">OFF</option>\r\n                </select>\r\n              ")
     ;  } else { 
-    ; __append("\n                <input type=\"text\" name=\"experience_config[")
+    ; __append("\r\n                <input type=\"text\" name=\"experience_config[")
     ; __append(escapeFn( key ))
     ; __append("]\" value=\"")
     ; __append(escapeFn( typeof cur === 'string' ? cur : '' ))
-    ; __append("\" placeholder=\"空欄＝継承（全体既定の文言）\" />\n              ")
+    ; __append("\" placeholder=\"空欄＝継承（全体既定の文言）\" />\r\n              ")
     ;  } 
-    ; __append("\n              <span class=\"muted\" style=\"font-size:11px;display:block\">")
+    ; __append("\r\n              <span class=\"muted\" style=\"font-size:11px;display:block\">")
     ; __append(escapeFn( def.description ))
-    ; __append("</span>\n            </label>\n          ")
+    ; __append("</span>\r\n            </label>\r\n          ")
     ;  } 
-    ; __append("\n        </fieldset>\n        <label>\n          公開区分（店舗専用アンケート）\n          <select name=\"visibility_type\" id=\"visibility_type_select\">\n            <option value=\"public\" ")
+    ; __append("\r\n        </fieldset>\r\n        <label>\r\n          公開区分（店舗専用アンケート）\r\n          <select name=\"visibility_type\" id=\"visibility_type_select\">\r\n            <option value=\"public\" ")
     ; __append(escapeFn( (project?.visibility_type ?? 'public') === 'public' ? "selected" : "" ))
-    ; __append(">通常案件（探す一覧に表示）</option>\n            <option value=\"private_store\" ")
+    ; __append(">通常案件（探す一覧に表示）</option>\r\n            <option value=\"private_store\" ")
     ; __append(escapeFn( project?.visibility_type === 'private_store' ? "selected" : "" ))
-    ; __append(">店舗専用（専用URL/QRからのみ・一覧に出さない）</option>\n          </select>\n        </label>\n        <label>\n          店舗コード（entry_code）\n          <input type=\"text\" name=\"entry_code\" id=\"entry_code_input\" value=\"")
+    ; __append(">店舗専用（専用URL/QRからのみ・一覧に出さない）</option>\r\n          </select>\r\n        </label>\r\n        <label>\r\n          店舗コード（entry_code）\r\n          <input type=\"text\" name=\"entry_code\" id=\"entry_code_input\" value=\"")
     ; __append(escapeFn( project?.entry_code || '' ))
-    ; __append("\" placeholder=\"例: tsukuba-wanwan-land-a（店舗専用時は必須・一意）\" autocomplete=\"off\" pattern=\"[A-Za-z0-9_\\-]+\" title=\"半角英数・ハイフン・アンダースコア\" />\n          <span class=\"muted\" style=\"font-size:11px;display:block\">店舗専用とデモ案件で使います。デモ案件に付けると配布URLが「?demo=コード」になり、案件IDが出なくなります。他の案件と同じコードは使えません（同じ店舗でも案件ごとに「-a」「-demo」などで分けてください）。</span>\n        </label>\n        <div id=\"demo_url_preview\" style=\"display:none;background:#f6f8f7;border:1px solid #d8e3e0;border-radius:8px;padding:10px 12px;font-size:13px;color:#445\">\n          デモ用URLの末尾：<code id=\"demo_url_text\"></code>\n          <p style=\"margin:6px 0 0;color:#789\">保存すると上の「配布用URL / QRコード」がこの形に変わります。</p>\n        </div>\n        <div id=\"store_url_preview\" style=\"display:none;background:#f6f8f7;border:1px solid #d8e3e0;border-radius:8px;padding:10px 12px;font-size:13px;color:#445\">\n          専用URL：<code id=\"store_url_text\"></code>\n          <p style=\"margin:6px 0 0;color:#789\">このURLをQRコード化して店舗に配布してください。</p>\n        </div>\n        <script>\n          (function () {\n            const sel = document.getElementById('visibility_type_select');\n            const codeInput = document.getElementById('entry_code_input');\n            const preview = document.getElementById('store_url_preview');\n            const urlText = document.getElementById('store_url_text');\n            if (!sel || !codeInput) return;\n            const statusOption = document.querySelector('#project_status_select option[value=\"published\"]');\n            const statusHint = document.getElementById('project_status_store_hint');\n            function refresh() {\n              const isStore = sel.value === 'private_store';\n              if (statusOption) statusOption.textContent = isStore ? statusOption.dataset.labelStore : statusOption.dataset.labelPublic;\n              if (statusHint) statusHint.hidden = !isStore;\n              const code = (codeInput.value || '').trim();\n              if (isStore && code) {\n                urlText.textContent = location.origin + '/liff/store?entry_code=' + encodeURIComponent(code);\n                preview.style.display = '';\n              } else {\n                preview.style.display = 'none';\n              }\n            }\n            const demoInput = document.getElementById('demo-toggle-input');\n            const demoPreview = document.getElementById('demo_url_preview');\n            const demoText = document.getElementById('demo_url_text');\n            function refreshDemo() {\n              if (!demoPreview || !demoText) return;\n              const code = (codeInput.value || '').trim();\n              const isDemo = !!(demoInput && demoInput.checked);\n              demoText.textContent = '?demo=' + encodeURIComponent(code);\n              demoPreview.style.display = isDemo && code ? '' : 'none';\n            }\n            sel.addEventListener('change', refresh);\n            codeInput.addEventListener('input', refresh);\n            codeInput.addEventListener('input', refreshDemo);\n            if (demoInput) demoInput.addEventListener('change', refreshDemo);\n            refresh();\n            refreshDemo();\n          })();\n        </script>\n      </div>\n    </div>\n  </details>\n\n  <section class=\"editor-section stack\">\n    <h2>3. 内部プレビュー</h2>\n    <p class=\"helper-text\">JSONは表示しません。下の内容は、現在の入力から内部で自動生成される AI 実行コンテキストです。</p>\n\n    <div class=\"preview-grid\">\n      <div class=\"preview-card\">\n        <div class=\"muted\">調査ゴール</div>\n        <div>")
+    ; __append("\" placeholder=\"例: tsukuba-wanwan-land-a（店舗専用時は必須・一意）\" autocomplete=\"off\" pattern=\"[A-Za-z0-9_\\-]+\" title=\"半角英数・ハイフン・アンダースコア\" />\r\n          <span class=\"muted\" style=\"font-size:11px;display:block\">店舗専用とデモ案件で使います。デモ案件に付けると配布URLが「?demo=コード」になり、案件IDが出なくなります。他の案件と同じコードは使えません（同じ店舗でも案件ごとに「-a」「-demo」などで分けてください）。</span>\r\n        </label>\r\n        <div id=\"demo_url_preview\" style=\"display:none;background:#f6f8f7;border:1px solid #d8e3e0;border-radius:8px;padding:10px 12px;font-size:13px;color:#445\">\r\n          デモ用URLの末尾：<code id=\"demo_url_text\"></code>\r\n          <p style=\"margin:6px 0 0;color:#789\">保存すると上の「配布用URL / QRコード」がこの形に変わります。</p>\r\n        </div>\r\n        <div id=\"store_url_preview\" style=\"display:none;background:#f6f8f7;border:1px solid #d8e3e0;border-radius:8px;padding:10px 12px;font-size:13px;color:#445\">\r\n          専用URL：<code id=\"store_url_text\"></code>\r\n          <p style=\"margin:6px 0 0;color:#789\">このURLをQRコード化して店舗に配布してください。</p>\r\n        </div>\r\n        <script>\r\n          (function () {\r\n            const sel = document.getElementById('visibility_type_select');\r\n            const codeInput = document.getElementById('entry_code_input');\r\n            const preview = document.getElementById('store_url_preview');\r\n            const urlText = document.getElementById('store_url_text');\r\n            if (!sel || !codeInput) return;\r\n            const statusOption = document.querySelector('#project_status_select option[value=\"published\"]');\r\n            const statusHint = document.getElementById('project_status_store_hint');\r\n            function refresh() {\r\n              const isStore = sel.value === 'private_store';\r\n              if (statusOption) statusOption.textContent = isStore ? statusOption.dataset.labelStore : statusOption.dataset.labelPublic;\r\n              if (statusHint) statusHint.hidden = !isStore;\r\n              const code = (codeInput.value || '').trim();\r\n              if (isStore && code) {\r\n                urlText.textContent = location.origin + '/liff/store?entry_code=' + encodeURIComponent(code);\r\n                preview.style.display = '';\r\n              } else {\r\n                preview.style.display = 'none';\r\n              }\r\n            }\r\n            const demoInput = document.getElementById('demo-toggle-input');\r\n            const demoPreview = document.getElementById('demo_url_preview');\r\n            const demoText = document.getElementById('demo_url_text');\r\n            function refreshDemo() {\r\n              if (!demoPreview || !demoText) return;\r\n              const code = (codeInput.value || '').trim();\r\n              const isDemo = !!(demoInput && demoInput.checked);\r\n              demoText.textContent = '?demo=' + encodeURIComponent(code);\r\n              demoPreview.style.display = isDemo && code ? '' : 'none';\r\n            }\r\n            sel.addEventListener('change', refresh);\r\n            codeInput.addEventListener('input', refresh);\r\n            codeInput.addEventListener('input', refreshDemo);\r\n            if (demoInput) demoInput.addEventListener('change', refreshDemo);\r\n            refresh();\r\n            refreshDemo();\r\n          })();\r\n        </script>\r\n      </div>\r\n    </div>\r\n  </details>\r\n\r\n  <section class=\"editor-section stack\">\r\n    <h2>3. 内部プレビュー</h2>\r\n    <p class=\"helper-text\">JSONは表示しません。下の内容は、現在の入力から内部で自動生成される AI 実行コンテキストです。</p>\r\n\r\n    <div class=\"preview-grid\">\r\n      <div class=\"preview-card\">\r\n        <div class=\"muted\">調査ゴール</div>\r\n        <div>")
     ; __append(escapeFn( aiState.project_goal || "未設定" ))
-    ; __append("</div>\n      </div>\n      <div class=\"preview-card\">\n        <div class=\"muted\">理解したいこと</div>\n        <div>")
+    ; __append("</div>\r\n      </div>\r\n      <div class=\"preview-card\">\r\n        <div class=\"muted\">理解したいこと</div>\r\n        <div>")
     ; __append(escapeFn( aiState.user_understanding_goal || "未設定" ))
-    ; __append("</div>\n      </div>\n      <div class=\"preview-card\">\n        <div class=\"muted\">深掘り</div>\n        <div>有効: ")
+    ; __append("</div>\r\n      </div>\r\n      <div class=\"preview-card\">\r\n        <div class=\"muted\">深掘り</div>\r\n        <div>有効: ")
     ; __append(escapeFn( form.deep_probe_enabled ? "ON" : "OFF" ))
-    ; __append("</div>\n        <div>最大回数: ")
+    ; __append("</div>\r\n        <div>最大回数: ")
     ; __append(escapeFn( form.max_probe_depth_text || "0" ))
-    ; __append("</div>\n      </div>\n      <div class=\"preview-card\">\n        <div class=\"muted\">生成日時</div>\n        <div>")
+    ; __append("</div>\r\n      </div>\r\n      <div class=\"preview-card\">\r\n        <div class=\"muted\">生成日時</div>\r\n        <div>")
     ; __append(escapeFn( form.ai_state_generated_at || "保存時に更新" ))
-    ; __append("</div>\n      </div>\n    </div>\n\n    <div class=\"form-grid\">\n      <div>\n        <h3>必須スロット</h3>\n        <div class=\"slot-list\">\n          ")
+    ; __append("</div>\r\n      </div>\r\n    </div>\r\n\r\n    <div class=\"form-grid\">\r\n      <div>\r\n        <h3>必須スロット</h3>\r\n        <div class=\"slot-list\">\r\n          ")
     ;  if (requiredSlots.length === 0) { 
-    ; __append("\n            <div class=\"slot-item muted\">内部テンプレートから自動設定されます。</div>\n          ")
+    ; __append("\r\n            <div class=\"slot-item muted\">内部テンプレートから自動設定されます。</div>\r\n          ")
     ;  } 
-    ; __append("\n          ")
+    ; __append("\r\n          ")
     ;  for (const slot of requiredSlots) { 
-    ; __append("\n            <div class=\"slot-item\">\n              <strong>")
+    ; __append("\r\n            <div class=\"slot-item\">\r\n              <strong>")
     ; __append(escapeFn( slot.label ))
-    ; __append("</strong>\n              <div class=\"muted\">")
+    ; __append("</strong>\r\n              <div class=\"muted\">")
     ; __append(escapeFn( slot.key ))
-    ; __append("</div>\n              <div>")
+    ; __append("</div>\r\n              <div>")
     ; __append(escapeFn( slot.description || "説明なし" ))
-    ; __append("</div>\n            </div>\n          ")
+    ; __append("</div>\r\n            </div>\r\n          ")
     ;  } 
-    ; __append("\n        </div>\n      </div>\n      <div>\n        <h3>任意スロット</h3>\n        <div class=\"slot-list\">\n          ")
+    ; __append("\r\n        </div>\r\n      </div>\r\n      <div>\r\n        <h3>任意スロット</h3>\r\n        <div class=\"slot-list\">\r\n          ")
     ;  if (optionalSlots.length === 0) { 
-    ; __append("\n            <div class=\"slot-item muted\">必要に応じて内部テンプレートから補完されます。</div>\n          ")
+    ; __append("\r\n            <div class=\"slot-item muted\">必要に応じて内部テンプレートから補完されます。</div>\r\n          ")
     ;  } 
-    ; __append("\n          ")
+    ; __append("\r\n          ")
     ;  for (const slot of optionalSlots) { 
-    ; __append("\n            <div class=\"slot-item\">\n              <strong>")
+    ; __append("\r\n            <div class=\"slot-item\">\r\n              <strong>")
     ; __append(escapeFn( slot.label ))
-    ; __append("</strong>\n              <div class=\"muted\">")
+    ; __append("</strong>\r\n              <div class=\"muted\">")
     ; __append(escapeFn( slot.key ))
-    ; __append("</div>\n              <div>")
+    ; __append("</div>\r\n              <div>")
     ; __append(escapeFn( slot.description || "説明なし" ))
-    ; __append("</div>\n            </div>\n          ")
+    ; __append("</div>\r\n            </div>\r\n          ")
     ;  } 
-    ; __append("\n        </div>\n      </div>\n    </div>\n  </section>\n\n  ")
+    ; __append("\r\n        </div>\r\n      </div>\r\n    </div>\r\n  </section>\r\n\r\n  ")
     ; 
     const sc = project?.screening_config || {};
     const screeningEnabled = sc.enabled === true;
@@ -6737,117 +6737,117 @@ function encode_char(c) {
       '熊本県','大分県','宮崎県','鹿児島県','沖縄県'
     ];
   
-    ; __append("\n  <section class=\"editor-section stack\" id=\"screening-section\">\n    <h2>4. スクリーニング設定</h2>\n    <p class=\"helper-text\">スクリーニングを使用すると、本編の前に条件判定を行います。マイページ条件とスクリーニング設問の回答結果をもとに、対象者のみ本編へ進めます。</p>\n\n    <label style=\"display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer\">\n      <input type=\"checkbox\" name=\"screening_enabled\" value=\"1\"\n        id=\"screening-enabled-toggle\"\n        ")
+    ; __append("\r\n  <section class=\"editor-section stack\" id=\"screening-section\">\r\n    <h2>4. スクリーニング設定</h2>\r\n    <p class=\"helper-text\">スクリーニングを使用すると、本編の前に条件判定を行います。マイページ条件とスクリーニング設問の回答結果をもとに、対象者のみ本編へ進めます。</p>\r\n\r\n    <label style=\"display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer\">\r\n      <input type=\"checkbox\" name=\"screening_enabled\" value=\"1\"\r\n        id=\"screening-enabled-toggle\"\r\n        ")
     ; __append(escapeFn( screeningEnabled ? "checked" : "" ))
-    ; __append("\n        onchange=\"toggleScreeningDetails(this.checked)\" />\n      このプロジェクトでスクリーニングを使用する\n    </label>\n\n    <div id=\"screening-details\" style=\"")
+    ; __append("\r\n        onchange=\"toggleScreeningDetails(this.checked)\" />\r\n      このプロジェクトでスクリーニングを使用する\r\n    </label>\r\n\r\n    <div id=\"screening-details\" style=\"")
     ; __append(escapeFn( screeningEnabled ? '' : 'display:none' ))
-    ; __append("\">\n\n      <h3 style=\"margin:16px 0 8px\">■ マイページ条件</h3>\n      <p style=\"font-size:12px;color:#60726f;margin:0 0 10px\">チェックした項目のみ判定に使用されます。条件が1つもない場合は全員通過です。</p>\n\n      <!-- 年齢 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_age_enabled\" value=\"1\"\n            ")
+    ; __append("\">\r\n\r\n      <h3 style=\"margin:16px 0 8px\">■ マイページ条件</h3>\r\n      <p style=\"font-size:12px;color:#60726f;margin:0 0 10px\">チェックした項目のみ判定に使用されます。条件が1つもない場合は全員通過です。</p>\r\n\r\n      <!-- 年齢 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_age_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.age.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('age-fields', this.checked)\" />\n          年齢を条件にする\n        </label>\n        <div id=\"age-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('age-fields', this.checked)\" />\r\n          年齢を条件にする\r\n        </label>\r\n        <div id=\"age-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.age.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div style=\"display:flex;gap:16px;flex-wrap:wrap;align-items:center\">\n            <label style=\"margin:0;display:flex;align-items:center;gap:6px\">\n              最小（歳以上）\n              <input type=\"number\" name=\"profile_cond_age_min\" min=\"0\" max=\"120\"\n                value=\"")
+    ; __append("\">\r\n          <div style=\"display:flex;gap:16px;flex-wrap:wrap;align-items:center\">\r\n            <label style=\"margin:0;display:flex;align-items:center;gap:6px\">\r\n              最小（歳以上）\r\n              <input type=\"number\" name=\"profile_cond_age_min\" min=\"0\" max=\"120\"\r\n                value=\"")
     ; __append(escapeFn( pcState.age.min !== null ? pcState.age.min : '' ))
-    ; __append("\"\n                placeholder=\"未設定\" style=\"width:72px\" />\n            </label>\n            <label style=\"margin:0;display:flex;align-items:center;gap:6px\">\n              最大（歳以下）\n              <input type=\"number\" name=\"profile_cond_age_max\" min=\"0\" max=\"120\"\n                value=\"")
+    ; __append("\"\r\n                placeholder=\"未設定\" style=\"width:72px\" />\r\n            </label>\r\n            <label style=\"margin:0;display:flex;align-items:center;gap:6px\">\r\n              最大（歳以下）\r\n              <input type=\"number\" name=\"profile_cond_age_max\" min=\"0\" max=\"120\"\r\n                value=\"")
     ; __append(escapeFn( pcState.age.max !== null ? pcState.age.max : '' ))
-    ; __append("\"\n                placeholder=\"未設定\" style=\"width:72px\" />\n            </label>\n          </div>\n        </div>\n      </div>\n\n      <!-- 性別 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_gender_enabled\" value=\"1\"\n            ")
+    ; __append("\"\r\n                placeholder=\"未設定\" style=\"width:72px\" />\r\n            </label>\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- 性別 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_gender_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.gender.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('gender-fields', this.checked)\" />\n          性別を条件にする\n        </label>\n        <div id=\"gender-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('gender-fields', this.checked)\" />\r\n          性別を条件にする\r\n        </label>\r\n        <div id=\"gender-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.gender.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div class=\"sc-cond-checks\">\n            ")
+    ; __append("\">\r\n          <div class=\"sc-cond-checks\">\r\n            ")
     ;  for (const opt of GENDER_OPTIONS) { 
-    ; __append("\n              <label>\n                <input type=\"checkbox\" name=\"profile_cond_gender_values\" value=\"")
+    ; __append("\r\n              <label>\r\n                <input type=\"checkbox\" name=\"profile_cond_gender_values\" value=\"")
     ; __append(escapeFn( opt.value ))
-    ; __append("\"\n                  ")
+    ; __append("\"\r\n                  ")
     ; __append(escapeFn( pcState.gender.allowed.includes(opt.value) ? "checked" : "" ))
-    ; __append(" />\n                ")
+    ; __append(" />\r\n                ")
     ; __append(escapeFn( opt.label ))
-    ; __append("\n              </label>\n            ")
+    ; __append("\r\n              </label>\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        </div>\n      </div>\n\n      <!-- 職業 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_occupation_enabled\" value=\"1\"\n            ")
+    ; __append("\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- 職業 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_occupation_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.occupation.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('occupation-fields', this.checked)\" />\n          職業を条件にする\n        </label>\n        <div id=\"occupation-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('occupation-fields', this.checked)\" />\r\n          職業を条件にする\r\n        </label>\r\n        <div id=\"occupation-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.occupation.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div class=\"sc-cond-checks\">\n            ")
+    ; __append("\">\r\n          <div class=\"sc-cond-checks\">\r\n            ")
     ;  for (const opt of OCCUPATION_OPTIONS) { 
-    ; __append("\n              <label>\n                <input type=\"checkbox\" name=\"profile_cond_occupation_values\" value=\"")
+    ; __append("\r\n              <label>\r\n                <input type=\"checkbox\" name=\"profile_cond_occupation_values\" value=\"")
     ; __append(escapeFn( opt ))
-    ; __append("\"\n                  ")
+    ; __append("\"\r\n                  ")
     ; __append(escapeFn( pcState.occupation.allowed.includes(opt) ? "checked" : "" ))
-    ; __append(" />\n                ")
+    ; __append(" />\r\n                ")
     ; __append(escapeFn( opt ))
-    ; __append("\n              </label>\n            ")
+    ; __append("\r\n              </label>\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        </div>\n      </div>\n\n      <!-- 業種 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_industry_enabled\" value=\"1\"\n            ")
+    ; __append("\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- 業種 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_industry_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.industry.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('industry-fields', this.checked)\" />\n          業種を条件にする\n        </label>\n        <div id=\"industry-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('industry-fields', this.checked)\" />\r\n          業種を条件にする\r\n        </label>\r\n        <div id=\"industry-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.industry.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div class=\"sc-cond-checks\">\n            ")
+    ; __append("\">\r\n          <div class=\"sc-cond-checks\">\r\n            ")
     ;  for (const opt of INDUSTRY_OPTIONS) { 
-    ; __append("\n              <label>\n                <input type=\"checkbox\" name=\"profile_cond_industry_values\" value=\"")
+    ; __append("\r\n              <label>\r\n                <input type=\"checkbox\" name=\"profile_cond_industry_values\" value=\"")
     ; __append(escapeFn( opt ))
-    ; __append("\"\n                  ")
+    ; __append("\"\r\n                  ")
     ; __append(escapeFn( pcState.industry.allowed.includes(opt) ? "checked" : "" ))
-    ; __append(" />\n                ")
+    ; __append(" />\r\n                ")
     ; __append(escapeFn( opt ))
-    ; __append("\n              </label>\n            ")
+    ; __append("\r\n              </label>\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        </div>\n      </div>\n\n      <!-- 婚姻状況 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_marital_status_enabled\" value=\"1\"\n            ")
+    ; __append("\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- 婚姻状況 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_marital_status_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.marital_status.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('marital-fields', this.checked)\" />\n          婚姻状況を条件にする\n        </label>\n        <div id=\"marital-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('marital-fields', this.checked)\" />\r\n          婚姻状況を条件にする\r\n        </label>\r\n        <div id=\"marital-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.marital_status.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div class=\"sc-cond-checks\">\n            ")
+    ; __append("\">\r\n          <div class=\"sc-cond-checks\">\r\n            ")
     ;  for (const opt of MARITAL_OPTIONS) { 
-    ; __append("\n              <label>\n                <input type=\"checkbox\" name=\"profile_cond_marital_status_values\" value=\"")
+    ; __append("\r\n              <label>\r\n                <input type=\"checkbox\" name=\"profile_cond_marital_status_values\" value=\"")
     ; __append(escapeFn( opt.value ))
-    ; __append("\"\n                  ")
+    ; __append("\"\r\n                  ")
     ; __append(escapeFn( pcState.marital_status.allowed.includes(opt.value) ? "checked" : "" ))
-    ; __append(" />\n                ")
+    ; __append(" />\r\n                ")
     ; __append(escapeFn( opt.label ))
-    ; __append("\n              </label>\n            ")
+    ; __append("\r\n              </label>\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        </div>\n      </div>\n\n      <!-- 子どもの有無 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_has_children_enabled\" value=\"1\"\n            ")
+    ; __append("\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- 子どもの有無 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_has_children_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.has_children.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('children-fields', this.checked)\" />\n          子どもの有無を条件にする\n        </label>\n        <div id=\"children-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('children-fields', this.checked)\" />\r\n          子どもの有無を条件にする\r\n        </label>\r\n        <div id=\"children-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.has_children.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div class=\"sc-cond-checks\">\n            <label>\n              <input type=\"checkbox\" name=\"profile_cond_has_children_values\" value=\"true\"\n                ")
+    ; __append("\">\r\n          <div class=\"sc-cond-checks\">\r\n            <label>\r\n              <input type=\"checkbox\" name=\"profile_cond_has_children_values\" value=\"true\"\r\n                ")
     ; __append(escapeFn( pcState.has_children.allowed.includes('true') ? "checked" : "" ))
-    ; __append(" />\n              あり\n            </label>\n            <label>\n              <input type=\"checkbox\" name=\"profile_cond_has_children_values\" value=\"false\"\n                ")
+    ; __append(" />\r\n              あり\r\n            </label>\r\n            <label>\r\n              <input type=\"checkbox\" name=\"profile_cond_has_children_values\" value=\"false\"\r\n                ")
     ; __append(escapeFn( pcState.has_children.allowed.includes('false') ? "checked" : "" ))
-    ; __append(" />\n              なし\n            </label>\n          </div>\n        </div>\n      </div>\n\n      <!-- 都道府県 -->\n      <div class=\"sc-cond-block\">\n        <label class=\"sc-cond-label\">\n          <input type=\"checkbox\" name=\"profile_cond_prefecture_enabled\" value=\"1\"\n            ")
+    ; __append(" />\r\n              なし\r\n            </label>\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- 都道府県 -->\r\n      <div class=\"sc-cond-block\">\r\n        <label class=\"sc-cond-label\">\r\n          <input type=\"checkbox\" name=\"profile_cond_prefecture_enabled\" value=\"1\"\r\n            ")
     ; __append(escapeFn( pcState.prefecture.enabled ? "checked" : "" ))
-    ; __append("\n            onchange=\"toggleCondFields('prefecture-fields', this.checked)\" />\n          都道府県を条件にする\n        </label>\n        <div id=\"prefecture-fields\" class=\"sc-cond-fields\" style=\"")
+    ; __append("\r\n            onchange=\"toggleCondFields('prefecture-fields', this.checked)\" />\r\n          都道府県を条件にする\r\n        </label>\r\n        <div id=\"prefecture-fields\" class=\"sc-cond-fields\" style=\"")
     ; __append(escapeFn( pcState.prefecture.enabled ? '' : 'display:none' ))
-    ; __append("\">\n          <div class=\"sc-pref-grid\">\n            ")
+    ; __append("\">\r\n          <div class=\"sc-pref-grid\">\r\n            ")
     ;  for (const pref of PREFECTURES) { 
-    ; __append("\n              <label>\n                <input type=\"checkbox\" name=\"profile_cond_prefecture_values\" value=\"")
+    ; __append("\r\n              <label>\r\n                <input type=\"checkbox\" name=\"profile_cond_prefecture_values\" value=\"")
     ; __append(escapeFn( pref ))
-    ; __append("\"\n                  ")
+    ; __append("\"\r\n                  ")
     ; __append(escapeFn( pcState.prefecture.allowed.includes(pref) ? "checked" : "" ))
-    ; __append(" />\n                ")
+    ; __append(" />\r\n                ")
     ; __append(escapeFn( pref ))
-    ; __append("\n              </label>\n            ")
+    ; __append("\r\n              </label>\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        </div>\n      </div>\n\n      <h3 style=\"margin:16px 0 8px\">■ 設問によるスクリーニング</h3>\n      <div style=\"background:#f0faf5;border:1px solid #b2dcc8;border-radius:8px;padding:12px;font-size:13px;color:#444;line-height:1.7\">\n        各設問の「スクリーニング設問にする」チェックをONにすることで、その設問がスクリーニング設問として扱われます。<br>\n        スクリーニング設問への回答後、上記マイページ条件と合わせて pass / fail を判定します。\n        ")
+    ; __append("\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <h3 style=\"margin:16px 0 8px\">■ 設問によるスクリーニング</h3>\r\n      <div style=\"background:#f0faf5;border:1px solid #b2dcc8;border-radius:8px;padding:12px;font-size:13px;color:#444;line-height:1.7\">\r\n        各設問の「スクリーニング設問にする」チェックをONにすることで、その設問がスクリーニング設問として扱われます。<br>\r\n        スクリーニング設問への回答後、上記マイページ条件と合わせて pass / fail を判定します。\r\n        ")
     ;  if (project?.id) { 
-    ; __append("\n          <br>&rarr; <a href=\"/admin/projects/")
+    ; __append("\r\n          <br>&rarr; <a href=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
-    ; __append("/questions\">設問管理画面で設定する</a>\n        ")
+    ; __append("/questions\">設問管理画面で設定する</a>\r\n        ")
     ;  } 
-    ; __append("\n        ")
+    ; __append("\r\n        ")
     ;  if (sqList.length > 0) { 
-    ; __append("\n          <br><strong>現在のスクリーニング設問: ")
+    ; __append("\r\n          <br><strong>現在のスクリーニング設問: ")
     ; __append(escapeFn( sqList.length ))
     ; __append("件</strong>（")
     ; __append(escapeFn( sqList.map(q => q.question_code).join('、') ))
-    ; __append("）\n        ")
+    ; __append("）\r\n        ")
     ;  } else { 
-    ; __append("\n          <br><span class=\"muted\">現在スクリーニング設問はありません。</span>\n        ")
+    ; __append("\r\n          <br><span class=\"muted\">現在スクリーニング設問はありません。</span>\r\n        ")
     ;  } 
-    ; __append("\n      </div>\n\n      <h3 style=\"margin:16px 0 8px\">■ メッセージ</h3>\n      <label>\n        通過時メッセージ\n        <textarea name=\"screening_pass_message\" placeholder=\"省略時：スクリーニングを通過しました。次のステップへお進みください。\">")
+    ; __append("\r\n      </div>\r\n\r\n      <h3 style=\"margin:16px 0 8px\">■ メッセージ</h3>\r\n      <label>\r\n        通過時メッセージ\r\n        <textarea name=\"screening_pass_message\" placeholder=\"省略時：スクリーニングを通過しました。次のステップへお進みください。\">")
     ; __append(escapeFn( sc.pass_message || "" ))
-    ; __append("</textarea>\n      </label>\n      <label>\n        非通過時メッセージ\n        <textarea name=\"screening_fail_message\" placeholder=\"省略時：今回はご参加いただけませんでした。またの機会にご協力をお願いします。\">")
+    ; __append("</textarea>\r\n      </label>\r\n      <label>\r\n        非通過時メッセージ\r\n        <textarea name=\"screening_fail_message\" placeholder=\"省略時：今回はご参加いただけませんでした。またの機会にご協力をお願いします。\">")
     ; __append(escapeFn( sc.fail_message || "" ))
-    ; __append("</textarea>\n      </label>\n\n    </div>\n  </section>\n\n  ")
+    ; __append("</textarea>\r\n      </label>\r\n\r\n    </div>\r\n  </section>\r\n\r\n  ")
     ; 
     // ──────────────────────────────────────────────
     // 5. AIプロンプト設定
@@ -6905,7 +6905,7 @@ function encode_char(c) {
       { key: "comparability_first",      label: "比較可能性優先" }
     ];
   
-    ; __append("\n\n  <details class=\"editor-section\" id=\"ai-prompt-section\">\n    <summary class=\"summary-toggle\">5. AIプロンプト設定</summary>\n    <div class=\"stack\" style=\"margin-top:14px\">\n      <p class=\"helper-text\">\n        プロンプト本文（systemPrompt / userPrompt / テンプレート）の編集は<a href=\"/admin/prompt-packages\" target=\"_blank\">プロンプトパッケージ画面</a>に集約されています。\n        この画面では「どのパッケージ・公開バージョンを使うか」と「このプロジェクト固有の方針の上書き」のみを設定します。\n      </p>\n\n      ")
+    ; __append("\r\n\r\n  <details class=\"editor-section\" id=\"ai-prompt-section\">\r\n    <summary class=\"summary-toggle\">5. AIプロンプト設定</summary>\r\n    <div class=\"stack\" style=\"margin-top:14px\">\r\n      <p class=\"helper-text\">\r\n        プロンプト本文（systemPrompt / userPrompt / テンプレート）の編集は<a href=\"/admin/prompt-packages\" target=\"_blank\">プロンプトパッケージ画面</a>に集約されています。\r\n        この画面では「どのパッケージ・公開バージョンを使うか」と「このプロジェクト固有の方針の上書き」のみを設定します。\r\n      </p>\r\n\r\n      ")
     ; 
         // 新規プロジェクトはパッケージ運用を既定にする（プロンプト本文はパッケージ画面で一元管理）
         const currentPromptMode = project ? (project.ai_prompt_mode || 'custom') : 'package';
@@ -6940,188 +6940,188 @@ function encode_char(c) {
         const overrideRestrictionsEnabled = Array.isArray(currentOverridePolicy.restrictions);
         const currentOverrideRestrictions = overrideRestrictionsEnabled ? currentOverridePolicy.restrictions : [];
       
-    ; __append("\n\n      <!-- Phase 8: 現在適用中のAIプロンプト状態パネル（プロジェクト画面は参照と選択のみ） -->\n      <div style=\"border:1px solid #c8dcd6;border-radius:10px;padding:14px 16px;background:#fff;margin-bottom:12px\">\n        <h3 style=\"margin:0 0 10px;font-size:14px;font-weight:700\">")
+    ; __append("\r\n\r\n      <!-- Phase 8: 現在適用中のAIプロンプト状態パネル（プロジェクト画面は参照と選択のみ） -->\r\n      <div style=\"border:1px solid #c8dcd6;border-radius:10px;padding:14px 16px;background:#fff;margin-bottom:12px\">\r\n        <h3 style=\"margin:0 0 10px;font-size:14px;font-weight:700\">")
     ; __append(escapeFn( isDefaultPreselect ? '作成時に適用されるAIプロンプト' : '現在適用中のAIプロンプト' ))
-    ; __append("</h3>\n        ")
+    ; __append("</h3>\r\n        ")
     ;  if (currentPromptMode === 'package' && currentPkg && currentVersion) { 
-    ; __append("\n          ")
+    ; __append("\r\n          ")
     ;  if (isDefaultPreselect) { 
-    ; __append("\n            <p style=\"margin:0 0 10px;font-size:12px;color:#60726f\">標準として公開中のパッケージを既定で選択しています。変更する場合は下の「適用するプロンプトパッケージ」で選び直してください。</p>\n          ")
+    ; __append("\r\n            <p style=\"margin:0 0 10px;font-size:12px;color:#60726f\">標準として公開中のパッケージを既定で選択しています。変更する場合は下の「適用するプロンプトパッケージ」で選び直してください。</p>\r\n          ")
     ;  } 
-    ; __append("\n          <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:13px\">\n            <div><span class=\"muted\">モード</span><br><strong>プロンプトパッケージ</strong></div>\n            <div><span class=\"muted\">パッケージ</span><br><strong>")
+    ; __append("\r\n          <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:13px\">\r\n            <div><span class=\"muted\">モード</span><br><strong>プロンプトパッケージ</strong></div>\r\n            <div><span class=\"muted\">パッケージ</span><br><strong>")
     ; __append(escapeFn( currentPkg.name ))
-    ; __append("</strong></div>\n            <div><span class=\"muted\">バージョン</span><br><strong>v")
+    ; __append("</strong></div>\r\n            <div><span class=\"muted\">バージョン</span><br><strong>v")
     ; __append(escapeFn( currentVersion.version_no ))
-    ; __append("</strong></div>\n            <div><span class=\"muted\">公開状態</span><br>\n              ")
+    ; __append("</strong></div>\r\n            <div><span class=\"muted\">公開状態</span><br>\r\n              ")
     ;  if (currentVersion.status === 'published') { 
-    ; __append("\n                <span style=\"background:#e8f5ef;color:#1a7a5a;padding:1px 8px;border-radius:4px;font-weight:600\">公開中</span>\n              ")
+    ; __append("\r\n                <span style=\"background:#e8f5ef;color:#1a7a5a;padding:1px 8px;border-radius:4px;font-weight:600\">公開中</span>\r\n              ")
     ;  } else { 
-    ; __append("\n                <span style=\"background:#fff3e0;color:#b36200;padding:1px 8px;border-radius:4px;font-weight:600\">アーカイブ（実行時は公開版へfallback）</span>\n              ")
+    ; __append("\r\n                <span style=\"background:#fff3e0;color:#b36200;padding:1px 8px;border-radius:4px;font-weight:600\">アーカイブ（実行時は公開版へfallback）</span>\r\n              ")
     ;  } 
-    ; __append("\n            </div>\n            <div><span class=\"muted\">最終更新</span><br><strong>")
+    ; __append("\r\n            </div>\r\n            <div><span class=\"muted\">最終更新</span><br><strong>")
     ; __append(escapeFn( currentVersion.updated_at ? new Date(currentVersion.updated_at).toLocaleString('ja-JP') : '—' ))
-    ; __append("</strong></div>\n          </div>\n        ")
+    ; __append("</strong></div>\r\n          </div>\r\n        ")
     ;  } else if (currentPromptMode === 'package') { 
-    ; __append("\n          <p style=\"margin:0;font-size:13px;color:#b36200\">パッケージ未選択です。下で公開済みパッケージ・バージョンを選択してください。</p>\n        ")
+    ; __append("\r\n          <p style=\"margin:0;font-size:13px;color:#b36200\">パッケージ未選択です。下で公開済みパッケージ・バージョンを選択してください。</p>\r\n        ")
     ;  } else { 
-    ; __append("\n          <p style=\"margin:0;font-size:13px;color:#60726f\">\n            モード: <strong>プロジェクト個別設定（非推奨・後方互換）</strong>。プロンプトパッケージへの移行を推奨します。\n          </p>\n        ")
+    ; __append("\r\n          <p style=\"margin:0;font-size:13px;color:#60726f\">\r\n            モード: <strong>プロジェクト個別設定（非推奨・後方互換）</strong>。プロンプトパッケージへの移行を推奨します。\r\n          </p>\r\n        ")
     ;  } 
-    ; __append("\n        <div style=\"margin-top:12px;display:flex;gap:10px;flex-wrap:wrap\">\n          <a href=\"/admin/prompt-packages\" target=\"_blank\"\n            style=\"font-size:12px;padding:5px 14px;background:#1a7a5a;color:#fff;border-radius:6px;text-decoration:none\">\n            プロンプトパッケージ管理へ移動\n          </a>\n          <a href=\"#prompt-package-area\"\n            style=\"font-size:12px;padding:5px 14px;background:#fff;color:#1a7a5a;border:1px solid #1a7a5a;border-radius:6px;text-decoration:none\">\n            このプロジェクトに適用するパッケージを変更\n          </a>\n        </div>\n      </div>\n\n      <!-- パッケージ選択 UI -->\n      <div style=\"border:1px solid #c8dcd6;border-radius:10px;padding:16px;background:#f7fbf9;margin-bottom:4px\">\n        <h3 style=\"margin:0 0 10px;font-size:14px;font-weight:700\">適用するプロンプトパッケージ</h3>\n\n        ")
+    ; __append("\r\n        <div style=\"margin-top:12px;display:flex;gap:10px;flex-wrap:wrap\">\r\n          <a href=\"/admin/prompt-packages\" target=\"_blank\"\r\n            style=\"font-size:12px;padding:5px 14px;background:#1a7a5a;color:#fff;border-radius:6px;text-decoration:none\">\r\n            プロンプトパッケージ管理へ移動\r\n          </a>\r\n          <a href=\"#prompt-package-area\"\r\n            style=\"font-size:12px;padding:5px 14px;background:#fff;color:#1a7a5a;border:1px solid #1a7a5a;border-radius:6px;text-decoration:none\">\r\n            このプロジェクトに適用するパッケージを変更\r\n          </a>\r\n        </div>\r\n      </div>\r\n\r\n      <!-- パッケージ選択 UI -->\r\n      <div style=\"border:1px solid #c8dcd6;border-radius:10px;padding:16px;background:#f7fbf9;margin-bottom:4px\">\r\n        <h3 style=\"margin:0 0 10px;font-size:14px;font-weight:700\">適用するプロンプトパッケージ</h3>\r\n\r\n        ")
     ; 
           // Phase B: プロジェクト編集画面は「適用先選択」のみ。モードはラジオではなく hidden で送る。
           //  - 新規 / 既存 package プロジェクト → package
           //  - 既存 custom（legacy）プロジェクト → custom を維持（パッケージ選択時に JS で package へ昇格）
           const initialPromptMode = currentPromptMode === 'custom' ? 'custom' : 'package';
         
-    ; __append("\n        <input type=\"hidden\" name=\"ai_prompt_mode\" id=\"ai_prompt_mode_hidden\"\n          data-initial=\"")
+    ; __append("\r\n        <input type=\"hidden\" name=\"ai_prompt_mode\" id=\"ai_prompt_mode_hidden\"\r\n          data-initial=\"")
     ; __append(escapeFn( initialPromptMode ))
     ; __append("\" value=\"")
     ; __append(escapeFn( initialPromptMode ))
-    ; __append("\" />\n\n        ")
+    ; __append("\" />\r\n\r\n        ")
     ;  if (currentPromptMode === 'custom') { 
-    ; __append("\n          <div style=\"background:#f4f6f5;border:1px solid #d8e3e0;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#60726f\">\n            このプロジェクトは旧「プロジェクト個別設定（custom・非推奨）」で動作しています。プロンプト本文・方針はこの画面では編集できません。\n            <strong>公開済みパッケージを選択すると package モードへ移行します。</strong>\n            ")
+    ; __append("\r\n          <div style=\"background:#f4f6f5;border:1px solid #d8e3e0;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#60726f\">\r\n            このプロジェクトは旧「プロジェクト個別設定（custom・非推奨）」で動作しています。プロンプト本文・方針はこの画面では編集できません。\r\n            <strong>公開済みパッケージを選択すると package モードへ移行します。</strong>\r\n            ")
     ;  if (project && project.id) { 
-    ; __append("\n              既存の個別設定は<a href=\"/admin/projects/")
+    ; __append("\r\n              既存の個別設定は<a href=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
-    ; __append("/prompt-package-history\" target=\"_blank\" style=\"color:#1a7a5a\">変更履歴</a>から確認できます。\n            ")
+    ; __append("/prompt-package-history\" target=\"_blank\" style=\"color:#1a7a5a\">変更履歴</a>から確認できます。\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        ")
+    ; __append("\r\n          </div>\r\n        ")
     ;  } 
-    ; __append("\n\n        <div id=\"prompt-package-area\" style=\"display:block\">\n          ")
+    ; __append("\r\n\r\n        <div id=\"prompt-package-area\" style=\"display:block\">\r\n          ")
     ;  if (locals.packageFallbackWarning !== undefined && packageFallbackWarning !== null) { 
-    ; __append("\n            <div style=\"background:#fff8e1;border:1px solid #f9a825;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px\">\n              <strong style=\"color:#b36200\">⚠ 設定中のパッケージバージョンは archived のため、公開中の最新バージョンを使用しています。</strong>\n              ")
+    ; __append("\r\n            <div style=\"background:#fff8e1;border:1px solid #f9a825;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px\">\r\n              <strong style=\"color:#b36200\">⚠ 設定中のパッケージバージョンは archived のため、公開中の最新バージョンを使用しています。</strong>\r\n              ")
     ;  if (packageFallbackWarning) { 
-    ; __append("\n                <span style=\"display:block;margin-top:4px;color:#60726f\">\n                  現在適用中: v")
+    ; __append("\r\n                <span style=\"display:block;margin-top:4px;color:#60726f\">\r\n                  現在適用中: v")
     ; __append(escapeFn( packageFallbackWarning.version_no ))
-    ; __append("（公開中）\n                  <a href=\"#prompt-package-area\" style=\"margin-left:8px;color:#1a7a5a\">↓ パッケージを再選択してください</a>\n                </span>\n              ")
+    ; __append("（公開中）\r\n                  <a href=\"#prompt-package-area\" style=\"margin-left:8px;color:#1a7a5a\">↓ パッケージを再選択してください</a>\r\n                </span>\r\n              ")
     ;  } else { 
-    ; __append("\n                <span style=\"display:block;margin-top:4px;color:#c62828\">公開中バージョンが存在しないため、AIプロンプトはカスタム設定で動作しています。</span>\n              ")
+    ; __append("\r\n                <span style=\"display:block;margin-top:4px;color:#c62828\">公開中バージョンが存在しないため、AIプロンプトはカスタム設定で動作しています。</span>\r\n              ")
     ;  } 
-    ; __append("\n            </div>\n          ")
+    ; __append("\r\n            </div>\r\n          ")
     ;  } 
-    ; __append("\n          ")
+    ; __append("\r\n          ")
     ;  if (selectablePackages.length === 0) { 
-    ; __append("\n            <p class=\"helper-text\" style=\"color:#b36200\">適用可能なプロンプトパッケージがありません。先に<a href=\"/admin/prompt-packages\">パッケージを作成・公開</a>してください。</p>\n          ")
+    ; __append("\r\n            <p class=\"helper-text\" style=\"color:#b36200\">適用可能なプロンプトパッケージがありません。先に<a href=\"/admin/prompt-packages\">パッケージを作成・公開</a>してください。</p>\r\n          ")
     ;  } else { 
-    ; __append("\n            <!-- Phase 6-A: パッケージ → バージョンの2段選択 -->\n            <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:760px\">\n              <label style=\"display:block;font-size:13px\">\n                1. パッケージを選択\n                <select id=\"pkg-package-select\" onchange=\"onPackageSelectChange()\" style=\"margin-top:4px;width:100%\">\n                  <option value=\"\">-- パッケージを選択してください --</option>\n                  ")
+    ; __append("\r\n            <!-- Phase 6-A: パッケージ → バージョンの2段選択 -->\r\n            <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:760px\">\r\n              <label style=\"display:block;font-size:13px\">\r\n                1. パッケージを選択\r\n                <select id=\"pkg-package-select\" onchange=\"onPackageSelectChange()\" style=\"margin-top:4px;width:100%\">\r\n                  <option value=\"\">-- パッケージを選択してください --</option>\r\n                  ")
     ;  for (const pkg of selectablePackages) { 
-    ; __append("\n                    <option value=\"")
+    ; __append("\r\n                    <option value=\"")
     ; __append(escapeFn( pkg.id ))
     ; __append("\" ")
     ; __append(escapeFn( (currentPkg && currentPkg.id === pkg.id) ? 'selected' : '' ))
-    ; __append(">\n                      ")
+    ; __append(">\r\n                      ")
     ; __append(escapeFn( pkg.name ))
     ;  if (pkg.description) { 
     ; __append(" · ")
     ; __append(escapeFn( pkg.description ))
     ;  } 
-    ; __append("\n                    </option>\n                  ")
+    ; __append("\r\n                    </option>\r\n                  ")
     ;  } 
-    ; __append("\n                </select>\n              </label>\n              <label style=\"display:block;font-size:13px\">\n                2. バージョンを選択\n                <select name=\"ai_prompt_package_version_id\" id=\"pkg-version-select\" onchange=\"syncPromptMode()\" style=\"margin-top:4px;width:100%\">\n                  ")
+    ; __append("\r\n                </select>\r\n              </label>\r\n              <label style=\"display:block;font-size:13px\">\r\n                2. バージョンを選択\r\n                <select name=\"ai_prompt_package_version_id\" id=\"pkg-version-select\" onchange=\"syncPromptMode()\" style=\"margin-top:4px;width:100%\">\r\n                  ")
     ;  if (currentPkg) { 
-    ; __append("\n                    ")
+    ; __append("\r\n                    ")
     ;  for (const v of currentPkg.selectable_versions) { 
-    ; __append("\n                      <option value=\"")
+    ; __append("\r\n                      <option value=\"")
     ; __append(escapeFn( v.id ))
     ; __append("\" ")
     ; __append(escapeFn( (currentPackageVersionId === v.id) ? 'selected' : '' ))
-    ; __append(">\n                        v")
+    ; __append(">\r\n                        v")
     ; __append(escapeFn( v.version_no ))
     ; __append(escapeFn( v.status === 'published' ? '（公開中）' : '（アーカイブ・実行時は公開版へfallback）' ))
     ;  if (v.change_note) { 
     ; __append(" · ")
     ; __append(escapeFn( v.change_note ))
     ;  } 
-    ; __append("\n                      </option>\n                    ")
+    ; __append("\r\n                      </option>\r\n                    ")
     ;  } 
-    ; __append("\n                  ")
+    ; __append("\r\n                  ")
     ;  } else { 
-    ; __append("\n                    <option value=\"\">-- 先にパッケージを選択 --</option>\n                  ")
+    ; __append("\r\n                    <option value=\"\">-- 先にパッケージを選択 --</option>\r\n                  ")
     ;  } 
-    ; __append("\n                </select>\n              </label>\n            </div>\n            <p style=\"margin:6px 0 0\">\n              <a id=\"pkg-detail-link\" href=\"")
+    ; __append("\r\n                </select>\r\n              </label>\r\n            </div>\r\n            <p style=\"margin:6px 0 0\">\r\n              <a id=\"pkg-detail-link\" href=\"")
     ; __append(escapeFn( currentPkg ? '/admin/prompt-packages/' + currentPkg.id : '#' ))
-    ; __append("\" target=\"_blank\"\n                style=\"font-size:12px;color:#1a7a5a;")
+    ; __append("\" target=\"_blank\"\r\n                style=\"font-size:12px;color:#1a7a5a;")
     ; __append(escapeFn( currentPkg ? '' : 'display:none' ))
-    ; __append("\">\n                選択中パッケージの詳細を確認 →\n              </a>\n            </p>\n\n            <!-- Phase 5-A: 適用前プレビュー -->\n            <div style=\"margin-top:10px\">\n              <button type=\"button\" id=\"pkg-preview-btn\" onclick=\"loadPackagePreview()\"\n                style=\"font-size:12px;padding:4px 12px;border:1px solid #1a7a5a;color:#1a7a5a;background:#fff;border-radius:6px;cursor:pointer\">\n                選択中バージョンの内容をプレビュー\n              </button>\n              <span id=\"pkg-preview-status\" style=\"font-size:12px;color:#60726f;margin-left:8px\"></span>\n            </div>\n            <div id=\"pkg-preview-area\" style=\"display:none;margin-top:10px;border:1px solid #d8e3e0;border-radius:8px;background:#fff;padding:12px 14px;font-size:12px\"></div>\n\n            <label style=\"display:block;margin-top:10px;font-size:13px\">\n              変更理由（任意・履歴に記録されます）\n              <input type=\"text\" name=\"package_change_reason\" placeholder=\"例: 女性向け対象に変更\" style=\"margin-top:4px;width:100%;max-width:480px\" />\n            </label>\n\n            <!-- Phase B: 個別オーバーライド編集UIは撤去（プロジェクト画面は適用先選択のみ）。\n                 既存の ai_prompt_overrides_json は保全されるが新規編集は不可。下に read-only 表示のみ残す。 -->\n            ")
+    ; __append("\">\r\n                選択中パッケージの詳細を確認 →\r\n              </a>\r\n            </p>\r\n\r\n            <!-- Phase 5-A: 適用前プレビュー -->\r\n            <div style=\"margin-top:10px\">\r\n              <button type=\"button\" id=\"pkg-preview-btn\" onclick=\"loadPackagePreview()\"\r\n                style=\"font-size:12px;padding:4px 12px;border:1px solid #1a7a5a;color:#1a7a5a;background:#fff;border-radius:6px;cursor:pointer\">\r\n                選択中バージョンの内容をプレビュー\r\n              </button>\r\n              <span id=\"pkg-preview-status\" style=\"font-size:12px;color:#60726f;margin-left:8px\"></span>\r\n            </div>\r\n            <div id=\"pkg-preview-area\" style=\"display:none;margin-top:10px;border:1px solid #d8e3e0;border-radius:8px;background:#fff;padding:12px 14px;font-size:12px\"></div>\r\n\r\n            <label style=\"display:block;margin-top:10px;font-size:13px\">\r\n              変更理由（任意・履歴に記録されます）\r\n              <input type=\"text\" name=\"package_change_reason\" placeholder=\"例: 女性向け対象に変更\" style=\"margin-top:4px;width:100%;max-width:480px\" />\r\n            </label>\r\n\r\n            <!-- Phase B: 個別オーバーライド編集UIは撤去（プロジェクト画面は適用先選択のみ）。\r\n                 既存の ai_prompt_overrides_json は保全されるが新規編集は不可。下に read-only 表示のみ残す。 -->\r\n            ")
     ;  if (Object.keys(currentOverridePolicy).length > 0) { 
-    ; __append("\n              <div style=\"margin-top:14px;border:1px solid #f0d8b8;border-radius:10px;padding:10px 14px;background:#fffaf2;font-size:12px;color:#60726f\">\n                <strong style=\"color:#b36200\">個別オーバーライド（非推奨・読み取り専用）</strong>\n                <span style=\"margin-left:6px\">このプロジェクトには過去に設定されたパッケージ上書きが ")
+    ; __append("\r\n              <div style=\"margin-top:14px;border:1px solid #f0d8b8;border-radius:10px;padding:10px 14px;background:#fffaf2;font-size:12px;color:#60726f\">\r\n                <strong style=\"color:#b36200\">個別オーバーライド（非推奨・読み取り専用）</strong>\r\n                <span style=\"margin-left:6px\">このプロジェクトには過去に設定されたパッケージ上書きが ")
     ; __append(escapeFn( Object.keys(currentOverridePolicy).length ))
-    ; __append(" 項目あります（実行時に適用されますが deprecated）。</span>\n                <code style=\"display:block;margin-top:6px;white-space:pre-wrap;background:#fff;border:1px solid #eadfcb;border-radius:6px;padding:6px 8px\">")
+    ; __append(" 項目あります（実行時に適用されますが deprecated）。</span>\r\n                <code style=\"display:block;margin-top:6px;white-space:pre-wrap;background:#fff;border:1px solid #eadfcb;border-radius:6px;padding:6px 8px\">")
     ; __append(escapeFn( JSON.stringify(currentOverridePolicy) ))
-    ; __append("</code>\n              </div>\n            ")
+    ; __append("</code>\r\n              </div>\r\n            ")
     ;  } 
-    ; __append("\n          ")
+    ; __append("\r\n          ")
     ;  } 
-    ; __append("\n        </div>\n        ")
+    ; __append("\r\n        </div>\r\n        ")
     ;  if (project && project.id) { 
-    ; __append("\n          <p style=\"margin-top:8px;font-size:12px\">\n            <a href=\"/admin/projects/")
+    ; __append("\r\n          <p style=\"margin-top:8px;font-size:12px\">\r\n            <a href=\"/admin/projects/")
     ; __append(escapeFn( project.id ))
-    ; __append("/prompt-package-history\" target=\"_blank\" style=\"color:#60726f\">\n              AIプロンプト変更履歴を確認 →\n            </a>\n          </p>\n        ")
+    ; __append("/prompt-package-history\" target=\"_blank\" style=\"color:#60726f\">\r\n              AIプロンプト変更履歴を確認 →\r\n            </a>\r\n          </p>\r\n        ")
     ;  } 
-    ; __append("\n\n      </div>\n\n      <!-- Phase B: プロジェクト個別の policy 編集（旧 Section A）と override 編集は撤去。\n           プロンプト方針・本文の真実はパッケージバージョンに集約。既存 custom データは controller 側で保全。 -->\n\n      <!-- Phase 6-A: プロンプト本文の編集UIは撤去（パッケージ画面に集約）。動作確認のみ残す -->\n      ")
+    ; __append("\r\n\r\n      </div>\r\n\r\n      <!-- Phase B: プロジェクト個別の policy 編集（旧 Section A）と override 編集は撤去。\r\n           プロンプト方針・本文の真実はパッケージバージョンに集約。既存 custom データは controller 側で保全。 -->\r\n\r\n      <!-- Phase 6-A: プロンプト本文の編集UIは撤去（パッケージ画面に集約）。動作確認のみ残す -->\r\n      ")
     ;  if (project && project.id) { 
-    ; __append("\n        <details style=\"border:1px solid #d8e3e0;border-radius:10px;padding:10px 14px;background:#fff\">\n          <summary style=\"cursor:pointer;font-weight:600;font-size:13px\">プロンプト動作確認（プレビュー / テスト実行）</summary>\n          <div style=\"margin-top:10px\">\n            <p class=\"helper-text\" style=\"margin-bottom:8px\">\n              現在の設定（パッケージ / 個別設定）で実際に使われるプロンプトを確認できます。本文の編集は\n              <a href=\"/admin/prompt-packages\" target=\"_blank\">プロンプトパッケージ画面</a>で行ってください。\n            </p>\n\n            <!-- 用途フィルタ＋凡例（version-form と同方式の配置可視化） -->\n            <div style=\"background:#f8faf9;border:1px solid #e0e8e4;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px\">\n              <div style=\"display:flex;gap:14px;align-items:center;flex-wrap:wrap\">\n                <label style=\"font-weight:600;color:#1a4d3a\">用途で絞り込み\n                  <select id=\"rf-family-filter\" style=\"margin-left:6px;font-size:12px;padding:2px 6px\">\n                    <option value=\"all\">すべて表示</option>\n                    <option value=\"conversation\">会話系（アンケート・インタビュー）</option>\n                    <option value=\"research_infra\">調査基盤系（AI状態・横断分析）</option>\n                    <option value=\"post\">投稿系（日記・愚痴・ペルソナ）</option>\n                    <option value=\"admin_tool\">管理ツール系（フロー生成・設問候補）</option>\n                  </select>\n                </label>\n                <label style=\"cursor:pointer;color:#48635c\"><input type=\"checkbox\" id=\"rf-hide-dormant\" /> 休眠キーを隠す</label>\n                <label style=\"cursor:pointer;color:#48635c\"><input type=\"checkbox\" id=\"rf-probe-only\" /> 🔍 深掘り関連のみ</label>\n                <span id=\"rf-filter-count\" style=\"margin-left:auto;color:#8a9a96\"></span>\n              </div>\n              <div style=\"margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;color:#60726f\">\n                <span>凡例:</span>\n                <span><span style=\"background:#fff3e0;color:#b25a00;border:1px solid #f0c98a;border-radius:4px;padding:0 5px\">🔍 深掘り影響</span></span>\n                <span><span style=\"background:#eceff1;color:#78909c;border:1px solid #cfd8dc;border-radius:4px;padding:0 5px\">💤 休眠</span></span>\n                <span><span style=\"background:#eef4ff;color:#3a5a9a;border:1px solid #cdd9f0;border-radius:4px;padding:0 5px\">発火文脈</span></span>\n              </div>\n            </div>\n\n            ")
+    ; __append("\r\n        <details style=\"border:1px solid #d8e3e0;border-radius:10px;padding:10px 14px;background:#fff\">\r\n          <summary style=\"cursor:pointer;font-weight:600;font-size:13px\">プロンプト動作確認（プレビュー / テスト実行）</summary>\r\n          <div style=\"margin-top:10px\">\r\n            <p class=\"helper-text\" style=\"margin-bottom:8px\">\r\n              現在の設定（パッケージ / 個別設定）で実際に使われるプロンプトを確認できます。本文の編集は\r\n              <a href=\"/admin/prompt-packages\" target=\"_blank\">プロンプトパッケージ画面</a>で行ってください。\r\n            </p>\r\n\r\n            <!-- 用途フィルタ＋凡例（version-form と同方式の配置可視化） -->\r\n            <div style=\"background:#f8faf9;border:1px solid #e0e8e4;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px\">\r\n              <div style=\"display:flex;gap:14px;align-items:center;flex-wrap:wrap\">\r\n                <label style=\"font-weight:600;color:#1a4d3a\">用途で絞り込み\r\n                  <select id=\"rf-family-filter\" style=\"margin-left:6px;font-size:12px;padding:2px 6px\">\r\n                    <option value=\"all\">すべて表示</option>\r\n                    <option value=\"conversation\">会話系（アンケート・インタビュー）</option>\r\n                    <option value=\"research_infra\">調査基盤系（AI状態・横断分析）</option>\r\n                    <option value=\"post\">投稿系（日記・愚痴・ペルソナ）</option>\r\n                    <option value=\"admin_tool\">管理ツール系（フロー生成・設問候補）</option>\r\n                  </select>\r\n                </label>\r\n                <label style=\"cursor:pointer;color:#48635c\"><input type=\"checkbox\" id=\"rf-hide-dormant\" /> 休眠キーを隠す</label>\r\n                <label style=\"cursor:pointer;color:#48635c\"><input type=\"checkbox\" id=\"rf-probe-only\" /> 🔍 深掘り関連のみ</label>\r\n                <span id=\"rf-filter-count\" style=\"margin-left:auto;color:#8a9a96\"></span>\r\n              </div>\r\n              <div style=\"margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;color:#60726f\">\r\n                <span>凡例:</span>\r\n                <span><span style=\"background:#fff3e0;color:#b25a00;border:1px solid #f0c98a;border-radius:4px;padding:0 5px\">🔍 深掘り影響</span></span>\r\n                <span><span style=\"background:#eceff1;color:#78909c;border:1px solid #cfd8dc;border-radius:4px;padding:0 5px\">💤 休眠</span></span>\r\n                <span><span style=\"background:#eef4ff;color:#3a5a9a;border:1px solid #cdd9f0;border-radius:4px;padding:0 5px\">発火文脈</span></span>\r\n              </div>\r\n            </div>\r\n\r\n            ")
     ; 
               // version-form と同じ系統グルーピング（PROMPT_FAMILY_ORDER 順）。プレビュー/テスト挙動は変えない。
               const RF_FAMILY_ORDER = ['conversation','research_infra','post','admin_tool'];
               const rfGrouped = {};
               for (const d of safePromptKeyDefs) { (rfGrouped[d.family] = rfGrouped[d.family] || []).push(d); }
             
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  for (const fam of RF_FAMILY_ORDER) { if (!rfGrouped[fam] || !rfGrouped[fam].length) continue; 
-    ; __append("\n              <div data-rf-fam-group=\"")
+    ; __append("\r\n              <div data-rf-fam-group=\"")
     ; __append(escapeFn( fam ))
-    ; __append("\" style=\"margin:12px 0 4px;padding:6px 10px;background:#eef4f2;border-left:4px solid #1a7a5a;border-radius:0 6px 6px 0;font-weight:700;font-size:12px;color:#1a4d3a\">\n                ")
+    ; __append("\" style=\"margin:12px 0 4px;padding:6px 10px;background:#eef4f2;border-left:4px solid #1a7a5a;border-radius:0 6px 6px 0;font-weight:700;font-size:12px;color:#1a4d3a\">\r\n                ")
     ; __append(escapeFn( rfGrouped[fam][0].familyLabel ))
-    ; __append("\n                <span style=\"font-weight:normal;font-size:11px;color:#5a6b80\">（")
+    ; __append("\r\n                <span style=\"font-weight:normal;font-size:11px;color:#5a6b80\">（")
     ; __append(escapeFn( rfGrouped[fam].length ))
-    ; __append("キー）</span>\n              </div>\n              ")
+    ; __append("キー）</span>\r\n              </div>\r\n              ")
     ;  for (const pkDef of rfGrouped[fam]) { 
-    ; __append("\n              <div data-rf-pk-card data-fam=\"")
+    ; __append("\r\n              <div data-rf-pk-card data-fam=\"")
     ; __append(escapeFn( pkDef.family ))
     ; __append("\" data-dormant=\"")
     ; __append(escapeFn( pkDef.dormant ? '1' : '0' ))
     ; __append("\" data-probe=\"")
     ; __append(escapeFn( pkDef.probeImpact ? '1' : '0' ))
-    ; __append("\"\n                style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #eef4f2;font-size:12px\">\n                <span style=\"flex:1;min-width:220px\">\n                  <strong>")
+    ; __append("\"\r\n                style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #eef4f2;font-size:12px\">\r\n                <span style=\"flex:1;min-width:220px\">\r\n                  <strong>")
     ; __append(escapeFn( pkDef.label ))
-    ; __append("</strong>\n                  <span class=\"muted\" style=\"font-weight:normal\">(")
+    ; __append("</strong>\r\n                  <span class=\"muted\" style=\"font-weight:normal\">(")
     ; __append(escapeFn( pkDef.key ))
-    ; __append(")</span>\n                  ")
+    ; __append(")</span>\r\n                  ")
     ;  if (pkDef.probeImpact) { 
-    ; __append("\n                    <span title=\"このプロンプトは深掘りの判定・生成を内包します。編集すると深掘り挙動に影響しうるので注意。\" style=\"font-size:11px;background:#fff3e0;color:#b25a00;border:1px solid #f0c98a;padding:1px 6px;border-radius:4px;margin-left:4px\">🔍 深掘り影響</span>\n                  ")
+    ; __append("\r\n                    <span title=\"このプロンプトは深掘りの判定・生成を内包します。編集すると深掘り挙動に影響しうるので注意。\" style=\"font-size:11px;background:#fff3e0;color:#b25a00;border:1px solid #f0c98a;padding:1px 6px;border-radius:4px;margin-left:4px\">🔍 深掘り影響</span>\r\n                  ")
     ;  } 
-    ; __append("\n                  ")
+    ; __append("\r\n                  ")
     ;  if (pkDef.dormant) { 
-    ; __append("\n                    <span title=\"現在このプロンプトを呼び出すコードパスはありません（休眠）。実行時には反映されません。\" style=\"font-size:11px;background:#eceff1;color:#78909c;border:1px solid #cfd8dc;padding:1px 6px;border-radius:4px;margin-left:4px\">💤 休眠</span>\n                  ")
+    ; __append("\r\n                    <span title=\"現在このプロンプトを呼び出すコードパスはありません（休眠）。実行時には反映されません。\" style=\"font-size:11px;background:#eceff1;color:#78909c;border:1px solid #cfd8dc;padding:1px 6px;border-radius:4px;margin-left:4px\">💤 休眠</span>\r\n                  ")
     ;  } 
-    ; __append("\n                  ")
+    ; __append("\r\n                  ")
     ;  for (const ctx of (pkDef.contexts || [])) { 
-    ; __append("\n                    <span style=\"font-size:11px;background:#eef4ff;color:#3a5a9a;border:1px solid #cdd9f0;padding:1px 6px;border-radius:4px;margin-left:4px\">")
+    ; __append("\r\n                    <span style=\"font-size:11px;background:#eef4ff;color:#3a5a9a;border:1px solid #cdd9f0;padding:1px 6px;border-radius:4px;margin-left:4px\">")
     ; __append(escapeFn( ctx ))
-    ; __append("</span>\n                  ")
+    ; __append("</span>\r\n                  ")
     ;  } 
-    ; __append("\n                </span>\n                <button type=\"button\"\n                  onclick=\"openPromptPreview('")
+    ; __append("\r\n                </span>\r\n                <button type=\"button\"\r\n                  onclick=\"openPromptPreview('")
     ; __append(escapeFn( project.id ))
     ; __append("', '")
     ; __append(escapeFn( pkDef.key ))
-    ; __append("')\"\n                  style=\"font-size:12px;padding:3px 10px;background:#f0f7f5;border:1px solid #9dbab4;border-radius:6px;cursor:pointer\">\n                  プレビュー\n                </button>\n                <button type=\"button\"\n                  onclick=\"openPromptTest('")
+    ; __append("')\"\r\n                  style=\"font-size:12px;padding:3px 10px;background:#f0f7f5;border:1px solid #9dbab4;border-radius:6px;cursor:pointer\">\r\n                  プレビュー\r\n                </button>\r\n                <button type=\"button\"\r\n                  onclick=\"openPromptTest('")
     ; __append(escapeFn( project.id ))
     ; __append("', '")
     ; __append(escapeFn( pkDef.key ))
     ; __append("', '")
     ; __append(escapeFn( pkDef.label ))
-    ; __append("')\"\n                  style=\"font-size:12px;padding:3px 10px;background:#f5f0ff;border:1px solid #b09ddb;border-radius:6px;cursor:pointer\">\n                  テスト実行\n                </button>\n              </div>\n              ")
+    ; __append("')\"\r\n                  style=\"font-size:12px;padding:3px 10px;background:#f5f0ff;border:1px solid #b09ddb;border-radius:6px;cursor:pointer\">\r\n                  テスト実行\r\n                </button>\r\n              </div>\r\n              ")
     ;  } 
-    ; __append("\n            ")
+    ; __append("\r\n            ")
     ;  } 
-    ; __append("\n          </div>\n        </details>\n      ")
+    ; __append("\r\n          </div>\r\n        </details>\r\n      ")
     ;  } 
-    ; __append("\n    </div>\n  </details>\n\n  <button type=\"submit\">")
+    ; __append("\r\n    </div>\r\n  </details>\r\n\r\n  <button type=\"submit\">")
     ; __append(escapeFn( project ? "更新する" : "作成する" ))
-    ; __append("</button>\n</form>\n\n<!-- ─── プロンプトプレビューモーダル ─── -->\n<div id=\"preview-modal\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;overflow:auto\">\n  <div style=\"background:#fff;border-radius:12px;max-width:820px;margin:40px auto;padding:24px;position:relative\">\n    <button onclick=\"closeModal('preview-modal')\"\n      style=\"position:absolute;top:12px;right:16px;background:none;border:none;font-size:20px;cursor:pointer\">×</button>\n    <h3 id=\"preview-title\" style=\"margin:0 0 12px\">プロンプトプレビュー</h3>\n    <div id=\"preview-meta\" style=\"font-size:12px;color:#60726f;margin-bottom:10px\"></div>\n    <div id=\"preview-tabs\" style=\"display:flex;gap:4px;margin-bottom:10px\">\n      <button onclick=\"showPreviewTab('rendered')\" id=\"tab-rendered\"\n        class=\"preview-tab active-tab\">最終プロンプト</button>\n      <button onclick=\"showPreviewTab('template')\" id=\"tab-template\"\n        class=\"preview-tab\">テンプレート</button>\n      <button onclick=\"showPreviewTab('policy')\" id=\"tab-policy\"\n        class=\"preview-tab\">適用ポリシー</button>\n    </div>\n    <div id=\"preview-loading\" style=\"display:none;color:#60726f;font-size:13px\">読み込み中...</div>\n    <pre id=\"preview-rendered\" style=\"white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:500px;overflow:auto;margin:0\"></pre>\n    <pre id=\"preview-template\" style=\"display:none;white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:500px;overflow:auto;margin:0\"></pre>\n    <pre id=\"preview-policy\" style=\"display:none;white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:500px;overflow:auto;margin:0\"></pre>\n  </div>\n</div>\n\n<!-- ─── テスト実行モーダル ─── -->\n<div id=\"test-modal\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;overflow:auto\">\n  <div style=\"background:#fff;border-radius:12px;max-width:880px;margin:40px auto;padding:24px;position:relative\">\n    <button onclick=\"closeModal('test-modal')\"\n      style=\"position:absolute;top:12px;right:16px;background:none;border:none;font-size:20px;cursor:pointer\">×</button>\n    <h3 id=\"test-title\" style=\"margin:0 0 4px\">テスト実行</h3>\n    <p style=\"font-size:12px;color:#60726f;margin:0 0 14px\">各プレースホルダーに任意の値を入力して最終プロンプトを確認できます。</p>\n    <div id=\"test-fields\" style=\"display:grid;gap:8px;margin-bottom:12px\"></div>\n    <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:14px\">\n      <label style=\"display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer\">\n        <input type=\"checkbox\" id=\"test-call-ai\" />\n        AIへ送信する（実際にAPIを呼び出します）\n      </label>\n      <button id=\"test-run-btn\" onclick=\"runPromptTest()\"\n        style=\"padding:6px 16px;background:#3d7a70;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px\">\n        実行\n      </button>\n    </div>\n    <div id=\"test-loading\" style=\"display:none;color:#60726f;font-size:13px;margin-bottom:8px\">実行中...</div>\n    <div id=\"test-result\" style=\"display:none\">\n      <div id=\"test-result-tabs\" style=\"display:flex;gap:4px;margin-bottom:10px\">\n        <button onclick=\"showTestTab('rendered')\" id=\"test-tab-rendered\" class=\"preview-tab active-tab\">最終プロンプト</button>\n        <button onclick=\"showTestTab('ai')\" id=\"test-tab-ai\" class=\"preview-tab\">AIレスポンス</button>\n      </div>\n      <pre id=\"test-rendered\" style=\"white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:400px;overflow:auto;margin:0\"></pre>\n      <pre id=\"test-ai-response\" style=\"display:none;white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:400px;overflow:auto;margin:0\"></pre>\n    </div>\n  </div>\n</div>\n\n<script>\nfunction toggleScreeningDetails(enabled) {\n  var el = document.getElementById('screening-details');\n  if (el) el.style.display = enabled ? '' : 'none';\n}\nfunction toggleCondFields(id, enabled) {\n  var el = document.getElementById(id);\n  if (el) el.style.display = enabled ? '' : 'none';\n}\n\n// Phase B: ai_prompt_mode は hidden で送信する（ラジオ撤去）。\n//  - 初期が package（新規 / 既存 package）→ 常に package\n//  - 初期が custom（legacy）→ パッケージ未選択なら custom 維持、選択したら package へ昇格\nfunction syncPromptMode() {\n  var hidden = document.getElementById('ai_prompt_mode_hidden');\n  if (!hidden) return;\n  var versionSelect = document.querySelector('[name=\"ai_prompt_package_version_id\"]');\n  var hasVersion = !!(versionSelect && (versionSelect.value || '').trim() !== '');\n  if (hidden.getAttribute('data-initial') === 'custom' && !hasVersion) {\n    hidden.value = 'custom';\n  } else {\n    hidden.value = 'package';\n  }\n}\n\n(function() {\n  var form = document.querySelector('form.card');\n  if (!form) return;\n  form.addEventListener('submit', syncPromptMode);\n})();\n\n// プロンプト動作確認の用途フィルタ: 系統/休眠/深掘りでカードを畳む（クライアントのみ・送信に影響しない）\nfunction setupResearchPromptFilter() {\n  var famSel    = document.getElementById('rf-family-filter');\n  var hideDorm  = document.getElementById('rf-hide-dormant');\n  var probeOnly = document.getElementById('rf-probe-only');\n  var countEl   = document.getElementById('rf-filter-count');\n  if (!famSel) return;\n\n  function apply() {\n    var fam = famSel.value;\n    var cards = document.querySelectorAll('[data-rf-pk-card]');\n    var shown = 0;\n    cards.forEach(function(c) {\n      var ok = true;\n      if (fam !== 'all' && c.getAttribute('data-fam') !== fam) ok = false;\n      if (hideDorm && hideDorm.checked && c.getAttribute('data-dormant') === '1') ok = false;\n      if (probeOnly && probeOnly.checked && c.getAttribute('data-probe') !== '1') ok = false;\n      c.style.display = ok ? '' : 'none';\n      if (ok) shown++;\n    });\n    document.querySelectorAll('[data-rf-fam-group]').forEach(function(h) {\n      var g = h.getAttribute('data-rf-fam-group');\n      var any = Array.prototype.some.call(\n        document.querySelectorAll('[data-rf-pk-card][data-fam=\"' + g + '\"]'),\n        function(c) { return c.style.display !== 'none'; }\n      );\n      h.style.display = any ? '' : 'none';\n    });\n    if (countEl) countEl.textContent = '表示中 ' + shown + ' / ' + cards.length + ' キー';\n  }\n\n  famSel.addEventListener('change', apply);\n  if (hideDorm)  hideDorm.addEventListener('change', apply);\n  if (probeOnly) probeOnly.addEventListener('change', apply);\n  apply();\n}\nsetupResearchPromptFilter();\n\n// Phase G/B: package モードでバージョン未選択のまま送信しようとした場合に明確に警告する\n// 新規作成はサーバー側（resolvePackageVersionIdFromRequest の blockIfUnselected）が\n// 選択可能パッケージの存在時に 400 で必ず拒否するため、「OK＝続行」の confirm ではなく\n// 送信前にブロックして選択を促す（サーバーとクライアントの判定を一致させる）。\nvar IS_NEW_PROJECT = ")
+    ; __append("</button>\r\n</form>\r\n\r\n<!-- ─── プロンプトプレビューモーダル ─── -->\r\n<div id=\"preview-modal\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;overflow:auto\">\r\n  <div style=\"background:#fff;border-radius:12px;max-width:820px;margin:40px auto;padding:24px;position:relative\">\r\n    <button onclick=\"closeModal('preview-modal')\"\r\n      style=\"position:absolute;top:12px;right:16px;background:none;border:none;font-size:20px;cursor:pointer\">×</button>\r\n    <h3 id=\"preview-title\" style=\"margin:0 0 12px\">プロンプトプレビュー</h3>\r\n    <div id=\"preview-meta\" style=\"font-size:12px;color:#60726f;margin-bottom:10px\"></div>\r\n    <div id=\"preview-tabs\" style=\"display:flex;gap:4px;margin-bottom:10px\">\r\n      <button onclick=\"showPreviewTab('rendered')\" id=\"tab-rendered\"\r\n        class=\"preview-tab active-tab\">最終プロンプト</button>\r\n      <button onclick=\"showPreviewTab('template')\" id=\"tab-template\"\r\n        class=\"preview-tab\">テンプレート</button>\r\n      <button onclick=\"showPreviewTab('policy')\" id=\"tab-policy\"\r\n        class=\"preview-tab\">適用ポリシー</button>\r\n    </div>\r\n    <div id=\"preview-loading\" style=\"display:none;color:#60726f;font-size:13px\">読み込み中...</div>\r\n    <pre id=\"preview-rendered\" style=\"white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:500px;overflow:auto;margin:0\"></pre>\r\n    <pre id=\"preview-template\" style=\"display:none;white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:500px;overflow:auto;margin:0\"></pre>\r\n    <pre id=\"preview-policy\" style=\"display:none;white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:500px;overflow:auto;margin:0\"></pre>\r\n  </div>\r\n</div>\r\n\r\n<!-- ─── テスト実行モーダル ─── -->\r\n<div id=\"test-modal\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;overflow:auto\">\r\n  <div style=\"background:#fff;border-radius:12px;max-width:880px;margin:40px auto;padding:24px;position:relative\">\r\n    <button onclick=\"closeModal('test-modal')\"\r\n      style=\"position:absolute;top:12px;right:16px;background:none;border:none;font-size:20px;cursor:pointer\">×</button>\r\n    <h3 id=\"test-title\" style=\"margin:0 0 4px\">テスト実行</h3>\r\n    <p style=\"font-size:12px;color:#60726f;margin:0 0 14px\">各プレースホルダーに任意の値を入力して最終プロンプトを確認できます。</p>\r\n    <div id=\"test-fields\" style=\"display:grid;gap:8px;margin-bottom:12px\"></div>\r\n    <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:14px\">\r\n      <label style=\"display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer\">\r\n        <input type=\"checkbox\" id=\"test-call-ai\" />\r\n        AIへ送信する（実際にAPIを呼び出します）\r\n      </label>\r\n      <button id=\"test-run-btn\" onclick=\"runPromptTest()\"\r\n        style=\"padding:6px 16px;background:#3d7a70;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px\">\r\n        実行\r\n      </button>\r\n    </div>\r\n    <div id=\"test-loading\" style=\"display:none;color:#60726f;font-size:13px;margin-bottom:8px\">実行中...</div>\r\n    <div id=\"test-result\" style=\"display:none\">\r\n      <div id=\"test-result-tabs\" style=\"display:flex;gap:4px;margin-bottom:10px\">\r\n        <button onclick=\"showTestTab('rendered')\" id=\"test-tab-rendered\" class=\"preview-tab active-tab\">最終プロンプト</button>\r\n        <button onclick=\"showTestTab('ai')\" id=\"test-tab-ai\" class=\"preview-tab\">AIレスポンス</button>\r\n      </div>\r\n      <pre id=\"test-rendered\" style=\"white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:400px;overflow:auto;margin:0\"></pre>\r\n      <pre id=\"test-ai-response\" style=\"display:none;white-space:pre-wrap;background:#f8fbfa;border:1px solid #d8e3e0;border-radius:8px;padding:14px;font-size:12px;max-height:400px;overflow:auto;margin:0\"></pre>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n<script>\r\nfunction toggleScreeningDetails(enabled) {\r\n  var el = document.getElementById('screening-details');\r\n  if (el) el.style.display = enabled ? '' : 'none';\r\n}\r\nfunction toggleCondFields(id, enabled) {\r\n  var el = document.getElementById(id);\r\n  if (el) el.style.display = enabled ? '' : 'none';\r\n}\r\n\r\n// Phase B: ai_prompt_mode は hidden で送信する（ラジオ撤去）。\r\n//  - 初期が package（新規 / 既存 package）→ 常に package\r\n//  - 初期が custom（legacy）→ パッケージ未選択なら custom 維持、選択したら package へ昇格\r\nfunction syncPromptMode() {\r\n  var hidden = document.getElementById('ai_prompt_mode_hidden');\r\n  if (!hidden) return;\r\n  var versionSelect = document.querySelector('[name=\"ai_prompt_package_version_id\"]');\r\n  var hasVersion = !!(versionSelect && (versionSelect.value || '').trim() !== '');\r\n  if (hidden.getAttribute('data-initial') === 'custom' && !hasVersion) {\r\n    hidden.value = 'custom';\r\n  } else {\r\n    hidden.value = 'package';\r\n  }\r\n}\r\n\r\n(function() {\r\n  var form = document.querySelector('form.card');\r\n  if (!form) return;\r\n  form.addEventListener('submit', syncPromptMode);\r\n})();\r\n\r\n// プロンプト動作確認の用途フィルタ: 系統/休眠/深掘りでカードを畳む（クライアントのみ・送信に影響しない）\r\nfunction setupResearchPromptFilter() {\r\n  var famSel    = document.getElementById('rf-family-filter');\r\n  var hideDorm  = document.getElementById('rf-hide-dormant');\r\n  var probeOnly = document.getElementById('rf-probe-only');\r\n  var countEl   = document.getElementById('rf-filter-count');\r\n  if (!famSel) return;\r\n\r\n  function apply() {\r\n    var fam = famSel.value;\r\n    var cards = document.querySelectorAll('[data-rf-pk-card]');\r\n    var shown = 0;\r\n    cards.forEach(function(c) {\r\n      var ok = true;\r\n      if (fam !== 'all' && c.getAttribute('data-fam') !== fam) ok = false;\r\n      if (hideDorm && hideDorm.checked && c.getAttribute('data-dormant') === '1') ok = false;\r\n      if (probeOnly && probeOnly.checked && c.getAttribute('data-probe') !== '1') ok = false;\r\n      c.style.display = ok ? '' : 'none';\r\n      if (ok) shown++;\r\n    });\r\n    document.querySelectorAll('[data-rf-fam-group]').forEach(function(h) {\r\n      var g = h.getAttribute('data-rf-fam-group');\r\n      var any = Array.prototype.some.call(\r\n        document.querySelectorAll('[data-rf-pk-card][data-fam=\"' + g + '\"]'),\r\n        function(c) { return c.style.display !== 'none'; }\r\n      );\r\n      h.style.display = any ? '' : 'none';\r\n    });\r\n    if (countEl) countEl.textContent = '表示中 ' + shown + ' / ' + cards.length + ' キー';\r\n  }\r\n\r\n  famSel.addEventListener('change', apply);\r\n  if (hideDorm)  hideDorm.addEventListener('change', apply);\r\n  if (probeOnly) probeOnly.addEventListener('change', apply);\r\n  apply();\r\n}\r\nsetupResearchPromptFilter();\r\n\r\n// Phase G/B: package モードでバージョン未選択のまま送信しようとした場合に明確に警告する\r\n// 新規作成はサーバー側（resolvePackageVersionIdFromRequest の blockIfUnselected）が\r\n// 選択可能パッケージの存在時に 400 で必ず拒否するため、「OK＝続行」の confirm ではなく\r\n// 送信前にブロックして選択を促す（サーバーとクライアントの判定を一致させる）。\r\nvar IS_NEW_PROJECT = ")
     ; __append(escapeFn( project ? 'false' : 'true' ))
-    ; __append(";\nfunction confirmPromptPackageSelection() {\n  syncPromptMode();\n  var hidden = document.getElementById('ai_prompt_mode_hidden');\n  if (!hidden || hidden.value !== 'package') return true;\n  var versionSelect = document.querySelector('[name=\"ai_prompt_package_version_id\"]');\n  var versionId = versionSelect ? (versionSelect.value || '').trim() : '';\n  if (versionId) return true;\n  if (IS_NEW_PROJECT && typeof PKG_DATA !== 'undefined' && PKG_DATA.length > 0) {\n    window.alert(\n      'プロンプトパッケージ（公開バージョン）が未選択のため作成できません。\\n' +\n      '「5. AIプロンプト設定」でパッケージとバージョンを選択してください。'\n    );\n    return false;\n  }\n  return window.confirm(\n    'プロンプトパッケージのバージョンが未選択です。\\n' +\n    'このまま保存すると、公開済みパッケージを割り当てるまで既定プロンプト（BASE）で動作します。\\n\\n' +\n    'このまま続行しますか？（OK＝続行 / キャンセル＝戻ってパッケージを選択）'\n  );\n}\n\n// Phase 6-A: パッケージ → バージョンの2段選択\nvar PKG_DATA = ")
+    ; __append(";\r\nfunction confirmPromptPackageSelection() {\r\n  syncPromptMode();\r\n  var hidden = document.getElementById('ai_prompt_mode_hidden');\r\n  if (!hidden || hidden.value !== 'package') return true;\r\n  var versionSelect = document.querySelector('[name=\"ai_prompt_package_version_id\"]');\r\n  var versionId = versionSelect ? (versionSelect.value || '').trim() : '';\r\n  if (versionId) return true;\r\n  if (IS_NEW_PROJECT && typeof PKG_DATA !== 'undefined' && PKG_DATA.length > 0) {\r\n    window.alert(\r\n      'プロンプトパッケージ（公開バージョン）が未選択のため作成できません。\\n' +\r\n      '「5. AIプロンプト設定」でパッケージとバージョンを選択してください。'\r\n    );\r\n    return false;\r\n  }\r\n  return window.confirm(\r\n    'プロンプトパッケージのバージョンが未選択です。\\n' +\r\n    'このまま保存すると、公開済みパッケージを割り当てるまで既定プロンプト（BASE）で動作します。\\n\\n' +\r\n    'このまま続行しますか？（OK＝続行 / キャンセル＝戻ってパッケージを選択）'\r\n  );\r\n}\r\n\r\n// Phase 6-A: パッケージ → バージョンの2段選択\r\nvar PKG_DATA = ")
     ; __append( JSON.stringify((promptPackages || [])
   .filter(function(p) { return Array.isArray(p.selectable_versions) && p.selectable_versions.length > 0; })
   .map(function(p) {
@@ -7131,9 +7131,9 @@ function encode_char(c) {
       publishedVersionId: p.published_version ? p.published_version.id : null
     };
   })) )
-    ; __append(";\n\nfunction onPackageSelectChange() {\n  var pkgSelect = document.getElementById('pkg-package-select');\n  var versionSelect = document.getElementById('pkg-version-select');\n  var detailLink = document.getElementById('pkg-detail-link');\n  if (!pkgSelect || !versionSelect) return;\n\n  var pkg = null;\n  for (var i = 0; i < PKG_DATA.length; i++) {\n    if (PKG_DATA[i].id === pkgSelect.value) { pkg = PKG_DATA[i]; break; }\n  }\n\n  versionSelect.innerHTML = '';\n  if (!pkg) {\n    var emptyOpt = document.createElement('option');\n    emptyOpt.value = '';\n    emptyOpt.textContent = '-- 先にパッケージを選択 --';\n    versionSelect.appendChild(emptyOpt);\n    if (detailLink) detailLink.style.display = 'none';\n    return;\n  }\n\n  pkg.versions.forEach(function(v) {\n    var opt = document.createElement('option');\n    opt.value = v.id;\n    var label = 'v' + v.version_no + (v.status === 'published' ? '（公開中）' : '（アーカイブ・実行時は公開版へfallback）');\n    if (v.change_note) label += ' · ' + v.change_note;\n    opt.textContent = label;\n    if (pkg.publishedVersionId ? v.id === pkg.publishedVersionId : false) opt.selected = true;\n    versionSelect.appendChild(opt);\n  });\n\n  if (detailLink) {\n    detailLink.href = '/admin/prompt-packages/' + pkg.id;\n    detailLink.style.display = '';\n  }\n  syncPromptMode();\n}\n\n// Phase 5-A: 選択中パッケージバージョンの適用前プレビュー\nfunction escapeHtmlForPreview(value) {\n  return String(value == null ? '' : value)\n    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n}\n\nfunction loadPackagePreview() {\n  var select = document.querySelector('[name=\"ai_prompt_package_version_id\"]');\n  var area = document.getElementById('pkg-preview-area');\n  var status = document.getElementById('pkg-preview-status');\n  if (!select || !area) return;\n  if (!select.value) {\n    status.textContent = 'パッケージを選択してください。';\n    area.style.display = 'none';\n    return;\n  }\n  status.textContent = '読み込み中…';\n  fetch('/admin/api/prompt-package-versions/' + encodeURIComponent(select.value) + '/preview')\n    .then(function(res) {\n      if (!res.ok) throw new Error('HTTP ' + res.status);\n      return res.json();\n    })\n    .then(function(p) {\n      status.textContent = '';\n      var html = '';\n      html += '<div style=\"margin-bottom:8px\">'\n        + '<strong>' + escapeHtmlForPreview(p.packageName || '') + '</strong> '\n        + '<code style=\"font-size:11px\">' + escapeHtmlForPreview(p.packageSlug || '') + '</code> '\n        + '— 選択中: v' + escapeHtmlForPreview(p.selectedVersionNo)\n        + ' <span style=\"color:#60726f\">(' + escapeHtmlForPreview(p.selectedStatus) + ')</span>'\n        + '</div>';\n\n      if (p.customEquivalent) {\n        html += '<div style=\"background:#fdecea;border:1px solid #e57373;border-radius:6px;padding:8px 12px;color:#c62828;margin-bottom:8px\">'\n          + '✗ fallback 先の公開バージョンがないため、このプロジェクトは<strong>プロジェクト個別設定（custom 相当）</strong>で動作します。'\n          + 'パッケージの policy / templates は適用されません。'\n          + '</div>';\n        area.innerHTML = html;\n        area.style.display = 'block';\n        return;\n      }\n\n      if (p.isFallback) {\n        html += '<div style=\"background:#fff8e1;border:1px solid #f9a825;border-radius:6px;padding:8px 12px;color:#b36200;margin-bottom:8px\">'\n          + '⚠ 選択中バージョンは archived のため、公開中の <strong>v' + escapeHtmlForPreview(p.fallbackVersionNo) + '</strong> に fallback されます。'\n          + '以下は fallback 後（実際に使用される）の内容です。'\n          + '</div>';\n      }\n\n      html += '<div style=\"margin-bottom:8px;color:#60726f\">'\n        + '適用バージョン: <strong>v' + escapeHtmlForPreview(p.effectiveVersionNo) + '</strong>'\n        + ' (' + escapeHtmlForPreview(p.effectiveStatus) + ') / fallback: ' + (p.isFallback ? 'あり' : 'なし')\n        + '</div>';\n\n      html += '<div style=\"margin-bottom:10px\"><strong>policy_json</strong>'\n        + '<pre style=\"font-size:11px;margin:4px 0 0;background:#f8faf9;border:1px solid #e0e8e4;border-radius:6px;padding:8px;white-space:pre-wrap;max-height:160px;overflow-y:auto\">'\n        + escapeHtmlForPreview(p.policyJson ? JSON.stringify(p.policyJson, null, 2) : '（未設定 — プロジェクト個別設定を使用）')\n        + '</pre></div>';\n\n      html += '<strong>実際に使用されるプロンプトテンプレート</strong>';\n      (p.templates || []).forEach(function(t) {\n        var badge = t.source === 'package'\n          ? '<span style=\"font-size:10px;background:#e8f5ef;color:#1a7a5a;padding:1px 6px;border-radius:4px\">package_template</span>'\n          : '<span style=\"font-size:10px;background:#f0f4f3;color:#60726f;padding:1px 6px;border-radius:4px\">base_template' + (t.source === 'disabled' ? '（無効化→デフォルト）' : '') + '</span>';\n        html += '<details style=\"margin-top:6px;border:1px solid #e0e8e4;border-radius:6px;padding:6px 10px\">'\n          + '<summary style=\"cursor:pointer;font-size:12px\">' + escapeHtmlForPreview(t.label)\n          + ' <code style=\"font-size:10px\">' + escapeHtmlForPreview(t.key) + '</code> ' + badge + '</summary>'\n          + '<pre style=\"font-size:11px;margin:6px 0 0;background:#f8faf9;border:1px solid #e0e8e4;border-radius:6px;padding:8px;white-space:pre-wrap;max-height:240px;overflow-y:auto\">'\n          + escapeHtmlForPreview(t.template) + '</pre>'\n          + '</details>';\n      });\n\n      area.innerHTML = html;\n      area.style.display = 'block';\n    })\n    .catch(function(err) {\n      status.textContent = 'プレビューの取得に失敗しました（' + err.message + '）';\n      area.style.display = 'none';\n    });\n}\n</script>\n\n<style>\n.preview-tab {\n  padding: 4px 12px;\n  font-size: 12px;\n  border: 1px solid #d8e3e0;\n  border-radius: 6px;\n  background: #f8fbfa;\n  cursor: pointer;\n}\n.preview-tab.active-tab {\n  background: #3d7a70;\n  color: #fff;\n  border-color: #3d7a70;\n}\n</style>\n\n<script>\nvar _previewProjectId = null;\nvar _previewPromptKey = null;\nvar _testProjectId = null;\nvar _testPromptKey = null;\nvar _testPlaceholders = [];\n\nfunction closeModal(id) {\n  document.getElementById(id).style.display = 'none';\n}\n\n// キーボードでモーダルを閉じる\ndocument.addEventListener('keydown', function(e) {\n  if (e.key === 'Escape') {\n    document.querySelectorAll('[id$=\"-modal\"]').forEach(function(el) {\n      el.style.display = 'none';\n    });\n  }\n});\n\n/* ── プレビューモーダル ── */\nfunction showPreviewTab(tab) {\n  ['rendered','template','policy'].forEach(function(t) {\n    document.getElementById('preview-' + t).style.display = t === tab ? '' : 'none';\n    var btn = document.getElementById('tab-' + t);\n    if (btn) btn.className = t === tab ? 'preview-tab active-tab' : 'preview-tab';\n  });\n}\n\nfunction openPromptPreview(projectId, promptKey) {\n  _previewProjectId = projectId;\n  _previewPromptKey = promptKey;\n  document.getElementById('preview-modal').style.display = '';\n  document.getElementById('preview-title').textContent = 'プロンプトプレビュー: ' + promptKey;\n  document.getElementById('preview-meta').textContent = '';\n  document.getElementById('preview-rendered').textContent = '';\n  document.getElementById('preview-template').textContent = '';\n  document.getElementById('preview-policy').textContent = '';\n  document.getElementById('preview-loading').style.display = '';\n  showPreviewTab('rendered');\n\n  fetch('/admin/api/projects/' + projectId + '/prompt-preview', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\n    body: 'prompt_key=' + encodeURIComponent(promptKey)\n  })\n  .then(function(r) { return r.json(); })\n  .then(function(data) {\n    document.getElementById('preview-loading').style.display = 'none';\n    if (data.error) {\n      document.getElementById('preview-rendered').textContent = 'エラー: ' + data.error;\n      return;\n    }\n    document.getElementById('preview-meta').textContent =\n      'モード: ' + data.templateMode + '  |  ' + data.label;\n    document.getElementById('preview-rendered').textContent = data.rendered;\n    document.getElementById('preview-template').textContent = data.template;\n    document.getElementById('preview-policy').textContent =\n      JSON.stringify(data.policy, null, 2);\n  })\n  .catch(function(err) {\n    document.getElementById('preview-loading').style.display = 'none';\n    document.getElementById('preview-rendered').textContent = 'リクエスト失敗: ' + err.message;\n  });\n}\n\n/* ── テスト実行モーダル ── */\nfunction showTestTab(tab) {\n  ['rendered','ai-response'].forEach(function(t) {\n    var el = document.getElementById('test-' + t);\n    if (el) el.style.display = t === tab ? '' : 'none';\n    var tid = t === 'rendered' ? 'test-tab-rendered' : 'test-tab-ai';\n    var btn = document.getElementById(tid);\n    if (btn) btn.className = t === tab ? 'preview-tab active-tab' : 'preview-tab';\n  });\n}\n\nfunction openPromptTest(projectId, promptKey, label) {\n  _testProjectId = projectId;\n  _testPromptKey = promptKey;\n  document.getElementById('test-modal').style.display = '';\n  document.getElementById('test-title').textContent = 'テスト実行: ' + label;\n  document.getElementById('test-result').style.display = 'none';\n  document.getElementById('test-loading').style.display = 'none';\n  document.getElementById('test-call-ai').checked = false;\n\n  // プレースホルダー入力欄を生成するためプレビューAPIで定義を取得\n  var fields = document.getElementById('test-fields');\n  fields.innerHTML = '<span style=\"font-size:12px;color:#60726f\">読み込み中...</span>';\n\n  fetch('/admin/api/projects/' + projectId + '/prompt-preview', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\n    body: 'prompt_key=' + encodeURIComponent(promptKey)\n  })\n  .then(function(r) { return r.json(); })\n  .then(function(data) {\n    _testPlaceholders = data.allowedPlaceholders || [];\n    fields.innerHTML = '';\n    _testPlaceholders.forEach(function(ph) {\n      var wrap = document.createElement('label');\n      wrap.style.cssText = 'display:grid;gap:2px;font-size:12px;color:#60726f';\n      var isLong = ['sessionSummary','answers','collectedSoFar','existingSlots','extractedSlots'].indexOf(ph.key) >= 0;\n      wrap.innerHTML =\n        '<span>{{' + ph.key + '}} <span style=\"color:#9ab\">' + ph.description + '</span></span>' +\n        (isLong\n          ? '<textarea id=\"test-ph-' + ph.key + '\" rows=\"3\" style=\"font-family:monospace;font-size:11px\" placeholder=\"（任意）サンプル値\"></textarea>'\n          : '<input id=\"test-ph-' + ph.key + '\" type=\"text\" style=\"font-family:monospace;font-size:11px\" placeholder=\"（任意）サンプル値\" />');\n      fields.appendChild(wrap);\n    });\n  })\n  .catch(function() {\n    fields.innerHTML = '<span style=\"color:#c0392b;font-size:12px\">プレースホルダー情報の取得に失敗しました</span>';\n  });\n}\n\nfunction runPromptTest() {\n  var sampleValues = {};\n  _testPlaceholders.forEach(function(ph) {\n    var el = document.getElementById('test-ph-' + ph.key);\n    if (el && el.value.trim()) sampleValues[ph.key] = el.value.trim();\n  });\n\n  var callAI = document.getElementById('test-call-ai').checked ? '1' : '0';\n  document.getElementById('test-loading').style.display = '';\n  document.getElementById('test-result').style.display = 'none';\n  document.getElementById('test-run-btn').disabled = true;\n\n  fetch('/admin/api/projects/' + _testProjectId + '/prompt-test', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\n    body: 'prompt_key=' + encodeURIComponent(_testPromptKey) +\n          '&call_ai=' + callAI +\n          '&sample_values=' + encodeURIComponent(JSON.stringify(sampleValues))\n  })\n  .then(function(r) { return r.json(); })\n  .then(function(data) {\n    document.getElementById('test-loading').style.display = 'none';\n    document.getElementById('test-run-btn').disabled = false;\n    document.getElementById('test-result').style.display = '';\n\n    if (data.error) {\n      document.getElementById('test-rendered').textContent = 'エラー: ' + data.error;\n      return;\n    }\n\n    document.getElementById('test-rendered').textContent = data.rendered;\n\n    var aiEl = document.getElementById('test-ai-response');\n    if (data.aiResponse) {\n      aiEl.textContent = data.aiResponse;\n    } else if (data.aiError) {\n      aiEl.textContent = 'AIエラー: ' + data.aiError;\n    } else {\n      aiEl.textContent = '（AIへの送信は選択されませんでした）';\n    }\n    showTestTab('rendered');\n  })\n  .catch(function(err) {\n    document.getElementById('test-loading').style.display = 'none';\n    document.getElementById('test-run-btn').disabled = false;\n    document.getElementById('test-rendered').textContent = 'リクエスト失敗: ' + err.message;\n    document.getElementById('test-result').style.display = '';\n  });\n}\n</script>\n\n")
+    ; __append(";\r\n\r\nfunction onPackageSelectChange() {\r\n  var pkgSelect = document.getElementById('pkg-package-select');\r\n  var versionSelect = document.getElementById('pkg-version-select');\r\n  var detailLink = document.getElementById('pkg-detail-link');\r\n  if (!pkgSelect || !versionSelect) return;\r\n\r\n  var pkg = null;\r\n  for (var i = 0; i < PKG_DATA.length; i++) {\r\n    if (PKG_DATA[i].id === pkgSelect.value) { pkg = PKG_DATA[i]; break; }\r\n  }\r\n\r\n  versionSelect.innerHTML = '';\r\n  if (!pkg) {\r\n    var emptyOpt = document.createElement('option');\r\n    emptyOpt.value = '';\r\n    emptyOpt.textContent = '-- 先にパッケージを選択 --';\r\n    versionSelect.appendChild(emptyOpt);\r\n    if (detailLink) detailLink.style.display = 'none';\r\n    return;\r\n  }\r\n\r\n  pkg.versions.forEach(function(v) {\r\n    var opt = document.createElement('option');\r\n    opt.value = v.id;\r\n    var label = 'v' + v.version_no + (v.status === 'published' ? '（公開中）' : '（アーカイブ・実行時は公開版へfallback）');\r\n    if (v.change_note) label += ' · ' + v.change_note;\r\n    opt.textContent = label;\r\n    if (pkg.publishedVersionId ? v.id === pkg.publishedVersionId : false) opt.selected = true;\r\n    versionSelect.appendChild(opt);\r\n  });\r\n\r\n  if (detailLink) {\r\n    detailLink.href = '/admin/prompt-packages/' + pkg.id;\r\n    detailLink.style.display = '';\r\n  }\r\n  syncPromptMode();\r\n}\r\n\r\n// Phase 5-A: 選択中パッケージバージョンの適用前プレビュー\r\nfunction escapeHtmlForPreview(value) {\r\n  return String(value == null ? '' : value)\r\n    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\r\n}\r\n\r\nfunction loadPackagePreview() {\r\n  var select = document.querySelector('[name=\"ai_prompt_package_version_id\"]');\r\n  var area = document.getElementById('pkg-preview-area');\r\n  var status = document.getElementById('pkg-preview-status');\r\n  if (!select || !area) return;\r\n  if (!select.value) {\r\n    status.textContent = 'パッケージを選択してください。';\r\n    area.style.display = 'none';\r\n    return;\r\n  }\r\n  status.textContent = '読み込み中…';\r\n  fetch('/admin/api/prompt-package-versions/' + encodeURIComponent(select.value) + '/preview')\r\n    .then(function(res) {\r\n      if (!res.ok) throw new Error('HTTP ' + res.status);\r\n      return res.json();\r\n    })\r\n    .then(function(p) {\r\n      status.textContent = '';\r\n      var html = '';\r\n      html += '<div style=\"margin-bottom:8px\">'\r\n        + '<strong>' + escapeHtmlForPreview(p.packageName || '') + '</strong> '\r\n        + '<code style=\"font-size:11px\">' + escapeHtmlForPreview(p.packageSlug || '') + '</code> '\r\n        + '— 選択中: v' + escapeHtmlForPreview(p.selectedVersionNo)\r\n        + ' <span style=\"color:#60726f\">(' + escapeHtmlForPreview(p.selectedStatus) + ')</span>'\r\n        + '</div>';\r\n\r\n      if (p.customEquivalent) {\r\n        html += '<div style=\"background:#fdecea;border:1px solid #e57373;border-radius:6px;padding:8px 12px;color:#c62828;margin-bottom:8px\">'\r\n          + '✗ fallback 先の公開バージョンがないため、このプロジェクトは<strong>プロジェクト個別設定（custom 相当）</strong>で動作します。'\r\n          + 'パッケージの policy / templates は適用されません。'\r\n          + '</div>';\r\n        area.innerHTML = html;\r\n        area.style.display = 'block';\r\n        return;\r\n      }\r\n\r\n      if (p.isFallback) {\r\n        html += '<div style=\"background:#fff8e1;border:1px solid #f9a825;border-radius:6px;padding:8px 12px;color:#b36200;margin-bottom:8px\">'\r\n          + '⚠ 選択中バージョンは archived のため、公開中の <strong>v' + escapeHtmlForPreview(p.fallbackVersionNo) + '</strong> に fallback されます。'\r\n          + '以下は fallback 後（実際に使用される）の内容です。'\r\n          + '</div>';\r\n      }\r\n\r\n      html += '<div style=\"margin-bottom:8px;color:#60726f\">'\r\n        + '適用バージョン: <strong>v' + escapeHtmlForPreview(p.effectiveVersionNo) + '</strong>'\r\n        + ' (' + escapeHtmlForPreview(p.effectiveStatus) + ') / fallback: ' + (p.isFallback ? 'あり' : 'なし')\r\n        + '</div>';\r\n\r\n      html += '<div style=\"margin-bottom:10px\"><strong>policy_json</strong>'\r\n        + '<pre style=\"font-size:11px;margin:4px 0 0;background:#f8faf9;border:1px solid #e0e8e4;border-radius:6px;padding:8px;white-space:pre-wrap;max-height:160px;overflow-y:auto\">'\r\n        + escapeHtmlForPreview(p.policyJson ? JSON.stringify(p.policyJson, null, 2) : '（未設定 — プロジェクト個別設定を使用）')\r\n        + '</pre></div>';\r\n\r\n      html += '<strong>実際に使用されるプロンプトテンプレート</strong>';\r\n      (p.templates || []).forEach(function(t) {\r\n        var badge = t.source === 'package'\r\n          ? '<span style=\"font-size:10px;background:#e8f5ef;color:#1a7a5a;padding:1px 6px;border-radius:4px\">package_template</span>'\r\n          : '<span style=\"font-size:10px;background:#f0f4f3;color:#60726f;padding:1px 6px;border-radius:4px\">base_template' + (t.source === 'disabled' ? '（無効化→デフォルト）' : '') + '</span>';\r\n        html += '<details style=\"margin-top:6px;border:1px solid #e0e8e4;border-radius:6px;padding:6px 10px\">'\r\n          + '<summary style=\"cursor:pointer;font-size:12px\">' + escapeHtmlForPreview(t.label)\r\n          + ' <code style=\"font-size:10px\">' + escapeHtmlForPreview(t.key) + '</code> ' + badge + '</summary>'\r\n          + '<pre style=\"font-size:11px;margin:6px 0 0;background:#f8faf9;border:1px solid #e0e8e4;border-radius:6px;padding:8px;white-space:pre-wrap;max-height:240px;overflow-y:auto\">'\r\n          + escapeHtmlForPreview(t.template) + '</pre>'\r\n          + '</details>';\r\n      });\r\n\r\n      area.innerHTML = html;\r\n      area.style.display = 'block';\r\n    })\r\n    .catch(function(err) {\r\n      status.textContent = 'プレビューの取得に失敗しました（' + err.message + '）';\r\n      area.style.display = 'none';\r\n    });\r\n}\r\n</script>\r\n\r\n<style>\r\n.preview-tab {\r\n  padding: 4px 12px;\r\n  font-size: 12px;\r\n  border: 1px solid #d8e3e0;\r\n  border-radius: 6px;\r\n  background: #f8fbfa;\r\n  cursor: pointer;\r\n}\r\n.preview-tab.active-tab {\r\n  background: #3d7a70;\r\n  color: #fff;\r\n  border-color: #3d7a70;\r\n}\r\n</style>\r\n\r\n<script>\r\nvar _previewProjectId = null;\r\nvar _previewPromptKey = null;\r\nvar _testProjectId = null;\r\nvar _testPromptKey = null;\r\nvar _testPlaceholders = [];\r\n\r\nfunction closeModal(id) {\r\n  document.getElementById(id).style.display = 'none';\r\n}\r\n\r\n// キーボードでモーダルを閉じる\r\ndocument.addEventListener('keydown', function(e) {\r\n  if (e.key === 'Escape') {\r\n    document.querySelectorAll('[id$=\"-modal\"]').forEach(function(el) {\r\n      el.style.display = 'none';\r\n    });\r\n  }\r\n});\r\n\r\n/* ── プレビューモーダル ── */\r\nfunction showPreviewTab(tab) {\r\n  ['rendered','template','policy'].forEach(function(t) {\r\n    document.getElementById('preview-' + t).style.display = t === tab ? '' : 'none';\r\n    var btn = document.getElementById('tab-' + t);\r\n    if (btn) btn.className = t === tab ? 'preview-tab active-tab' : 'preview-tab';\r\n  });\r\n}\r\n\r\nfunction openPromptPreview(projectId, promptKey) {\r\n  _previewProjectId = projectId;\r\n  _previewPromptKey = promptKey;\r\n  document.getElementById('preview-modal').style.display = '';\r\n  document.getElementById('preview-title').textContent = 'プロンプトプレビュー: ' + promptKey;\r\n  document.getElementById('preview-meta').textContent = '';\r\n  document.getElementById('preview-rendered').textContent = '';\r\n  document.getElementById('preview-template').textContent = '';\r\n  document.getElementById('preview-policy').textContent = '';\r\n  document.getElementById('preview-loading').style.display = '';\r\n  showPreviewTab('rendered');\r\n\r\n  fetch('/admin/api/projects/' + projectId + '/prompt-preview', {\r\n    method: 'POST',\r\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\r\n    body: 'prompt_key=' + encodeURIComponent(promptKey)\r\n  })\r\n  .then(function(r) { return r.json(); })\r\n  .then(function(data) {\r\n    document.getElementById('preview-loading').style.display = 'none';\r\n    if (data.error) {\r\n      document.getElementById('preview-rendered').textContent = 'エラー: ' + data.error;\r\n      return;\r\n    }\r\n    document.getElementById('preview-meta').textContent =\r\n      'モード: ' + data.templateMode + '  |  ' + data.label;\r\n    document.getElementById('preview-rendered').textContent = data.rendered;\r\n    document.getElementById('preview-template').textContent = data.template;\r\n    document.getElementById('preview-policy').textContent =\r\n      JSON.stringify(data.policy, null, 2);\r\n  })\r\n  .catch(function(err) {\r\n    document.getElementById('preview-loading').style.display = 'none';\r\n    document.getElementById('preview-rendered').textContent = 'リクエスト失敗: ' + err.message;\r\n  });\r\n}\r\n\r\n/* ── テスト実行モーダル ── */\r\nfunction showTestTab(tab) {\r\n  ['rendered','ai-response'].forEach(function(t) {\r\n    var el = document.getElementById('test-' + t);\r\n    if (el) el.style.display = t === tab ? '' : 'none';\r\n    var tid = t === 'rendered' ? 'test-tab-rendered' : 'test-tab-ai';\r\n    var btn = document.getElementById(tid);\r\n    if (btn) btn.className = t === tab ? 'preview-tab active-tab' : 'preview-tab';\r\n  });\r\n}\r\n\r\nfunction openPromptTest(projectId, promptKey, label) {\r\n  _testProjectId = projectId;\r\n  _testPromptKey = promptKey;\r\n  document.getElementById('test-modal').style.display = '';\r\n  document.getElementById('test-title').textContent = 'テスト実行: ' + label;\r\n  document.getElementById('test-result').style.display = 'none';\r\n  document.getElementById('test-loading').style.display = 'none';\r\n  document.getElementById('test-call-ai').checked = false;\r\n\r\n  // プレースホルダー入力欄を生成するためプレビューAPIで定義を取得\r\n  var fields = document.getElementById('test-fields');\r\n  fields.innerHTML = '<span style=\"font-size:12px;color:#60726f\">読み込み中...</span>';\r\n\r\n  fetch('/admin/api/projects/' + projectId + '/prompt-preview', {\r\n    method: 'POST',\r\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\r\n    body: 'prompt_key=' + encodeURIComponent(promptKey)\r\n  })\r\n  .then(function(r) { return r.json(); })\r\n  .then(function(data) {\r\n    _testPlaceholders = data.allowedPlaceholders || [];\r\n    fields.innerHTML = '';\r\n    _testPlaceholders.forEach(function(ph) {\r\n      var wrap = document.createElement('label');\r\n      wrap.style.cssText = 'display:grid;gap:2px;font-size:12px;color:#60726f';\r\n      var isLong = ['sessionSummary','answers','collectedSoFar','existingSlots','extractedSlots'].indexOf(ph.key) >= 0;\r\n      wrap.innerHTML =\r\n        '<span>{{' + ph.key + '}} <span style=\"color:#9ab\">' + ph.description + '</span></span>' +\r\n        (isLong\r\n          ? '<textarea id=\"test-ph-' + ph.key + '\" rows=\"3\" style=\"font-family:monospace;font-size:11px\" placeholder=\"（任意）サンプル値\"></textarea>'\r\n          : '<input id=\"test-ph-' + ph.key + '\" type=\"text\" style=\"font-family:monospace;font-size:11px\" placeholder=\"（任意）サンプル値\" />');\r\n      fields.appendChild(wrap);\r\n    });\r\n  })\r\n  .catch(function() {\r\n    fields.innerHTML = '<span style=\"color:#c0392b;font-size:12px\">プレースホルダー情報の取得に失敗しました</span>';\r\n  });\r\n}\r\n\r\nfunction runPromptTest() {\r\n  var sampleValues = {};\r\n  _testPlaceholders.forEach(function(ph) {\r\n    var el = document.getElementById('test-ph-' + ph.key);\r\n    if (el && el.value.trim()) sampleValues[ph.key] = el.value.trim();\r\n  });\r\n\r\n  var callAI = document.getElementById('test-call-ai').checked ? '1' : '0';\r\n  document.getElementById('test-loading').style.display = '';\r\n  document.getElementById('test-result').style.display = 'none';\r\n  document.getElementById('test-run-btn').disabled = true;\r\n\r\n  fetch('/admin/api/projects/' + _testProjectId + '/prompt-test', {\r\n    method: 'POST',\r\n    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\r\n    body: 'prompt_key=' + encodeURIComponent(_testPromptKey) +\r\n          '&call_ai=' + callAI +\r\n          '&sample_values=' + encodeURIComponent(JSON.stringify(sampleValues))\r\n  })\r\n  .then(function(r) { return r.json(); })\r\n  .then(function(data) {\r\n    document.getElementById('test-loading').style.display = 'none';\r\n    document.getElementById('test-run-btn').disabled = false;\r\n    document.getElementById('test-result').style.display = '';\r\n\r\n    if (data.error) {\r\n      document.getElementById('test-rendered').textContent = 'エラー: ' + data.error;\r\n      return;\r\n    }\r\n\r\n    document.getElementById('test-rendered').textContent = data.rendered;\r\n\r\n    var aiEl = document.getElementById('test-ai-response');\r\n    if (data.aiResponse) {\r\n      aiEl.textContent = data.aiResponse;\r\n    } else if (data.aiError) {\r\n      aiEl.textContent = 'AIエラー: ' + data.aiError;\r\n    } else {\r\n      aiEl.textContent = '（AIへの送信は選択されませんでした）';\r\n    }\r\n    showTestTab('rendered');\r\n  })\r\n  .catch(function(err) {\r\n    document.getElementById('test-loading').style.display = 'none';\r\n    document.getElementById('test-run-btn').disabled = false;\r\n    document.getElementById('test-rendered').textContent = 'リクエスト失敗: ' + err.message;\r\n    document.getElementById('test-result').style.display = '';\r\n  });\r\n}\r\n</script>\r\n\r\n")
     ; __append( include("../../partials/footer") )
-    ; __append("\n")
+    ; __append("\r\n")
   return __output;
 
 } as CompiledTemplate,
@@ -11464,6 +11464,400 @@ function formatAnswerAdmin(answer, question) {
   return __output;
 
 } as CompiledTemplate,
+  "admin/short-tests/_fields": function (locals, escapeFn, include, rethrow) {
+  const { GENDER_LABELS, MEDIUM_LABELS, PREFECTURES, c, g, goal_per_item, kind, medium, reward_points, s, target, test } = (locals || {});
+
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+    ;  const v = test || { kind: "video", medium: "instagram", target: {}, goal_per_item: 100, reward_points: 1 };
+   const tg = v.target || {};
+   const has = (arr, x) => Array.isArray(arr) && arr.includes(x);
+   const locked = test && test.status !== "draft"; 
+    ; __append("\r\n<div class=\"form-group\">\r\n  <label>名前（回答者には見えない）</label>\r\n  <input type=\"text\" name=\"title\" value=\"")
+    ; __append(escapeFn( v.title || '' ))
+    ; __append("\" required maxlength=\"120\" style=\"width:100%\">\r\n</div>\r\n<div style=\"display:flex;gap:16px;flex-wrap:wrap\">\r\n  <div class=\"form-group\">\r\n    <label>判定するもの</label>\r\n    <select name=\"kind\" ")
+    ; __append(escapeFn( locked ? 'disabled' : '' ))
+    ; __append(">\r\n      <option value=\"video\" ")
+    ; __append(escapeFn( v.kind === 'video' ? 'selected' : '' ))
+    ; __append(">動画（続けて見たい / 飛ばす）</option>\r\n      <option value=\"thumbnail\" ")
+    ; __append(escapeFn( v.kind === 'thumbnail' ? 'selected' : '' ))
+    ; __append(">サムネ（2 枚から選ぶ）</option>\r\n    </select>\r\n    ")
+    ;  if (locked) { 
+    ; __append("<input type=\"hidden\" name=\"kind\" value=\"")
+    ; __append(escapeFn( v.kind ))
+    ; __append("\">")
+    ;  } 
+    ; __append("\r\n  </div>\r\n  <div class=\"form-group\">\r\n    <label>どこに出す動画か</label>\r\n    <select name=\"medium\">\r\n      ")
+    ;  for (const [k, l] of Object.entries(MEDIUM_LABELS)) { 
+    ; __append("\r\n        <option value=\"")
+    ; __append(escapeFn( k ))
+    ; __append("\" ")
+    ; __append(escapeFn( v.medium === k ? 'selected' : '' ))
+    ; __append(">")
+    ; __append(escapeFn( l ))
+    ; __append("</option>\r\n      ")
+    ;  } 
+    ; __append("\r\n    </select>\r\n  </div>\r\n</div>\r\n<div class=\"form-group\">\r\n  <label>回答者への問い（空なら「このまま続けて見たい？」/「どっちを押したくなる？」）</label>\r\n  <input type=\"text\" name=\"question_text\" value=\"")
+    ; __append(escapeFn( v.question_text || '' ))
+    ; __append("\" maxlength=\"60\" style=\"width:100%\">\r\n</div>\r\n<fieldset class=\"form-group\" style=\"border:1px solid #ddd;border-radius:8px;padding:10px 12px\">\r\n  <legend style=\"padding:0 4px\">見てほしい人（空ならしぼらない）</legend>\r\n  <div style=\"display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px\">\r\n    ")
+    ;  for (const [k, l] of Object.entries(GENDER_LABELS)) { if (k === 'prefer_not_to_say') continue; 
+    ; __append("\r\n      <label style=\"display:flex;gap:4px;align-items:center\"><input type=\"checkbox\" name=\"genders\" value=\"")
+    ; __append(escapeFn( k ))
+    ; __append("\" ")
+    ; __append(escapeFn( has(tg.genders, k) ? 'checked' : '' ))
+    ; __append(">")
+    ; __append(escapeFn( l ))
+    ; __append("</label>\r\n    ")
+    ;  } 
+    ; __append("\r\n  </div>\r\n  <div style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px\">\r\n    年齢 <input type=\"number\" name=\"age_min\" min=\"0\" max=\"120\" value=\"")
+    ; __append(escapeFn( tg.age_min ?? '' ))
+    ; __append("\" style=\"width:80px\"> 〜\r\n    <input type=\"number\" name=\"age_max\" min=\"0\" max=\"120\" value=\"")
+    ; __append(escapeFn( tg.age_max ?? '' ))
+    ; __append("\" style=\"width:80px\"> 歳\r\n  </div>\r\n  <label style=\"font-size:13px\">都道府県（Ctrl / ⌘ で複数）</label>\r\n  <select name=\"prefectures\" multiple size=\"5\" style=\"width:100%;max-width:280px\">\r\n    ")
+    ;  for (const p of PREFECTURES) { 
+    ; __append("<option value=\"")
+    ; __append(escapeFn( p ))
+    ; __append("\" ")
+    ; __append(escapeFn( has(tg.prefectures, p) ? 'selected' : '' ))
+    ; __append(">")
+    ; __append(escapeFn( p ))
+    ; __append("</option>")
+    ;  } 
+    ; __append("\r\n  </select>\r\n</fieldset>\r\n<div style=\"display:flex;gap:16px;flex-wrap:wrap\">\r\n  <div class=\"form-group\">\r\n    <label>1 候補あたり集める数</label>\r\n    <input type=\"number\" name=\"goal_per_item\" min=\"1\" max=\"5000\" value=\"")
+    ; __append(escapeFn( v.goal_per_item ))
+    ; __append("\" style=\"width:120px\">\r\n  </div>\r\n  <div class=\"form-group\">\r\n    <label>1 評価のポイント（0〜3）</label>\r\n    <input type=\"number\" name=\"reward_points\" min=\"0\" max=\"3\" value=\"")
+    ; __append(escapeFn( v.reward_points ))
+    ; __append("\" style=\"width:120px\">\r\n  </div>\r\n</div>\r\n<div class=\"form-group\">\r\n  <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>\r\n  <textarea name=\"note\" rows=\"2\" style=\"width:100%\">")
+    ; __append(escapeFn( v.note || '' ))
+    ; __append("</textarea>\r\n</div>\r\n")
+  return __output;
+
+} as CompiledTemplate,
+  "admin/short-tests/detail": function (locals, escapeFn, include, rethrow) {
+  const { GENDER_LABELS, MEDIUM_LABELS, PREFECTURES, STATUS_LABELS, est, items, result, s, test, title } = (locals || {});
+
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+    ; __append( include("../../partials/header", { title }) )
+    ; __append("\r\n\r\n")
+    ; 
+  const isVideo = test.kind === "video";
+  const pct = (r) => r === null || r === undefined ? "—" : Math.round(r * 100) + "%";
+  const best = result.items.reduce((m, x) => (x.rate !== null && (m === null || x.rate > m) ? x.rate : m), null);
+  const labelOf = Object.fromEntries(items.map((i) => [i.id, i.label]));
+  const ageKeys = ["10代", "20代", "30代", "40代", "50代", "60代〜", "不明"];
+
+    ; __append("\r\n\r\n<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;flex-wrap:wrap\">\r\n  <h2>")
+    ; __append(escapeFn( test.title ))
+    ; __append(" <span class=\"badge ")
+    ; __append(escapeFn( test.status === 'active' ? 'badge-green' : test.status === 'paused' ? 'badge-yellow' : test.status === 'closed' ? 'badge-gray' : '' ))
+    ; __append("\">")
+    ; __append(escapeFn( STATUS_LABELS[test.status] ))
+    ; __append("</span></h2>\r\n  <a href=\"/admin/short-tests\" class=\"btn-secondary\">← 一覧</a>\r\n</div>\r\n\r\n<div class=\"card\" style=\"margin-bottom:1rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center\">\r\n  <span style=\"font-size:13px;color:#555\">")
+    ; __append(escapeFn( isVideo ? "動画" : "サムネ" ))
+    ; __append(" ・ ")
+    ; __append(escapeFn( MEDIUM_LABELS[test.medium] ))
+    ; __append(" ・ 候補 ")
+    ; __append(escapeFn( items.length ))
+    ; __append(" ・ 1 候補 ")
+    ; __append(escapeFn( test.goal_per_item ))
+    ; __append(" 件 ・ ")
+    ; __append(escapeFn( test.reward_points ))
+    ; __append("pt</span>\r\n  <span style=\"flex:1\"></span>\r\n  ")
+    ;  if (test.status !== "active") { 
+    ; __append("\r\n    <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/status/active\"><button class=\"btn\" type=\"submit\">出す</button></form>\r\n  ")
+    ;  } else { 
+    ; __append("\r\n    <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/status/paused\"><button class=\"btn-secondary\" type=\"submit\">止める</button></form>\r\n  ")
+    ;  } 
+    ; __append("\r\n  ")
+    ;  if (test.status !== "closed" && test.status !== "draft") { 
+    ; __append("\r\n    <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/status/closed\"><button class=\"btn-secondary\" type=\"submit\">終わりにする</button></form>\r\n  ")
+    ;  } 
+    ; __append("\r\n  ")
+    ;  if (test.status === "paused") { 
+    ; __append("\r\n    <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/status/draft\"><button class=\"btn-secondary\" type=\"submit\">下書きに戻す</button></form>\r\n  ")
+    ;  } 
+    ; __append("\r\n  ")
+    ;  if (test.status === "draft") { 
+    ; __append("\r\n    <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/delete\" onsubmit=\"return confirm('このテストを消しますか？')\"><button class=\"btn-secondary\" type=\"submit\">消す</button></form>\r\n  ")
+    ;  } 
+    ; __append("\r\n</div>\r\n\r\n<div class=\"card\" style=\"margin-bottom:1rem\">\r\n  <h3 style=\"margin-bottom:.5rem\">結果</h3>\r\n  <p style=\"font-size:13px;color:#555;margin-bottom:10px\">\r\n    ")
+    ; __append(escapeFn( isVideo ? "続けて見たい率" : "選ばれた率（出た回数のうち）" ))
+    ; __append(" ・ 使った評価 <b>")
+    ; __append(escapeFn( result.used ))
+    ; __append("</b> 件（")
+    ; __append(escapeFn( result.people ))
+    ; __append(" 人）\r\n    ・ 外した評価 ")
+    ; __append(escapeFn( result.droppedLowAttention + result.droppedInconsistent ))
+    ; __append(" 件\r\n    <details style=\"display:inline\"><summary style=\"display:inline;cursor:pointer\">?</summary>\r\n      <span style=\"display:block;font-size:12px;margin-top:4px\">見る秒数が短すぎる評価（3 秒未満かつ動画の半分未満）: ")
+    ; __append(escapeFn( result.droppedLowAttention ))
+    ; __append(" 件。同じ動画を 2 回目に出して答えが変わった人の評価: ")
+    ; __append(escapeFn( result.droppedInconsistent ))
+    ; __append(" 件。2 回目の評価そのものは数えない。</span>\r\n    </details>\r\n  </p>\r\n  ")
+    ;  if (result.used === 0) { 
+    ; __append("\r\n    <p style=\"color:#777\">まだ評価がありません。</p>\r\n  ")
+    ;  } 
+    ; __append("\r\n  <div style=\"display:flex;flex-direction:column;gap:8px\">\r\n    ")
+    ;  for (const r of result.items) { 
+    ; __append("\r\n      <div style=\"display:grid;grid-template-columns:minmax(80px,140px) 1fr 60px 70px;gap:8px;align-items:center;font-size:14px\">\r\n        <span>")
+    ; __append(escapeFn( labelOf[r.itemId] ))
+    ; __append("</span>\r\n        <div style=\"height:14px;background:#eee;border-radius:7px;overflow:hidden\"><div style=\"height:100%;width:")
+    ; __append(escapeFn( r.rate === null ? 0 : Math.round(r.rate * 100) ))
+    ; __append("%;background:")
+    ; __append(escapeFn( r.rate !== null && r.rate === best ? '#1f9d63' : '#2c6be0' ))
+    ; __append("\"></div></div>\r\n        <b>")
+    ; __append(escapeFn( pct(r.rate) ))
+    ; __append("</b>\r\n        <span style=\"font-size:12px;color:#666\">")
+    ; __append(escapeFn( r.n ))
+    ; __append(" 件")
+    ;  if (isVideo && r.avgWatchSec !== null) { 
+    ; __append("<br>平均 ")
+    ; __append(escapeFn( r.avgWatchSec ))
+    ; __append(" 秒")
+    ;  } 
+    ; __append("</span>\r\n      </div>\r\n    ")
+    ;  } 
+    ; __append("\r\n  </div>\r\n  ")
+    ;  if (result.used > 0) { 
+    ; __append("\r\n    <details style=\"margin-top:12px\">\r\n      <summary style=\"cursor:pointer;font-weight:700\">年代別・性別</summary>\r\n      <div style=\"overflow-x:auto;margin-top:8px\">\r\n        <table>\r\n          <thead><tr><th>候補</th>")
+    ;  for (const k of ageKeys) { 
+    ; __append("<th>")
+    ; __append(escapeFn( k ))
+    ; __append("</th>")
+    ;  } 
+    ; __append("<th>女性</th><th>男性</th></tr></thead>\r\n          <tbody>\r\n            ")
+    ;  for (const r of result.items) { 
+    ; __append("\r\n              <tr>\r\n                <td>")
+    ; __append(escapeFn( labelOf[r.itemId] ))
+    ; __append("</td>\r\n                ")
+    ;  for (const k of ageKeys) { const c = r.byAge[k]; 
+    ; __append("<td>")
+    ; __append(escapeFn( c ? pct(c.rate) + ' (' + c.n + ')' : '' ))
+    ; __append("</td>")
+    ;  } 
+    ; __append("\r\n                ")
+    ;  for (const g of ["女性", "男性"]) { const c = r.byGender[g]; 
+    ; __append("<td>")
+    ; __append(escapeFn( c ? pct(c.rate) + ' (' + c.n + ')' : '' ))
+    ; __append("</td>")
+    ;  } 
+    ; __append("\r\n              </tr>\r\n            ")
+    ;  } 
+    ; __append("\r\n          </tbody>\r\n        </table>\r\n      </div>\r\n    </details>\r\n  ")
+    ;  } 
+    ; __append("\r\n</div>\r\n\r\n<div class=\"card\" style=\"margin-bottom:1rem\">\r\n  <h3 style=\"margin-bottom:.5rem\">候補</h3>\r\n  <div style=\"display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px\">\r\n    ")
+    ;  for (const it of items) { 
+    ; __append("\r\n      <div style=\"width:120px\">\r\n        <div style=\"aspect-ratio:9/16;background:#111;border-radius:8px;overflow:hidden\">\r\n          ")
+    ;  if (isVideo) { 
+    ; __append("\r\n            <video src=\"")
+    ; __append(escapeFn( it.media_url ))
+    ; __append("\" ")
+    ;  if (it.poster_url) { 
+    ; __append("poster=\"")
+    ; __append(escapeFn( it.poster_url ))
+    ; __append("\"")
+    ;  } 
+    ; __append(" muted playsinline preload=\"metadata\" controls style=\"width:100%;height:100%;object-fit:cover\"></video>\r\n          ")
+    ;  } else { 
+    ; __append("\r\n            <img src=\"")
+    ; __append(escapeFn( it.media_url ))
+    ; __append("\" alt=\"\" style=\"width:100%;height:100%;object-fit:cover\">\r\n          ")
+    ;  } 
+    ; __append("\r\n        </div>\r\n        <div style=\"font-size:13px;margin-top:4px\">")
+    ; __append(escapeFn( it.label ))
+    ;  if (it.duration_sec) { 
+    ; __append(" ・ ")
+    ; __append(escapeFn( it.duration_sec ))
+    ; __append(" 秒")
+    ;  } 
+    ; __append("</div>\r\n        ")
+    ;  if (test.status === "draft") { 
+    ; __append("\r\n          <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/items/")
+    ; __append(escapeFn( it.id ))
+    ; __append("/delete\"><button class=\"btn-secondary\" type=\"submit\" style=\"font-size:12px;padding:2px 8px\">外す</button></form>\r\n        ")
+    ;  } 
+    ; __append("\r\n      </div>\r\n    ")
+    ;  } 
+    ; __append("\r\n  </div>\r\n\r\n  ")
+    ;  if (test.status === "draft") { 
+    ; __append("\r\n    <div style=\"border-top:1px solid #eee;padding-top:12px\">\r\n      <label style=\"font-weight:700\">ファイルから足す（")
+    ; __append(escapeFn( isVideo ? "mp4 / mov / webm" : "jpg / png / webp" ))
+    ; __append("、複数可）</label>\r\n      <input type=\"file\" id=\"files\" multiple accept=\"")
+    ; __append(escapeFn( isVideo ? 'video/mp4,video/quicktime,video/webm' : 'image/jpeg,image/png,image/webp' ))
+    ; __append("\">\r\n      <p id=\"upmsg\" style=\"font-size:13px;color:#555;margin-top:6px\"></p>\r\n      <details style=\"margin-top:8px\">\r\n        <summary style=\"cursor:pointer\">URL で足す</summary>\r\n        <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/items\" style=\"margin-top:8px\">\r\n          <div class=\"form-group\"><label>名前</label><input type=\"text\" name=\"label\" maxlength=\"60\" placeholder=\"空なら 候補 A, B…\"></div>\r\n          <div class=\"form-group\"><label>")
+    ; __append(escapeFn( isVideo ? "動画" : "画像" ))
+    ; __append("の URL（https・こちらに権利があるもの）</label><input type=\"url\" name=\"media_url\" required style=\"width:100%\"></div>\r\n          ")
+    ;  if (isVideo) { 
+    ; __append("\r\n            <div class=\"form-group\"><label>表紙画像の URL（任意）</label><input type=\"url\" name=\"poster_url\" style=\"width:100%\"></div>\r\n            <div class=\"form-group\"><label>長さ（秒・任意）</label><input type=\"number\" name=\"duration_sec\" step=\"0.1\" min=\"0\" style=\"width:120px\"></div>\r\n          ")
+    ;  } 
+    ; __append("\r\n          <button class=\"btn-secondary\" type=\"submit\">足す</button>\r\n        </form>\r\n      </details>\r\n    </div>\r\n  ")
+    ;  } else { 
+    ; __append("\r\n    <p style=\"font-size:13px;color:#777\">候補を変えるときは下書きに戻すか、新しいテストを作ってください（途中で変えると比べられなくなる）。</p>\r\n  ")
+    ;  } 
+    ; __append("\r\n  <p style=\"font-size:12px;color:#777;margin-top:8px\">見積もり: 評価 ")
+    ; __append(escapeFn( est.ratings.toLocaleString() ))
+    ; __append(" 件 ・ 原価 約 ")
+    ; __append(escapeFn( est.yen.toLocaleString() ))
+    ; __append(" 円（手抜きを外す 2 割込み）</p>\r\n</div>\r\n\r\n<details class=\"card\" style=\"margin-bottom:1rem\">\r\n  <summary style=\"cursor:pointer;font-weight:700\">設定を変える</summary>\r\n  <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("\" style=\"margin-top:10px\">\r\n    ")
+    ; __append( include("_fields", { test, MEDIUM_LABELS, GENDER_LABELS, PREFECTURES }) )
+    ; __append("\r\n    <button type=\"submit\" class=\"btn\">保存</button>\r\n  </form>\r\n</details>\r\n\r\n")
+    ;  if (test.status === "draft") { 
+    ; __append("\r\n<script>\r\n(function () {\r\n  var input = document.getElementById(\"files\");\r\n  var msg = document.getElementById(\"upmsg\");\r\n  var testId = ")
+    ; __append( JSON.stringify(test.id) )
+    ; __append(";\r\n  var isVideo = ")
+    ; __append( JSON.stringify(isVideo) )
+    ; __append(";\r\n  function duration(file) {\r\n    return new Promise(function (resolve) {\r\n      if (!isVideo) return resolve(null);\r\n      var v = document.createElement(\"video\");\r\n      v.preload = \"metadata\";\r\n      v.onloadedmetadata = function () { var d = v.duration; URL.revokeObjectURL(v.src); resolve(isFinite(d) ? d : null); };\r\n      v.onerror = function () { resolve(null); };\r\n      v.src = URL.createObjectURL(file);\r\n    });\r\n  }\r\n  input.addEventListener(\"change\", async function () {\r\n    var files = Array.prototype.slice.call(input.files || []);\r\n    input.disabled = true;\r\n    for (var i = 0; i < files.length; i++) {\r\n      var f = files[i];\r\n      msg.textContent = (i + 1) + \" / \" + files.length + \" を上げています… \" + f.name;\r\n      try {\r\n        var r1 = await fetch(\"/admin/short-tests/\" + testId + \"/upload-url\", {\r\n          method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\r\n          body: JSON.stringify({ mimeType: f.type })\r\n        });\r\n        var u = await r1.json();\r\n        if (!r1.ok) throw new Error(u.message || u.error || \"URL を作れませんでした\");\r\n        var r2 = await fetch(u.signedUrl, { method: \"PUT\", headers: { \"Content-Type\": f.type, \"x-upsert\": \"false\" }, body: f });\r\n        if (!r2.ok) throw new Error(\"上げられませんでした（\" + r2.status + \"）\");\r\n        var d = await duration(f);\r\n        var r3 = await fetch(\"/admin/short-tests/\" + testId + \"/items\", {\r\n          method: \"POST\", headers: { \"Content-Type\": \"application/json\" },\r\n          body: JSON.stringify({ via: \"fetch\", label: f.name.replace(/\\.[^.]+$/, \"\").slice(0, 60), media_url: u.publicUrl, duration_sec: d })\r\n        });\r\n        if (!r3.ok) throw new Error(\"候補に足せませんでした\");\r\n      } catch (e) {\r\n        msg.textContent = f.name + \": \" + e.message;\r\n        input.disabled = false;\r\n        return;\r\n      }\r\n    }\r\n    location.reload();\r\n  });\r\n})();\r\n</script>\r\n")
+    ;  } 
+    ; __append("\r\n\r\n")
+    ; __append( include("../../partials/footer") )
+    ; __append("\r\n")
+  return __output;
+
+} as CompiledTemplate,
+  "admin/short-tests/form": function (locals, escapeFn, include, rethrow) {
+  const { GENDER_LABELS, MEDIUM_LABELS, PREFECTURES, c, g, s, test, title } = (locals || {});
+
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+    ; __append( include("../../partials/header", { title }) )
+    ; __append("\r\n\r\n<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem\">\r\n  <h2>ショート評価を作る</h2>\r\n  <a href=\"/admin/short-tests\" class=\"btn-secondary\">← 一覧</a>\r\n</div>\r\n\r\n<form method=\"POST\" action=\"/admin/short-tests\" class=\"card\">\r\n  ")
+    ; __append( include("_fields", { test, MEDIUM_LABELS, GENDER_LABELS, PREFECTURES }) )
+    ; __append("\r\n  <button type=\"submit\" class=\"btn\">作って候補を入れる</button>\r\n</form>\r\n\r\n")
+    ; __append( include("../../partials/footer") )
+    ; __append("\r\n")
+  return __output;
+
+} as CompiledTemplate,
+  "admin/short-tests/index": function (locals, escapeFn, include, rethrow) {
+  const { MEDIUM_LABELS, STATUS_LABELS, c, g, rows, s, title } = (locals || {});
+
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+    ; __append( include("../../partials/header", { title }) )
+    ; __append("\r\n\r\n<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;flex-wrap:wrap\">\r\n  <h2>ショート評価</h2>\r\n  <a href=\"/admin/short-tests/new\" class=\"btn\">＋ 作る</a>\r\n</div>\r\n\r\n<details class=\"card\" style=\"margin-bottom:1rem\">\r\n  <summary style=\"cursor:pointer;font-weight:700\">? これは何</summary>\r\n  <p style=\"font-size:13px;margin-top:8px;line-height:1.8\">\r\n    自前の動画・サムネの候補を、見てほしい人（性別・年齢・地域）の回答者に縦スワイプで判定してもらう。1 評価 1pt。<br>\r\n    見せてよいのは<b>こちらに権利がある動画・画像だけ</b>（他人の YouTube などは報酬付きで見せられない）。<br>\r\n    回答者の入口は LIFF の <code>/liff/shorts</code>（案件一覧の上にも出る）。\r\n  </p>\r\n</details>\r\n\r\n")
+    ;  if (rows.length === 0) { 
+    ; __append("\r\n  <div class=\"card\"><p>まだありません。「＋ 作る」から始めてください。</p></div>\r\n")
+    ;  } else { 
+    ; __append("\r\n  <div class=\"card\" style=\"overflow-x:auto\">\r\n    <table>\r\n      <thead><tr><th>名前</th><th>種類</th><th>媒体</th><th>候補</th><th>集まり</th><th>状態</th></tr></thead>\r\n      <tbody>\r\n        ")
+    ;  for (const t of rows) { const pct = t.goal > 0 ? Math.min(100, Math.round(t.got / t.goal * 100)) : 0; 
+    ; __append("\r\n          <tr>\r\n            <td><a href=\"/admin/short-tests/")
+    ; __append(escapeFn( t.id ))
+    ; __append("\">")
+    ; __append(escapeFn( t.title ))
+    ; __append("</a></td>\r\n            <td>")
+    ; __append(escapeFn( t.kind === "video" ? "動画" : "サムネ" ))
+    ; __append("</td>\r\n            <td>")
+    ; __append(escapeFn( MEDIUM_LABELS[t.medium] ))
+    ; __append("</td>\r\n            <td>")
+    ; __append(escapeFn( t.itemCount ))
+    ; __append("</td>\r\n            <td style=\"min-width:140px\">\r\n              <div style=\"height:8px;background:#eee;border-radius:4px;overflow:hidden\"><div style=\"height:100%;width:")
+    ; __append(escapeFn( pct ))
+    ; __append("%;background:#2c6be0\"></div></div>\r\n              <span style=\"font-size:12px;color:#666\">")
+    ; __append(escapeFn( t.got ))
+    ; __append(" / ")
+    ; __append(escapeFn( t.goal ))
+    ; __append("</span>\r\n            </td>\r\n            <td><span class=\"badge ")
+    ; __append(escapeFn( t.status === 'active' ? 'badge-green' : t.status === 'paused' ? 'badge-yellow' : t.status === 'closed' ? 'badge-gray' : '' ))
+    ; __append("\">")
+    ; __append(escapeFn( STATUS_LABELS[t.status] ))
+    ; __append("</span></td>\r\n          </tr>\r\n        ")
+    ;  } 
+    ; __append("\r\n      </tbody>\r\n    </table>\r\n  </div>\r\n")
+    ;  } 
+    ; __append("\r\n\r\n")
+    ; __append( include("../../partials/footer") )
+    ; __append("\r\n")
+  return __output;
+
+} as CompiledTemplate,
   "admin/store-surveys/flyer": function (locals, escapeFn, include, rethrow) {
   const { backUrl, c, entryUrl, g, isPublished, qrSrc, s, storeName, surveyTitle, title, warnings } = (locals || {});
 
@@ -11487,57 +11881,57 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
-    ; __append("<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>")
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"ja\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>")
     ; __append(escapeFn( title ))
-    ; __append("</title>\n    <style>\n      * { box-sizing: border-box; margin: 0; padding: 0; }\n      body {\n        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;\n        background: #eceeed;\n        color: #1a2f2a;\n        padding: 24px 16px;\n      }\n\n      /* 画面操作バー（印刷時は非表示） */\n      .toolbar {\n        max-width: 720px;\n        margin: 0 auto 20px;\n        display: flex;\n        gap: 10px;\n        align-items: center;\n        justify-content: space-between;\n        flex-wrap: wrap;\n      }\n      .toolbar a, .toolbar button {\n        font-size: 14px;\n        padding: 8px 16px;\n        border-radius: 8px;\n        border: 1px solid #cdd9d6;\n        background: #fff;\n        color: #1a2f2a;\n        text-decoration: none;\n        cursor: pointer;\n      }\n      .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }\n      .copy-status { max-width: 720px; margin: -12px auto 12px; font-size: 13px; min-height: 1em; text-align: right; }\n      .toolbar .primary {\n        background: #2ca87a;\n        color: #fff;\n        border-color: #2ca87a;\n        font-weight: 700;\n      }\n\n      /* A4 を想定したフライヤー本体 */\n      .flyer {\n        max-width: 720px;\n        margin: 0 auto;\n        background: #fff;\n        border-radius: 18px;\n        box-shadow: 0 4px 20px rgba(0,0,0,.08);\n        padding: 48px 40px 40px;\n        text-align: center;\n      }\n      .store-name {\n        font-size: 30px;\n        font-weight: 800;\n        letter-spacing: .02em;\n        margin-bottom: 6px;\n      }\n      .store-name .suffix { font-size: 20px; font-weight: 600; margin-left: 4px; }\n      .survey-title {\n        font-size: 16px;\n        color: #60726f;\n        margin-bottom: 28px;\n      }\n      .lead {\n        font-size: 22px;\n        font-weight: 700;\n        line-height: 1.5;\n        margin-bottom: 28px;\n      }\n      .lead .accent { color: #2ca87a; }\n\n      .qr-box {\n        display: inline-block;\n        padding: 20px;\n        border: 2px solid #e3ecea;\n        border-radius: 16px;\n        background: #fff;\n        margin-bottom: 28px;\n      }\n      .qr-box img { display: block; width: 320px; height: 320px; }\n\n      .steps {\n        max-width: 460px;\n        margin: 0 auto 28px;\n        text-align: left;\n      }\n      .step {\n        display: flex;\n        align-items: flex-start;\n        gap: 12px;\n        padding: 10px 0;\n        border-bottom: 1px dashed #e3ecea;\n      }\n      .step:last-child { border-bottom: none; }\n      .step .num {\n        flex-shrink: 0;\n        width: 28px; height: 28px;\n        border-radius: 50%;\n        background: #2ca87a;\n        color: #fff;\n        font-weight: 700;\n        font-size: 15px;\n        display: flex; align-items: center; justify-content: center;\n      }\n      .step .txt { font-size: 16px; line-height: 1.5; padding-top: 2px; }\n\n      .url-line {\n        font-size: 13px;\n        color: #60726f;\n        word-break: break-all;\n        background: #f6f9f8;\n        border-radius: 8px;\n        padding: 12px 14px;\n      }\n      .url-line .label { font-weight: 700; color: #1a2f2a; }\n\n      .warn {\n        max-width: 720px;\n        margin: 0 auto 20px;\n        background: #fdeaea;\n        border: 1px solid #b14;\n        color: #902a2a;\n        border-radius: 12px;\n        padding: 14px 18px;\n        font-size: 14px;\n        line-height: 1.6;\n      }\n      .warn a { color: #902a2a; font-weight: 700; }\n\n      @media print {\n        body { background: #fff; padding: 0; }\n        .toolbar, .copy-status, .warn .noprint { display: none !important; }\n        .warn { display: none !important; }\n        .flyer { box-shadow: none; border-radius: 0; max-width: 100%; padding: 24px; }\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"toolbar\">\n      <a href=\"")
+    ; __append("</title>\r\n    <style>\r\n      * { box-sizing: border-box; margin: 0; padding: 0; }\r\n      body {\r\n        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;\r\n        background: #eceeed;\r\n        color: #1a2f2a;\r\n        padding: 24px 16px;\r\n      }\r\n\r\n      /* 画面操作バー（印刷時は非表示） */\r\n      .toolbar {\r\n        max-width: 720px;\r\n        margin: 0 auto 20px;\r\n        display: flex;\r\n        gap: 10px;\r\n        align-items: center;\r\n        justify-content: space-between;\r\n        flex-wrap: wrap;\r\n      }\r\n      .toolbar a, .toolbar button {\r\n        font-size: 14px;\r\n        padding: 8px 16px;\r\n        border-radius: 8px;\r\n        border: 1px solid #cdd9d6;\r\n        background: #fff;\r\n        color: #1a2f2a;\r\n        text-decoration: none;\r\n        cursor: pointer;\r\n      }\r\n      .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }\r\n      .copy-status { max-width: 720px; margin: -12px auto 12px; font-size: 13px; min-height: 1em; text-align: right; }\r\n      .toolbar .primary {\r\n        background: #2ca87a;\r\n        color: #fff;\r\n        border-color: #2ca87a;\r\n        font-weight: 700;\r\n      }\r\n\r\n      /* A4 を想定したフライヤー本体 */\r\n      .flyer {\r\n        max-width: 720px;\r\n        margin: 0 auto;\r\n        background: #fff;\r\n        border-radius: 18px;\r\n        box-shadow: 0 4px 20px rgba(0,0,0,.08);\r\n        padding: 48px 40px 40px;\r\n        text-align: center;\r\n      }\r\n      .store-name {\r\n        font-size: 30px;\r\n        font-weight: 800;\r\n        letter-spacing: .02em;\r\n        margin-bottom: 6px;\r\n      }\r\n      .store-name .suffix { font-size: 20px; font-weight: 600; margin-left: 4px; }\r\n      .survey-title {\r\n        font-size: 16px;\r\n        color: #60726f;\r\n        margin-bottom: 28px;\r\n      }\r\n      .lead {\r\n        font-size: 22px;\r\n        font-weight: 700;\r\n        line-height: 1.5;\r\n        margin-bottom: 28px;\r\n      }\r\n      .lead .accent { color: #2ca87a; }\r\n\r\n      .qr-box {\r\n        display: inline-block;\r\n        padding: 20px;\r\n        border: 2px solid #e3ecea;\r\n        border-radius: 16px;\r\n        background: #fff;\r\n        margin-bottom: 28px;\r\n      }\r\n      .qr-box img { display: block; width: 320px; height: 320px; }\r\n\r\n      .steps {\r\n        max-width: 460px;\r\n        margin: 0 auto 28px;\r\n        text-align: left;\r\n      }\r\n      .step {\r\n        display: flex;\r\n        align-items: flex-start;\r\n        gap: 12px;\r\n        padding: 10px 0;\r\n        border-bottom: 1px dashed #e3ecea;\r\n      }\r\n      .step:last-child { border-bottom: none; }\r\n      .step .num {\r\n        flex-shrink: 0;\r\n        width: 28px; height: 28px;\r\n        border-radius: 50%;\r\n        background: #2ca87a;\r\n        color: #fff;\r\n        font-weight: 700;\r\n        font-size: 15px;\r\n        display: flex; align-items: center; justify-content: center;\r\n      }\r\n      .step .txt { font-size: 16px; line-height: 1.5; padding-top: 2px; }\r\n\r\n      .url-line {\r\n        font-size: 13px;\r\n        color: #60726f;\r\n        word-break: break-all;\r\n        background: #f6f9f8;\r\n        border-radius: 8px;\r\n        padding: 12px 14px;\r\n      }\r\n      .url-line .label { font-weight: 700; color: #1a2f2a; }\r\n\r\n      .warn {\r\n        max-width: 720px;\r\n        margin: 0 auto 20px;\r\n        background: #fdeaea;\r\n        border: 1px solid #b14;\r\n        color: #902a2a;\r\n        border-radius: 12px;\r\n        padding: 14px 18px;\r\n        font-size: 14px;\r\n        line-height: 1.6;\r\n      }\r\n      .warn a { color: #902a2a; font-weight: 700; }\r\n\r\n      @media print {\r\n        body { background: #fff; padding: 0; }\r\n        .toolbar, .copy-status, .warn .noprint { display: none !important; }\r\n        .warn { display: none !important; }\r\n        .flyer { box-shadow: none; border-radius: 0; max-width: 100%; padding: 24px; }\r\n      }\r\n    </style>\r\n  </head>\r\n  <body>\r\n    <div class=\"toolbar\">\r\n      <a href=\"")
     ; __append(escapeFn( backUrl ))
-    ; __append("\">← 一覧に戻る</a>\n      ")
+    ; __append("\">← 一覧に戻る</a>\r\n      ")
     ;  if (entryUrl) { 
-    ; __append("\n        <div class=\"toolbar-actions\">\n          <button type=\"button\" data-copy-text=\"")
+    ; __append("\r\n        <div class=\"toolbar-actions\">\r\n          <button type=\"button\" data-copy-text=\"")
     ; __append(escapeFn( entryUrl ))
-    ; __append("\" data-copy-select=\"#flyer-url\">🔗 URLをコピー</button>\n          <button type=\"button\" data-copy-qr=\"")
+    ; __append("\" data-copy-select=\"#flyer-url\">🔗 URLをコピー</button>\r\n          <button type=\"button\" data-copy-qr=\"")
     ; __append(escapeFn( typeof qrSrc !== 'undefined' ? qrSrc : `/admin/store-surveys/${projectId}/qr.svg?size=600` ))
-    ; __append("\">🖼 QR画像をコピー</button>\n          <button class=\"primary\" onclick=\"window.print()\">🖨 印刷 / PDFに保存</button>\n        </div>\n      ")
+    ; __append("\">🖼 QR画像をコピー</button>\r\n          <button class=\"primary\" onclick=\"window.print()\">🖨 印刷 / PDFに保存</button>\r\n        </div>\r\n      ")
     ;  } 
-    ; __append("\n    </div>\n    <p class=\"copy-status\" data-copy-status role=\"status\" aria-live=\"polite\"></p>\n\n    ")
+    ; __append("\r\n    </div>\r\n    <p class=\"copy-status\" data-copy-status role=\"status\" aria-live=\"polite\"></p>\r\n\r\n    ")
     ;  const flyerWarnings = typeof warnings !== 'undefined' ? warnings : []; 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ;  if (!entryUrl) { 
-    ; __append("\n      <div class=\"warn\">\n        この案件には<strong>店舗コードが設定されていない</strong>ため、配布用QRを発行できません。\n        <a href=\"")
+    ; __append("\r\n      <div class=\"warn\">\r\n        この案件には<strong>店舗コードが設定されていない</strong>ため、配布用QRを発行できません。\r\n        <a href=\"")
     ; __append(escapeFn( backUrl ))
-    ; __append("\">「編集」</a>から店舗コードを設定してください。\n      </div>\n    ")
+    ; __append("\">「編集」</a>から店舗コードを設定してください。\r\n      </div>\r\n    ")
     ;  } else { 
-    ; __append("\n      ")
+    ; __append("\r\n      ")
     ;  for (const w of flyerWarnings) { 
-    ; __append("\n        <div class=\"warn\"><span class=\"noprint\">⚠ ")
+    ; __append("\r\n        <div class=\"warn\"><span class=\"noprint\">⚠ ")
     ; __append(escapeFn( w ))
-    ; __append("</span></div>\n      ")
+    ; __append("</span></div>\r\n      ")
     ;  } 
-    ; __append("\n      ")
+    ; __append("\r\n      ")
     ;  if (!isPublished) { 
-    ; __append("\n        <div class=\"warn\">\n          <span class=\"noprint\">⚠ この案件は<strong>公開中ではありません</strong>。このままだとQRから回答できません。配布前に状態を「公開中」にしてください。</span>\n        </div>\n      ")
+    ; __append("\r\n        <div class=\"warn\">\r\n          <span class=\"noprint\">⚠ この案件は<strong>公開中ではありません</strong>。このままだとQRから回答できません。配布前に状態を「公開中」にしてください。</span>\r\n        </div>\r\n      ")
     ;  } 
-    ; __append("\n\n      <div class=\"flyer\">\n        ")
+    ; __append("\r\n\r\n      <div class=\"flyer\">\r\n        ")
     ;  if (storeName) { 
-    ; __append("\n          <div class=\"store-name\">")
+    ; __append("\r\n          <div class=\"store-name\">")
     ; __append(escapeFn( storeName ))
-    ; __append("<span class=\"suffix\">のお客様へ</span></div>\n          <div class=\"survey-title\">")
+    ; __append("<span class=\"suffix\">のお客様へ</span></div>\r\n          <div class=\"survey-title\">")
     ; __append(escapeFn( surveyTitle ))
-    ; __append("</div>\n        ")
+    ; __append("</div>\r\n        ")
     ;  } else { 
-    ; __append("\n          <div class=\"store-name\">")
+    ; __append("\r\n          <div class=\"store-name\">")
     ; __append(escapeFn( surveyTitle ))
-    ; __append("</div>\n        ")
+    ; __append("</div>\r\n        ")
     ;  } 
-    ; __append("\n\n        <div class=\"lead\">\n          かんたん<span class=\"accent\">アンケート</span>に<br>ご協力ください\n        </div>\n\n        <div class=\"qr-box\">\n          <img alt=\"アンケート用QRコード\"\n               src=\"")
+    ; __append("\r\n\r\n        <div class=\"lead\">\r\n          かんたん<span class=\"accent\">アンケート</span>に<br>ご協力ください\r\n        </div>\r\n\r\n        <div class=\"qr-box\">\r\n          <img alt=\"アンケート用QRコード\"\r\n               src=\"")
     ; __append(escapeFn( typeof qrSrc !== 'undefined' ? qrSrc : `/admin/store-surveys/${projectId}/qr.svg?size=600` ))
-    ; __append("\" />\n        </div>\n\n        <div class=\"steps\">\n          <div class=\"step\">\n            <div class=\"num\">1</div>\n            <div class=\"txt\">スマートフォンのカメラで<strong>QRコードを読み取る</strong></div>\n          </div>\n          <div class=\"step\">\n            <div class=\"num\">2</div>\n            <div class=\"txt\">LINEで<strong>「Hibi」を友だち追加</strong></div>\n          </div>\n          <div class=\"step\">\n            <div class=\"num\">3</div>\n            <div class=\"txt\">そのまま画面に沿って<strong>アンケートに回答</strong>（数分で完了）</div>\n          </div>\n        </div>\n\n        <div class=\"url-line\">\n          <span class=\"label\">QRが読み取れない場合：</span><br>\n          <span id=\"flyer-url\">")
+    ; __append("\" />\r\n        </div>\r\n\r\n        <div class=\"steps\">\r\n          <div class=\"step\">\r\n            <div class=\"num\">1</div>\r\n            <div class=\"txt\">スマートフォンのカメラで<strong>QRコードを読み取る</strong></div>\r\n          </div>\r\n          <div class=\"step\">\r\n            <div class=\"num\">2</div>\r\n            <div class=\"txt\">LINEで<strong>「Hibi」を友だち追加</strong></div>\r\n          </div>\r\n          <div class=\"step\">\r\n            <div class=\"num\">3</div>\r\n            <div class=\"txt\">そのまま画面に沿って<strong>アンケートに回答</strong>（数分で完了）</div>\r\n          </div>\r\n        </div>\r\n\r\n        <div class=\"url-line\">\r\n          <span class=\"label\">QRが読み取れない場合：</span><br>\r\n          <span id=\"flyer-url\">")
     ; __append(escapeFn( entryUrl ))
-    ; __append("</span>\n        </div>\n      </div>\n    ")
+    ; __append("</span>\r\n        </div>\r\n      </div>\r\n    ")
     ;  } 
-    ; __append("\n    ")
+    ; __append("\r\n    ")
     ; __append( include("../../partials/copy-share-script") )
-    ; __append("\n  </body>\n</html>\n")
+    ; __append("\r\n  </body>\r\n</html>\r\n")
   return __output;
 
 } as CompiledTemplate,
@@ -12967,11 +13361,11 @@ function encode_char(c) {
     ; __append("\r\n    ")
     ; __append( include('../partials/behavior-track') )
     ; __append("\r\n    <style>\r\n      /* 進捗ステータス帯（案B）。pt・ランク・今月の応募数を1行に畳む。\r\n         以前は pt カード／今月の応募数／今日の1問が縦に3つ並び、いずれも「あなたの進捗」を\r\n         訴えていたため視線が割れ、案件一覧が初期表示に入らなかった。ここを1行にして\r\n         「回答 → 加算 → 次ランクが近づく」は保ったまま、一覧を画面内へ持ち上げる。 */\r\n      .hb-pt {\r\n        display: flex; align-items: center; gap: 10px;\r\n        margin: 0; padding: 9px 16px;\r\n        background: #fff; border-bottom: 1px solid #e2ece8;\r\n        text-decoration: none; color: inherit;\r\n      }\r\n      .hb-pt .medal { font-size: 19px; flex-shrink: 0; line-height: 1; }\r\n      .hb-pt .meat { flex: 1; min-width: 0; }\r\n      .hb-pt .line1 { display: flex; align-items: baseline; gap: 3px; }\r\n      .hb-pt .val { font-size: 17px; font-weight: 900; color: #14493a; line-height: 1.2; font-variant-numeric: tabular-nums; }\r\n      .hb-pt .unit { font-size: 11px; font-weight: 800; color: #14493a; }\r\n      .hb-pt .togo { margin-left: auto; font-size: 10.5px; color: #4d7a6b; white-space: nowrap; }\r\n      .hb-pt .togo b { color: #1f8f66; font-weight: 800; }\r\n      .hb-pt .bar {\r\n        height: 5px; border-radius: 20px; background: #edf3f1;\r\n        overflow: hidden; margin-top: 4px;\r\n      }\r\n      .hb-pt .bar i {\r\n        display: block; height: 100%; border-radius: 20px;\r\n        background: linear-gradient(90deg, #2ca87a, #1f8f66);\r\n        transition: width .45s ease;\r\n      }\r\n      /* 現在地と行き先は文字でも読めるようにする（メダルの色・絵柄だけに意味を載せない）。 */\r\n      .hb-pt .line2 {\r\n        display: flex; align-items: baseline; gap: 8px;\r\n        margin-top: 3px; font-size: 9.5px; font-weight: 700;\r\n      }\r\n      .hb-pt .line2 .cur { color: #14493a; }\r\n      .hb-pt .line2 .nxt { color: #6b8c81; font-weight: 600; }\r\n      .hb-pt .line2 .mon { margin-left: auto; color: #6b8c81; font-weight: 600; white-space: nowrap; }\r\n      .hb-pt .line2 .mon b { color: #1f8f66; font-weight: 800; }\r\n      .hb-pt .gain {\r\n        display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 800;\r\n        color: #1f8f66; animation: hb-pt-pop 1.6s ease;\r\n      }\r\n      .hb-h .hb-h-ico { align-self: center; color: #1f8f66; flex-shrink: 0; }\r\n\r\n      /* すきま時間に（案Q2）。電車の中など短時間で開いた人に、その場で終わる案件だけを\r\n         横スクロールで差し出す。「探す」操作をさせずに目に入ることが狙いなので、\r\n         チップでの絞り込みではなく常設の帯にする。該当0件なら帯ごと出さない。 */\r\n      .hb-quick { padding: 6px 0 2px; }\r\n      .hb-quick .rail {\r\n        display: flex; gap: 10px; overflow-x: auto;\r\n        padding: 6px 12px 12px; scrollbar-width: none;\r\n        -webkit-overflow-scrolling: touch;\r\n      }\r\n      .hb-quick .rail::-webkit-scrollbar { display: none; }\r\n      .hb-quick .qcard {\r\n        flex-shrink: 0; width: 150px; background: #fff;\r\n        border: 1px solid #e2ece8; border-radius: 14px; padding: 12px;\r\n        box-shadow: 0 2px 8px rgba(20,73,58,.06);\r\n        text-decoration: none; color: inherit;\r\n      }\r\n      .hb-quick .qtop { display: flex; align-items: baseline; gap: 4px; }\r\n      .hb-quick .qpt { font-size: 19px; font-weight: 900; color: var(--hb-teal); font-variant-numeric: tabular-nums; }\r\n      .hb-quick .qunit { font-size: 10.5px; font-weight: 800; color: var(--hb-teal); }\r\n      /* 所要時間は色でなく数字で伝える（色だけに意味を載せない）。 */\r\n      .hb-quick .qmin {\r\n        margin-left: auto; font-size: 10px; font-weight: 800; color: #fff;\r\n        background: var(--hb-teal); padding: 2px 7px; border-radius: 20px; white-space: nowrap;\r\n      }\r\n      .hb-quick .qttl {\r\n        font-size: 12px; font-weight: 700; line-height: 1.45; margin-top: 7px;\r\n        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;\r\n      }\r\n\r\n      /* 品質ノート帯。進捗ステータス帯のすぐ下に、控えめな高さで常設する。\r\n         一覧を画面内に保つ設計（案B）を壊さないよう 1 行に収める。 */\r\n      .hb-qnote {\r\n        display: flex; align-items: flex-start; gap: 6px;\r\n        margin: 0; padding: 7px 16px;\r\n        background: #f2f9f6; border-bottom: 1px solid #e2ece8;\r\n        font-size: 10.5px; line-height: 1.5; color: #4d7a6b;\r\n      }\r\n      .hb-qnote .ico { flex-shrink: 0; font-size: 11px; }\r\n      .hb-qnote b { color: #14493a; font-weight: 800; }\r\n\r\n      /* 謝礼の「満額」チップ。額そのものではなく“満額で取れる額”だと示す。 */\r\n      .hb-card .pt .qchip {\r\n        margin-top: 5px; font-size: 9px; font-weight: 800;\r\n        color: #1f8f66; background: #eaf6f1;\r\n        border-radius: 20px; padding: 2px 6px; white-space: nowrap;\r\n      }\r\n      .hb-card .pt.hot .qchip { background: rgba(255,255,255,.9); }\r\n\r\n      @keyframes hb-pt-pop {\r\n        0% { opacity: 0; transform: translateY(6px); }\r\n        20% { opacity: 1; transform: translateY(0); }\r\n        80% { opacity: 1; }\r\n        100% { opacity: 0; }\r\n      }\r\n    </style>\r\n  </head>\r\n  <body class=\"hibi\" data-track-page=\"projects\">\r\n    <div class=\"hb-shell\">\r\n      <header class=\"hb-appbar\">\r\n        <span class=\"hb-logo\">Hibi</span>\r\n        <input class=\"hb-search\" id=\"search-input\" placeholder=\"キーワードで探す\" />\r\n      </header>\r\n\r\n      <a class=\"hb-pt\" id=\"point-card\" href=\"#\" style=\"display:none\"></a>\r\n\r\n      ")
-    ; __append("\r\n      <div class=\"hb-qnote\">\r\n        <span class=\"ico\">🌱</span>\r\n        <span>ていねいに答えるほど貯まります。<b>極端に速い回答や中身のない記述は対象外</b>になることがあります。</span>\r\n      </div>\r\n\r\n      <nav class=\"hb-chips\" id=\"chip-bar\">\r\n        <button class=\"hb-chip on\" data-filter=\"all\">すべて</button>\r\n        <button class=\"hb-chip\" data-filter=\"cat:生活系\" data-category=\"life\">生活系</button>\r\n        <button class=\"hb-chip\" data-filter=\"cat:仕事系\" data-category=\"work\">仕事系</button>\r\n        <button class=\"hb-chip\" data-filter=\"instant\" data-category=\"urgent\">即回答OK</button>\r\n      </nav>\r\n\r\n      <div id=\"daily-area\"></div>\r\n      <div id=\"pool-swipe-area\"></div>\r\n      <div id=\"quick-area\"></div>\r\n      <div id=\"pick-area\"></div>\r\n      <div class=\"hb-h\" id=\"list-head\" style=\"display:none\">\r\n        <svg class=\"hb-h-ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v9\"/><path d=\"M8 8l4 4 4-4\"/><path d=\"M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4h-5l-1.4 2h-5.2L8 14z\"/></svg>\r\n        <span>案件一覧</span>\r\n      </div>\r\n\r\n      <div class=\"hb-loading\" id=\"loading-overlay\">読み込み中…</div>\r\n      <main class=\"hb-cards\" id=\"project-list\" style=\"display:none\"></main>\r\n\r\n      <button class=\"hb-fab\" id=\"sort-fab\">⇅ 新着順</button>\r\n\r\n      ")
+    ; __append("\r\n      <div class=\"hb-qnote\">\r\n        <span class=\"ico\">🌱</span>\r\n        <span>ていねいに答えるほど貯まります。<b>極端に速い回答や中身のない記述は対象外</b>になることがあります。</span>\r\n      </div>\r\n\r\n      <nav class=\"hb-chips\" id=\"chip-bar\">\r\n        <button class=\"hb-chip on\" data-filter=\"all\">すべて</button>\r\n        <button class=\"hb-chip\" data-filter=\"cat:生活系\" data-category=\"life\">生活系</button>\r\n        <button class=\"hb-chip\" data-filter=\"cat:仕事系\" data-category=\"work\">仕事系</button>\r\n        <button class=\"hb-chip\" data-filter=\"instant\" data-category=\"urgent\">即回答OK</button>\r\n      </nav>\r\n\r\n      <div id=\"daily-area\"></div>\r\n      <div id=\"pool-swipe-area\"></div>\r\n      <!-- ショート評価の入口（docs/spec-short-tests.md）。出せるカードがある人にだけ出す。 -->\r\n      <a id=\"shorts-entry\" href=\"/liff/shorts\"\r\n        style=\"display:none;align-items:center;gap:12px;margin:10px 16px;padding:14px 16px;border-radius:14px;background:#111;color:#fff;text-decoration:none;font-weight:800\">\r\n        <svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>\r\n        <span style=\"flex:1\">ショート動画を判定する<br><small style=\"font-weight:500;opacity:.8\">1 本見て押すだけ</small></span>\r\n        <span style=\"background:#fff;color:#111;border-radius:99px;padding:2px 10px;font-size:12px\">+1pt</span>\r\n      </a>\r\n      <div id=\"quick-area\"></div>\r\n      <div id=\"pick-area\"></div>\r\n      <div class=\"hb-h\" id=\"list-head\" style=\"display:none\">\r\n        <svg class=\"hb-h-ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v9\"/><path d=\"M8 8l4 4 4-4\"/><path d=\"M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4h-5l-1.4 2h-5.2L8 14z\"/></svg>\r\n        <span>案件一覧</span>\r\n      </div>\r\n\r\n      <div class=\"hb-loading\" id=\"loading-overlay\">読み込み中…</div>\r\n      <main class=\"hb-cards\" id=\"project-list\" style=\"display:none\"></main>\r\n\r\n      <button class=\"hb-fab\" id=\"sort-fab\">⇅ 新着順</button>\r\n\r\n      ")
     ; __append( include('../partials/liff-bottom-nav', { active: 'projects' }) )
     ; __append("\r\n    </div>\r\n\r\n    <div id=\"initial-data\" hidden data-json='")
     ; __append(escapeFn( JSON.stringify(initialData) ))
-    ; __append("'></div>\r\n\r\n    <script>\r\n    (() => {\r\n      'use strict';\r\n      const d = JSON.parse(document.getElementById('initial-data').dataset.json || '{}');\r\n      const { liffId, projectsDataUrl, projectDetailBaseUrl } = d;\r\n\r\n      let idToken = null;\r\n      let allProjects = [];\r\n      let filter = 'all';\r\n      // ミッションの「部屋」からの流入（/liff/projects?category=…）。\r\n      // カテゴリはミッション側と同じ値（projects.category）なので cat: フィルタに直結できる。\r\n      // 該当チップがあれば点灯し、無いカテゴリでもフィルタ自体は効かせる。\r\n      const initialCategory = new URLSearchParams(location.search).get('category');\r\n      if (initialCategory) {\r\n        filter = `cat:${initialCategory}`;\r\n        document.querySelectorAll('.hb-chip').forEach(c => c.classList.remove('on'));\r\n        const chip = document.querySelector(`.hb-chip[data-filter=\"cat:${CSS.escape(initialCategory)}\"]`);\r\n        if (chip) chip.classList.add('on');\r\n      }\r\n      let searchText = '';\r\n      // 直近描画したランク状態。回答確定後に旧→新を比べて昇格演出を出すために保持する。\r\n      let lastPointStatus = null;\r\n      const SORTS = [\r\n        { key: 'new',      label: '⇅ 新着順' },\r\n        { key: 'reward',   label: '⇅ 報酬が高い順' },\r\n        { key: 'deadline', label: '⇅ 締切が近い順' },\r\n      ];\r\n      let sortIdx = 0;\r\n\r\n      function esc(v) {\r\n        return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');\r\n      }\r\n      function daysAgo(iso) {\r\n        if (!iso) return null;\r\n        return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);\r\n      }\r\n      function daysLeft(iso) {\r\n        if (!iso) return null;\r\n        const dd = Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);\r\n        return dd < 0 ? null : dd;\r\n      }\r\n      function fmtBadges(p) {\r\n        const isNew = (daysAgo(p.created_at) ?? 99) <= 3;\r\n        const isAuto = p.apply_mode === 'auto';\r\n        const applied = !!p.application_status && p.application_status !== 'withdrawn';\r\n        const badges = [];\r\n        if (applied) badges.push('<span class=\"hb-badge done\">応募済み</span>');\r\n        if (isNew) badges.push('<span class=\"hb-badge new\">新着</span>');\r\n        badges.push(isAuto\r\n          ? '<span class=\"hb-badge ai\">AIインタビュー</span>'\r\n          : '<span class=\"hb-badge fmt\">' + esc(p.interview_format || 'インタビュー（選考あり）') + '</span>');\r\n        (p.tags || []).slice(0, 2).forEach(t => badges.push('<span class=\"hb-badge fmt\">#' + esc(t) + '</span>'));\r\n        return badges.join('');\r\n      }\r\n\r\n      function renderPick(p) {\r\n        const area = document.getElementById('pick-area');\r\n        if (!p) { area.innerHTML = ''; return; }\r\n        area.innerHTML = `\r\n          <a class=\"hb-pick\" href=\"${esc(projectDetailBaseUrl)}/${esc(p.id)}\">\r\n            <span class=\"lbl\">✨ 注目の案件</span>\r\n            <h3>${esc(p.title)}</h3>\r\n            <div class=\"foot\">\r\n              <span class=\"price\">${(p.reward_points ?? 0).toLocaleString()}<small>pt${p.estimated_minutes ? '｜' + esc(String(p.estimated_minutes)) + '分' : ''}</small></span>\r\n              <span class=\"go\">見る ›</span>\r\n            </div>\r\n          </a>`;\r\n      }\r\n\r\n      // すきま時間枠の抽出規則。src/lib/quickPickSelection.ts と同じ規則をブラウザ側でも持つ\r\n      // （テストは純関数側にある。ここを変えるときは向こうも直す）。\r\n      // ⚠ estimated_minutes が未設定の案件は絶対に入れない。「3分で終わるはずが終わらない」が\r\n      //    最も信頼を損なうため、「短いと分かっているもの」だけを枠に入れる。\r\n      const QUICK_MAX_MIN = 5;\r\n      const QUICK_LIMIT = 8;\r\n      function isQuickPick(p) {\r\n        const m = p.estimated_minutes;\r\n        return typeof m === 'number' && Number.isFinite(m) && m > 0 && m <= QUICK_MAX_MIN;\r\n      }\r\n      function selectQuickPicks(list) {\r\n        return list\r\n          .filter(isQuickPick)\r\n          .sort((a, b) => {\r\n            const d = (a.estimated_minutes ?? 0) - (b.estimated_minutes ?? 0);\r\n            return d !== 0 ? d : (b.reward_points ?? 0) - (a.reward_points ?? 0);\r\n          })\r\n          .slice(0, QUICK_LIMIT);\r\n      }\r\n\r\n      /**\r\n       * 「すきま時間に」帯を描く。該当0件なら帯ごと消す\r\n       * （見出しだけ残すと空虚に見えるため、セクションごと空にする）。\r\n       */\r\n      function renderQuickPicks(list) {\r\n        const area = document.getElementById('quick-area');\r\n        if (!area) return;\r\n        const picks = selectQuickPicks(list);\r\n        if (picks.length === 0) { area.innerHTML = ''; return; }\r\n\r\n        area.innerHTML = `\r\n          <section class=\"hb-quick\">\r\n            <div class=\"hb-h\">\r\n              <svg class=\"hb-h-ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>\r\n              <span>すきま時間に</span>\r\n              <span class=\"why\">${QUICK_MAX_MIN}分以内 · ${picks.length}件</span>\r\n            </div>\r\n            <div class=\"rail\">\r\n              ${picks.map(p => `\r\n                <a class=\"qcard\" href=\"${esc(projectDetailBaseUrl)}/${esc(p.id)}\" data-quick-id=\"${esc(p.id)}\">\r\n                  <div class=\"qtop\">\r\n                    <span class=\"qpt\">${(p.reward_points ?? 0).toLocaleString()}</span>\r\n                    <span class=\"qunit\">pt</span>\r\n                    <span class=\"qmin\">${esc(String(p.estimated_minutes))}分</span>\r\n                  </div>\r\n                  <div class=\"qttl\">${esc(p.title)}</div>\r\n                </a>`).join('')}\r\n            </div>\r\n          </section>`;\r\n\r\n        // すきま帯からの流入を一覧タップと区別できるよう接頭辞を付けて計測する。\r\n        area.querySelectorAll('[data-quick-id]').forEach(el => {\r\n          el.addEventListener('click', () => {\r\n            if (window.HbTrack) {\r\n              window.HbTrack.push('card_tap', 'quick:' + el.dataset.quickId, null);\r\n              window.HbTrack.flush();\r\n            }\r\n          });\r\n        });\r\n      }\r\n\r\n      function renderProjects(list) {\r\n        const listEl = document.getElementById('project-list');\r\n        document.getElementById('loading-overlay').style.display = 'none';\r\n        listEl.style.display = '';\r\n        document.getElementById('list-head').style.display = '';\r\n\r\n        if (list.length === 0) {\r\n          listEl.innerHTML = '<div class=\"hb-empty\"><div class=\"icon\">🔍</div><p>該当する案件がありません</p></div>';\r\n          return;\r\n        }\r\n\r\n        listEl.innerHTML = list.map(p => {\r\n          const left = daysLeft(p.recruit_deadline);\r\n          const isAuto = p.apply_mode === 'auto';\r\n          return `\r\n            <article class=\"hb-card\" data-id=\"${esc(p.id)}\">\r\n              <div class=\"pt ${isAuto ? 'hot' : ''}\">\r\n                <small>${isAuto ? '⚡即回答' : '謝礼'}</small>\r\n                <b>${(p.reward_points ?? 0).toLocaleString()}<small>pt</small></b>\r\n                ${p.estimated_minutes ? `<div class=\"min\">⏱ ${esc(String(p.estimated_minutes))}分</div>` : ''}\r\n                <div class=\"qchip\">🌱 満額</div>\r\n              </div>\r\n              <div class=\"body\">\r\n                <h3>${esc(p.title)}</h3>\r\n                <div class=\"hb-meta\">${fmtBadges(p)}</div>\r\n                <div class=\"hb-foot\">\r\n                  ${left !== null ? `<span class=\"days\">あと<b>${left}</b>日</span>` : ''}\r\n                  <button class=\"hb-save ${p.is_saved ? 'saved' : ''}\" data-id=\"${esc(p.id)}\">${p.is_saved ? '★ 保存済' : '☆ 保存'}</button>\r\n                </div>\r\n              </div>\r\n            </article>`;\r\n        }).join('');\r\n\r\n        // 案件一覧の見出しに到達したかを1度だけ記録する。\r\n        // 「進捗ブロックが多すぎて一覧まで届いていないのでは」を実データで検証するための計測\r\n        // （value_num にその時点のスクロール量が入るので、どれだけ下げて着いたかも残る）。\r\n        if (window.HbTrack) {\r\n          window.HbTrack.observeReach(document.getElementById('list-head'), 'list_reach', 'project_list');\r\n        }\r\n\r\n        listEl.querySelectorAll('.hb-card').forEach(card => {\r\n          card.addEventListener('click', e => {\r\n            if (e.target.closest('.hb-save')) return;\r\n            if (window.HbTrack) {\r\n              window.HbTrack.push('card_tap', card.dataset.id, null);\r\n              window.HbTrack.flush();\r\n            }\r\n            window.location.href = `${projectDetailBaseUrl}/${card.dataset.id}`;\r\n          });\r\n        });\r\n        listEl.querySelectorAll('.hb-save').forEach(btn => {\r\n          btn.addEventListener('click', async e => {\r\n            e.stopPropagation();\r\n            const projectId = btn.dataset.id;\r\n            try {\r\n              const res = await fetch(`/liff/projects/${projectId}/favorite`, {\r\n                method: 'POST',\r\n                headers: { Authorization: `Bearer ${idToken}` }\r\n              });\r\n              const json = await res.json();\r\n              btn.textContent = json.saved ? '★ 保存済' : '☆ 保存';\r\n              btn.className = `hb-save${json.saved ? ' saved' : ''}`;\r\n              const proj = allProjects.find(p => p.id === projectId);\r\n              if (proj) proj.is_saved = json.saved;\r\n              // 保存が実際に使われているかの実データ。ボトムナビから保存タブを外してよいかの根拠になる\r\n              // （value_num: 1=保存した / 0=解除した）。\r\n              if (window.HbTrack) window.HbTrack.push('save_toggle', projectId, json.saved ? 1 : 0);\r\n            } catch (err) { console.error('save failed', err); }\r\n          });\r\n        });\r\n      }\r\n\r\n      function applyFilters() {\r\n        let list = allProjects;\r\n        if (filter.startsWith('cat:')) {\r\n          const cat = filter.slice(4);\r\n          list = list.filter(p => p.category === cat);\r\n        } else if (filter === 'instant') {\r\n          list = list.filter(p => p.apply_mode === 'auto');\r\n        }\r\n        if (searchText) {\r\n          const q = searchText.toLowerCase();\r\n          list = list.filter(p =>\r\n            String(p.title).toLowerCase().includes(q) ||\r\n            (p.tags || []).some(t => String(t).toLowerCase().includes(q)));\r\n        }\r\n        const sort = SORTS[sortIdx].key;\r\n        if (sort === 'reward') list = [...list].sort((a, b) => (b.reward_points ?? 0) - (a.reward_points ?? 0));\r\n        if (sort === 'deadline') list = [...list].sort((a, b) => {\r\n          const at = a.recruit_deadline ? new Date(a.recruit_deadline).getTime() : Infinity;\r\n          const bt = b.recruit_deadline ? new Date(b.recruit_deadline).getTime() : Infinity;\r\n          return at - bt;\r\n        });\r\n        // すきま時間帯は「いま絞り込んでいる結果」の中から出す。\r\n        // 検索・カテゴリを当てた状態で無関係な案件が横帯に残ると、絞り込んだ意味が消えるため。\r\n        renderQuickPicks(list);\r\n\r\n        // 先頭1件をヒーローに、残りをリストに（1件しかない場合はヒーローのみ）\r\n        renderPick(list[0] ?? null);\r\n        renderProjects(list.slice(1));\r\n      }\r\n\r\n      // ランクを表すメダル。ranks.badge_label は環境で絵文字/英字と不一致なので、\r\n      // 表示用メダルは rank_code / rank_name から決め打ちする（データに依存させない）。\r\n      // 順序: … → プラチナ → エメラルド → ダイヤモンド → マスター（migration 081）\r\n      const RANK_MEDAL = { bronze: '🥉', silver: '🥈', gold: '🥇', platinum: '💠', emerald: '💚', diamond: '💎', master: '👑' };\r\n      const RANK_MEDAL_JP = { 'ブロンズ': '🥉', 'シルバー': '🥈', 'ゴールド': '🥇', 'プラチナ': '💠', 'エメラルド': '💚', 'ダイヤモンド': '💎', 'マスター': '👑' };\r\n      function rankMedal(name, code) {\r\n        return RANK_MEDAL_JP[name] || RANK_MEDAL[String(code || '').toLowerCase()] || '🏅';\r\n      }\r\n\r\n      const TIER_ROMAN = { 1: 'I', 2: 'II', 3: 'III' };\r\n\r\n      /**\r\n       * 現在の段位 → 次の段位 の「旅路」バー。\r\n       * 左端メダル＝今のランク／右端メダル＝次の目標（同ランク次段位 or 昇格先ランク）。\r\n       * 段位フィールド（Phase 2）が来ていればそれを、無ければ旧ランクベースにフォールバックする。\r\n       * gained を渡すと「+15pt」を一瞬出す（デイリー回答直後の加算を見せるため）。\r\n       */\r\n      function renderPointCard(status, gained) {\r\n        const el = document.getElementById('point-card');\r\n        if (!el || !status) return;\r\n        lastPointStatus = status;\r\n\r\n        const rankName = status.rank_name || 'ブロンズ';\r\n        const tier = status.tier || null;\r\n        // SVG アイコン（rank-icons.js）。読み込み前や rank_code 不明時は絵文字にフォールバック。\r\n        const ICON_SIZE = 42;\r\n        const medalOf = (code, name, t) =>\r\n          (window.RankIcons && code) ? RankIcons.badge(code, t || 1, ICON_SIZE) : rankMedal(name, code);\r\n        const curMedal = medalOf(status.rank_code, rankName, tier || 1);\r\n        const curLabel = tier ? `${esc(rankName)} ${TIER_ROMAN[tier]}` : esc(rankName);\r\n        const gainTag = gained > 0 ? `<span class=\"gain\">+${esc(String(gained))}pt</span>` : '';\r\n\r\n        let fill, nextMedal, nextName, togo;\r\n        const hasTier = tier != null && status.tier_progress_pct != null;\r\n        if (hasTier) {\r\n          // ── 段位ベース（Phase 2）──\r\n          if (status.points_to_next_tier == null) {\r\n            // 最上位ランクの最上位段位（上限なし）\r\n            fill = 100; nextMedal = '🏆'; nextName = '最上位';\r\n            togo = `<b>最上位に到達しています 🎉</b>`;\r\n          } else {\r\n            const tpct = Math.max(0, Math.min(100, Number(status.tier_progress_pct) || 0));\r\n            fill = tpct > 0 ? Math.max(tpct, 4) : 0;\r\n            if (status.next_tier_promotes && status.next_rank_code) {\r\n              nextMedal = medalOf(status.next_rank_code, status.next_rank_name, 1);\r\n              nextName = `${esc(status.next_rank_name)} I`;\r\n            } else {\r\n              nextMedal = medalOf(status.rank_code, rankName, tier + 1);\r\n              nextName = `${esc(rankName)} ${TIER_ROMAN[tier + 1] || ''}`;\r\n            }\r\n            togo = `次の段位まで <b>あと ${esc(String(status.points_to_next_tier))}pt</b>`;\r\n          }\r\n        } else {\r\n          // ── フォールバック（旧・ランクベース）──\r\n          const pct = Math.max(0, Math.min(100, Number(status.progress_pct) || 0));\r\n          fill = pct > 0 ? Math.max(pct, 4) : 0;\r\n          const hasNext = status.next_rank_name && status.points_to_next != null;\r\n          nextMedal = hasNext ? medalOf(status.next_rank_code, status.next_rank_name, 1) : '🏆';\r\n          nextName = hasNext ? esc(status.next_rank_name) : '最上位';\r\n          togo = hasNext\r\n            ? `次のランクまで <b>あと ${esc(String(status.points_to_next))}pt</b>`\r\n            : `<b>最上位ランクに到達しています 🎉</b>`;\r\n        }\r\n\r\n        el.href = d.mypageUrl || '#';\r\n        // 初期 style=\"display:none\" を外す。CSS 側の flex を効かせるため空文字で戻す\r\n        // （'block' を入れると1行レイアウトが崩れる）。\r\n        el.style.display = '';\r\n        // 1行のステータス帯（案B）。以前は pt カードと「今月の応募数」が別々の大きなブロックで、\r\n        // 「あなたの進捗」を訴える要素が3つ縦に並び、案件一覧が初期表示に入らなかった。\r\n        // ここに pt・ランク・今月の応募数を畳んで、一覧を画面内へ持ち上げる。\r\n        el.innerHTML = `\r\n          <span class=\"medal\">${curMedal}</span>\r\n          <div class=\"meat\">\r\n            <div class=\"line1\">\r\n              <span class=\"val\">${esc(String(status.available_points ?? 0))}</span><span class=\"unit\">pt</span>${gainTag}\r\n              <span class=\"togo\">${togo}</span>\r\n            </div>\r\n            <div class=\"bar\"><i style=\"width:${fill}%\"></i></div>\r\n            <div class=\"line2\">\r\n              <span class=\"cur\">${curLabel}</span>\r\n              <span class=\"nxt\">次: ${nextMedal} ${nextName}</span>\r\n              <span class=\"mon\" id=\"monthly-inline\"></span>\r\n            </div>\r\n          </div>`;\r\n        renderMonthlyInline();\r\n      }\r\n\r\n      // 今月の応募数。旧 .hb-progress ブロックの中身を1行帯の中に畳んだもの\r\n      // （数字は残すが、独立したブロックとしては主張させない）。\r\n      let monthlyState = { count: 0, reco: 10 };\r\n      function renderMonthlyInline() {\r\n        const el = document.getElementById('monthly-inline');\r\n        if (!el) return;\r\n        el.innerHTML = `今月 <b>${monthlyState.count}</b>/${monthlyState.reco}件`;\r\n      }\r\n\r\n      async function load() {\r\n        try {\r\n          const token = await LiffAuth.initLiffOrWebAuth(liffId);\r\n          if (!token) return;\r\n          idToken = token;\r\n\r\n          // 今日の1問は案件一覧の表示をブロックしない（失敗してもカードを出さないだけ）。\r\n          // 回答が確定したら、上のポイントカードを付与後の値に差し替える。\r\n          // 回答確定時にポイントカードを付与後の値へ差し替え＋昇格演出を通す共通処理。\r\n          const onPointGained = (result) => {\r\n            const gained = (result.pointsAwarded ?? 0) + (result.streakBonusAwarded ?? 0);\r\n            // 昇格判定は「回答前の状態(prev)」と「付与後の状態(result.pointStatus)」で行う。\r\n            // renderPointCard が lastPointStatus を上書きするので、その前に prev を退避する。\r\n            const prev = lastPointStatus;\r\n            renderPointCard(result.pointStatus, gained);\r\n            try {\r\n              if (window.RankCelebration) RankCelebration.maybePlay(prev, result.pointStatus);\r\n            } catch (e) { console.error('rank celebration failed', e); }\r\n          };\r\n\r\n          // 「回答する」タブのバッジ（いま回答できる件数）。一覧表示はブロックしない。\r\n          if (window.LiffNavBadge) LiffNavBadge.refresh(idToken);\r\n\r\n          DailyToday.mount({ idToken, url: d.dailyTodayUrl, onAnswered: onPointGained });\r\n\r\n          // ついでスワイプ（脇役）。今日の1問と同じく一覧表示はブロックしない。\r\n          // プール回答でも累計ptは動くので同じ onAnswered を通す。\r\n          if (window.PoolSwipe) {\r\n            PoolSwipe.mount({ idToken, url: d.poolQuestionsTodayUrl, onAnswered: onPointGained });\r\n          }\r\n\r\n          const _fetchStart = performance.now();\r\n          const res = await fetch(projectsDataUrl, { headers: { Authorization: `Bearer ${idToken}` } });\r\n          const data = await res.json();\r\n          const _dataMs = performance.now() - _fetchStart;\r\n          allProjects = data.projects || [];\r\n\r\n          // 今月の応募数はステータス帯の中に畳んで出すので、描画前に値を入れておく\r\n          // （renderPointCard が帯ごと組み立て直すため、順序が逆だと反映されない）。\r\n          const monthly = data.monthly_applications;\r\n          if (monthly) {\r\n            monthlyState = { count: monthly.count, reco: monthly.recommended };\r\n          }\r\n          renderPointCard(data.point_status, 0);\r\n          const _renderStart = performance.now();\r\n          applyFilters();\r\n          try { LiffAuth.reportPerf('/liff/projects', { dataMs: _dataMs, renderMs: performance.now() - _renderStart }); } catch (_e) {}\r\n        } catch (err) {\r\n          document.getElementById('loading-overlay').style.display = 'none';\r\n          const listEl = document.getElementById('project-list');\r\n          listEl.style.display = '';\r\n          listEl.innerHTML = `<div class=\"hb-empty\"><div class=\"icon\">⚠️</div><p>${esc(err.message || '読み込みに失敗しました')}</p></div>`;\r\n        }\r\n      }\r\n\r\n      document.getElementById('chip-bar').addEventListener('click', e => {\r\n        const chip = e.target.closest('.hb-chip');\r\n        if (!chip) return;\r\n        document.querySelectorAll('.hb-chip').forEach(c => c.classList.remove('on'));\r\n        chip.classList.add('on');\r\n        filter = chip.dataset.filter;\r\n        applyFilters();\r\n      });\r\n      document.getElementById('search-input').addEventListener('input', e => {\r\n        searchText = e.target.value.trim();\r\n        applyFilters();\r\n      });\r\n      document.getElementById('sort-fab').addEventListener('click', () => {\r\n        sortIdx = (sortIdx + 1) % SORTS.length;\r\n        document.getElementById('sort-fab').textContent = SORTS[sortIdx].label;\r\n        applyFilters();\r\n      });\r\n\r\n      void load();\r\n    })();\r\n    </script>\r\n  </body>\r\n</html>\r\n")
+    ; __append("'></div>\r\n\r\n    <script>\r\n    (() => {\r\n      'use strict';\r\n      const d = JSON.parse(document.getElementById('initial-data').dataset.json || '{}');\r\n      const { liffId, projectsDataUrl, projectDetailBaseUrl } = d;\r\n\r\n      let idToken = null;\r\n      let allProjects = [];\r\n      let filter = 'all';\r\n      // ミッションの「部屋」からの流入（/liff/projects?category=…）。\r\n      // カテゴリはミッション側と同じ値（projects.category）なので cat: フィルタに直結できる。\r\n      // 該当チップがあれば点灯し、無いカテゴリでもフィルタ自体は効かせる。\r\n      const initialCategory = new URLSearchParams(location.search).get('category');\r\n      if (initialCategory) {\r\n        filter = `cat:${initialCategory}`;\r\n        document.querySelectorAll('.hb-chip').forEach(c => c.classList.remove('on'));\r\n        const chip = document.querySelector(`.hb-chip[data-filter=\"cat:${CSS.escape(initialCategory)}\"]`);\r\n        if (chip) chip.classList.add('on');\r\n      }\r\n      let searchText = '';\r\n      // 直近描画したランク状態。回答確定後に旧→新を比べて昇格演出を出すために保持する。\r\n      let lastPointStatus = null;\r\n      const SORTS = [\r\n        { key: 'new',      label: '⇅ 新着順' },\r\n        { key: 'reward',   label: '⇅ 報酬が高い順' },\r\n        { key: 'deadline', label: '⇅ 締切が近い順' },\r\n      ];\r\n      let sortIdx = 0;\r\n\r\n      function esc(v) {\r\n        return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');\r\n      }\r\n      function daysAgo(iso) {\r\n        if (!iso) return null;\r\n        return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);\r\n      }\r\n      function daysLeft(iso) {\r\n        if (!iso) return null;\r\n        const dd = Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);\r\n        return dd < 0 ? null : dd;\r\n      }\r\n      function fmtBadges(p) {\r\n        const isNew = (daysAgo(p.created_at) ?? 99) <= 3;\r\n        const isAuto = p.apply_mode === 'auto';\r\n        const applied = !!p.application_status && p.application_status !== 'withdrawn';\r\n        const badges = [];\r\n        if (applied) badges.push('<span class=\"hb-badge done\">応募済み</span>');\r\n        if (isNew) badges.push('<span class=\"hb-badge new\">新着</span>');\r\n        badges.push(isAuto\r\n          ? '<span class=\"hb-badge ai\">AIインタビュー</span>'\r\n          : '<span class=\"hb-badge fmt\">' + esc(p.interview_format || 'インタビュー（選考あり）') + '</span>');\r\n        (p.tags || []).slice(0, 2).forEach(t => badges.push('<span class=\"hb-badge fmt\">#' + esc(t) + '</span>'));\r\n        return badges.join('');\r\n      }\r\n\r\n      function renderPick(p) {\r\n        const area = document.getElementById('pick-area');\r\n        if (!p) { area.innerHTML = ''; return; }\r\n        area.innerHTML = `\r\n          <a class=\"hb-pick\" href=\"${esc(projectDetailBaseUrl)}/${esc(p.id)}\">\r\n            <span class=\"lbl\">✨ 注目の案件</span>\r\n            <h3>${esc(p.title)}</h3>\r\n            <div class=\"foot\">\r\n              <span class=\"price\">${(p.reward_points ?? 0).toLocaleString()}<small>pt${p.estimated_minutes ? '｜' + esc(String(p.estimated_minutes)) + '分' : ''}</small></span>\r\n              <span class=\"go\">見る ›</span>\r\n            </div>\r\n          </a>`;\r\n      }\r\n\r\n      // すきま時間枠の抽出規則。src/lib/quickPickSelection.ts と同じ規則をブラウザ側でも持つ\r\n      // （テストは純関数側にある。ここを変えるときは向こうも直す）。\r\n      // ⚠ estimated_minutes が未設定の案件は絶対に入れない。「3分で終わるはずが終わらない」が\r\n      //    最も信頼を損なうため、「短いと分かっているもの」だけを枠に入れる。\r\n      const QUICK_MAX_MIN = 5;\r\n      const QUICK_LIMIT = 8;\r\n      function isQuickPick(p) {\r\n        const m = p.estimated_minutes;\r\n        return typeof m === 'number' && Number.isFinite(m) && m > 0 && m <= QUICK_MAX_MIN;\r\n      }\r\n      function selectQuickPicks(list) {\r\n        return list\r\n          .filter(isQuickPick)\r\n          .sort((a, b) => {\r\n            const d = (a.estimated_minutes ?? 0) - (b.estimated_minutes ?? 0);\r\n            return d !== 0 ? d : (b.reward_points ?? 0) - (a.reward_points ?? 0);\r\n          })\r\n          .slice(0, QUICK_LIMIT);\r\n      }\r\n\r\n      /**\r\n       * 「すきま時間に」帯を描く。該当0件なら帯ごと消す\r\n       * （見出しだけ残すと空虚に見えるため、セクションごと空にする）。\r\n       */\r\n      function renderQuickPicks(list) {\r\n        const area = document.getElementById('quick-area');\r\n        if (!area) return;\r\n        const picks = selectQuickPicks(list);\r\n        if (picks.length === 0) { area.innerHTML = ''; return; }\r\n\r\n        area.innerHTML = `\r\n          <section class=\"hb-quick\">\r\n            <div class=\"hb-h\">\r\n              <svg class=\"hb-h-ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>\r\n              <span>すきま時間に</span>\r\n              <span class=\"why\">${QUICK_MAX_MIN}分以内 · ${picks.length}件</span>\r\n            </div>\r\n            <div class=\"rail\">\r\n              ${picks.map(p => `\r\n                <a class=\"qcard\" href=\"${esc(projectDetailBaseUrl)}/${esc(p.id)}\" data-quick-id=\"${esc(p.id)}\">\r\n                  <div class=\"qtop\">\r\n                    <span class=\"qpt\">${(p.reward_points ?? 0).toLocaleString()}</span>\r\n                    <span class=\"qunit\">pt</span>\r\n                    <span class=\"qmin\">${esc(String(p.estimated_minutes))}分</span>\r\n                  </div>\r\n                  <div class=\"qttl\">${esc(p.title)}</div>\r\n                </a>`).join('')}\r\n            </div>\r\n          </section>`;\r\n\r\n        // すきま帯からの流入を一覧タップと区別できるよう接頭辞を付けて計測する。\r\n        area.querySelectorAll('[data-quick-id]').forEach(el => {\r\n          el.addEventListener('click', () => {\r\n            if (window.HbTrack) {\r\n              window.HbTrack.push('card_tap', 'quick:' + el.dataset.quickId, null);\r\n              window.HbTrack.flush();\r\n            }\r\n          });\r\n        });\r\n      }\r\n\r\n      function renderProjects(list) {\r\n        const listEl = document.getElementById('project-list');\r\n        document.getElementById('loading-overlay').style.display = 'none';\r\n        listEl.style.display = '';\r\n        document.getElementById('list-head').style.display = '';\r\n\r\n        if (list.length === 0) {\r\n          listEl.innerHTML = '<div class=\"hb-empty\"><div class=\"icon\">🔍</div><p>該当する案件がありません</p></div>';\r\n          return;\r\n        }\r\n\r\n        listEl.innerHTML = list.map(p => {\r\n          const left = daysLeft(p.recruit_deadline);\r\n          const isAuto = p.apply_mode === 'auto';\r\n          return `\r\n            <article class=\"hb-card\" data-id=\"${esc(p.id)}\">\r\n              <div class=\"pt ${isAuto ? 'hot' : ''}\">\r\n                <small>${isAuto ? '⚡即回答' : '謝礼'}</small>\r\n                <b>${(p.reward_points ?? 0).toLocaleString()}<small>pt</small></b>\r\n                ${p.estimated_minutes ? `<div class=\"min\">⏱ ${esc(String(p.estimated_minutes))}分</div>` : ''}\r\n                <div class=\"qchip\">🌱 満額</div>\r\n              </div>\r\n              <div class=\"body\">\r\n                <h3>${esc(p.title)}</h3>\r\n                <div class=\"hb-meta\">${fmtBadges(p)}</div>\r\n                <div class=\"hb-foot\">\r\n                  ${left !== null ? `<span class=\"days\">あと<b>${left}</b>日</span>` : ''}\r\n                  <button class=\"hb-save ${p.is_saved ? 'saved' : ''}\" data-id=\"${esc(p.id)}\">${p.is_saved ? '★ 保存済' : '☆ 保存'}</button>\r\n                </div>\r\n              </div>\r\n            </article>`;\r\n        }).join('');\r\n\r\n        // 案件一覧の見出しに到達したかを1度だけ記録する。\r\n        // 「進捗ブロックが多すぎて一覧まで届いていないのでは」を実データで検証するための計測\r\n        // （value_num にその時点のスクロール量が入るので、どれだけ下げて着いたかも残る）。\r\n        if (window.HbTrack) {\r\n          window.HbTrack.observeReach(document.getElementById('list-head'), 'list_reach', 'project_list');\r\n        }\r\n\r\n        listEl.querySelectorAll('.hb-card').forEach(card => {\r\n          card.addEventListener('click', e => {\r\n            if (e.target.closest('.hb-save')) return;\r\n            if (window.HbTrack) {\r\n              window.HbTrack.push('card_tap', card.dataset.id, null);\r\n              window.HbTrack.flush();\r\n            }\r\n            window.location.href = `${projectDetailBaseUrl}/${card.dataset.id}`;\r\n          });\r\n        });\r\n        listEl.querySelectorAll('.hb-save').forEach(btn => {\r\n          btn.addEventListener('click', async e => {\r\n            e.stopPropagation();\r\n            const projectId = btn.dataset.id;\r\n            try {\r\n              const res = await fetch(`/liff/projects/${projectId}/favorite`, {\r\n                method: 'POST',\r\n                headers: { Authorization: `Bearer ${idToken}` }\r\n              });\r\n              const json = await res.json();\r\n              btn.textContent = json.saved ? '★ 保存済' : '☆ 保存';\r\n              btn.className = `hb-save${json.saved ? ' saved' : ''}`;\r\n              const proj = allProjects.find(p => p.id === projectId);\r\n              if (proj) proj.is_saved = json.saved;\r\n              // 保存が実際に使われているかの実データ。ボトムナビから保存タブを外してよいかの根拠になる\r\n              // （value_num: 1=保存した / 0=解除した）。\r\n              if (window.HbTrack) window.HbTrack.push('save_toggle', projectId, json.saved ? 1 : 0);\r\n            } catch (err) { console.error('save failed', err); }\r\n          });\r\n        });\r\n      }\r\n\r\n      function applyFilters() {\r\n        let list = allProjects;\r\n        if (filter.startsWith('cat:')) {\r\n          const cat = filter.slice(4);\r\n          list = list.filter(p => p.category === cat);\r\n        } else if (filter === 'instant') {\r\n          list = list.filter(p => p.apply_mode === 'auto');\r\n        }\r\n        if (searchText) {\r\n          const q = searchText.toLowerCase();\r\n          list = list.filter(p =>\r\n            String(p.title).toLowerCase().includes(q) ||\r\n            (p.tags || []).some(t => String(t).toLowerCase().includes(q)));\r\n        }\r\n        const sort = SORTS[sortIdx].key;\r\n        if (sort === 'reward') list = [...list].sort((a, b) => (b.reward_points ?? 0) - (a.reward_points ?? 0));\r\n        if (sort === 'deadline') list = [...list].sort((a, b) => {\r\n          const at = a.recruit_deadline ? new Date(a.recruit_deadline).getTime() : Infinity;\r\n          const bt = b.recruit_deadline ? new Date(b.recruit_deadline).getTime() : Infinity;\r\n          return at - bt;\r\n        });\r\n        // すきま時間帯は「いま絞り込んでいる結果」の中から出す。\r\n        // 検索・カテゴリを当てた状態で無関係な案件が横帯に残ると、絞り込んだ意味が消えるため。\r\n        renderQuickPicks(list);\r\n\r\n        // 先頭1件をヒーローに、残りをリストに（1件しかない場合はヒーローのみ）\r\n        renderPick(list[0] ?? null);\r\n        renderProjects(list.slice(1));\r\n      }\r\n\r\n      // ランクを表すメダル。ranks.badge_label は環境で絵文字/英字と不一致なので、\r\n      // 表示用メダルは rank_code / rank_name から決め打ちする（データに依存させない）。\r\n      // 順序: … → プラチナ → エメラルド → ダイヤモンド → マスター（migration 081）\r\n      const RANK_MEDAL = { bronze: '🥉', silver: '🥈', gold: '🥇', platinum: '💠', emerald: '💚', diamond: '💎', master: '👑' };\r\n      const RANK_MEDAL_JP = { 'ブロンズ': '🥉', 'シルバー': '🥈', 'ゴールド': '🥇', 'プラチナ': '💠', 'エメラルド': '💚', 'ダイヤモンド': '💎', 'マスター': '👑' };\r\n      function rankMedal(name, code) {\r\n        return RANK_MEDAL_JP[name] || RANK_MEDAL[String(code || '').toLowerCase()] || '🏅';\r\n      }\r\n\r\n      const TIER_ROMAN = { 1: 'I', 2: 'II', 3: 'III' };\r\n\r\n      /**\r\n       * 現在の段位 → 次の段位 の「旅路」バー。\r\n       * 左端メダル＝今のランク／右端メダル＝次の目標（同ランク次段位 or 昇格先ランク）。\r\n       * 段位フィールド（Phase 2）が来ていればそれを、無ければ旧ランクベースにフォールバックする。\r\n       * gained を渡すと「+15pt」を一瞬出す（デイリー回答直後の加算を見せるため）。\r\n       */\r\n      function renderPointCard(status, gained) {\r\n        const el = document.getElementById('point-card');\r\n        if (!el || !status) return;\r\n        lastPointStatus = status;\r\n\r\n        const rankName = status.rank_name || 'ブロンズ';\r\n        const tier = status.tier || null;\r\n        // SVG アイコン（rank-icons.js）。読み込み前や rank_code 不明時は絵文字にフォールバック。\r\n        const ICON_SIZE = 42;\r\n        const medalOf = (code, name, t) =>\r\n          (window.RankIcons && code) ? RankIcons.badge(code, t || 1, ICON_SIZE) : rankMedal(name, code);\r\n        const curMedal = medalOf(status.rank_code, rankName, tier || 1);\r\n        const curLabel = tier ? `${esc(rankName)} ${TIER_ROMAN[tier]}` : esc(rankName);\r\n        const gainTag = gained > 0 ? `<span class=\"gain\">+${esc(String(gained))}pt</span>` : '';\r\n\r\n        let fill, nextMedal, nextName, togo;\r\n        const hasTier = tier != null && status.tier_progress_pct != null;\r\n        if (hasTier) {\r\n          // ── 段位ベース（Phase 2）──\r\n          if (status.points_to_next_tier == null) {\r\n            // 最上位ランクの最上位段位（上限なし）\r\n            fill = 100; nextMedal = '🏆'; nextName = '最上位';\r\n            togo = `<b>最上位に到達しています 🎉</b>`;\r\n          } else {\r\n            const tpct = Math.max(0, Math.min(100, Number(status.tier_progress_pct) || 0));\r\n            fill = tpct > 0 ? Math.max(tpct, 4) : 0;\r\n            if (status.next_tier_promotes && status.next_rank_code) {\r\n              nextMedal = medalOf(status.next_rank_code, status.next_rank_name, 1);\r\n              nextName = `${esc(status.next_rank_name)} I`;\r\n            } else {\r\n              nextMedal = medalOf(status.rank_code, rankName, tier + 1);\r\n              nextName = `${esc(rankName)} ${TIER_ROMAN[tier + 1] || ''}`;\r\n            }\r\n            togo = `次の段位まで <b>あと ${esc(String(status.points_to_next_tier))}pt</b>`;\r\n          }\r\n        } else {\r\n          // ── フォールバック（旧・ランクベース）──\r\n          const pct = Math.max(0, Math.min(100, Number(status.progress_pct) || 0));\r\n          fill = pct > 0 ? Math.max(pct, 4) : 0;\r\n          const hasNext = status.next_rank_name && status.points_to_next != null;\r\n          nextMedal = hasNext ? medalOf(status.next_rank_code, status.next_rank_name, 1) : '🏆';\r\n          nextName = hasNext ? esc(status.next_rank_name) : '最上位';\r\n          togo = hasNext\r\n            ? `次のランクまで <b>あと ${esc(String(status.points_to_next))}pt</b>`\r\n            : `<b>最上位ランクに到達しています 🎉</b>`;\r\n        }\r\n\r\n        el.href = d.mypageUrl || '#';\r\n        // 初期 style=\"display:none\" を外す。CSS 側の flex を効かせるため空文字で戻す\r\n        // （'block' を入れると1行レイアウトが崩れる）。\r\n        el.style.display = '';\r\n        // 1行のステータス帯（案B）。以前は pt カードと「今月の応募数」が別々の大きなブロックで、\r\n        // 「あなたの進捗」を訴える要素が3つ縦に並び、案件一覧が初期表示に入らなかった。\r\n        // ここに pt・ランク・今月の応募数を畳んで、一覧を画面内へ持ち上げる。\r\n        el.innerHTML = `\r\n          <span class=\"medal\">${curMedal}</span>\r\n          <div class=\"meat\">\r\n            <div class=\"line1\">\r\n              <span class=\"val\">${esc(String(status.available_points ?? 0))}</span><span class=\"unit\">pt</span>${gainTag}\r\n              <span class=\"togo\">${togo}</span>\r\n            </div>\r\n            <div class=\"bar\"><i style=\"width:${fill}%\"></i></div>\r\n            <div class=\"line2\">\r\n              <span class=\"cur\">${curLabel}</span>\r\n              <span class=\"nxt\">次: ${nextMedal} ${nextName}</span>\r\n              <span class=\"mon\" id=\"monthly-inline\"></span>\r\n            </div>\r\n          </div>`;\r\n        renderMonthlyInline();\r\n      }\r\n\r\n      // 今月の応募数。旧 .hb-progress ブロックの中身を1行帯の中に畳んだもの\r\n      // （数字は残すが、独立したブロックとしては主張させない）。\r\n      let monthlyState = { count: 0, reco: 10 };\r\n      function renderMonthlyInline() {\r\n        const el = document.getElementById('monthly-inline');\r\n        if (!el) return;\r\n        el.innerHTML = `今月 <b>${monthlyState.count}</b>/${monthlyState.reco}件`;\r\n      }\r\n\r\n      async function load() {\r\n        try {\r\n          const token = await LiffAuth.initLiffOrWebAuth(liffId);\r\n          if (!token) return;\r\n          idToken = token;\r\n\r\n          // 今日の1問は案件一覧の表示をブロックしない（失敗してもカードを出さないだけ）。\r\n          // 回答が確定したら、上のポイントカードを付与後の値に差し替える。\r\n          // 回答確定時にポイントカードを付与後の値へ差し替え＋昇格演出を通す共通処理。\r\n          const onPointGained = (result) => {\r\n            const gained = (result.pointsAwarded ?? 0) + (result.streakBonusAwarded ?? 0);\r\n            // 昇格判定は「回答前の状態(prev)」と「付与後の状態(result.pointStatus)」で行う。\r\n            // renderPointCard が lastPointStatus を上書きするので、その前に prev を退避する。\r\n            const prev = lastPointStatus;\r\n            renderPointCard(result.pointStatus, gained);\r\n            try {\r\n              if (window.RankCelebration) RankCelebration.maybePlay(prev, result.pointStatus);\r\n            } catch (e) { console.error('rank celebration failed', e); }\r\n          };\r\n\r\n          // 「回答する」タブのバッジ（いま回答できる件数）。一覧表示はブロックしない。\r\n          if (window.LiffNavBadge) LiffNavBadge.refresh(idToken);\r\n\r\n          DailyToday.mount({ idToken, url: d.dailyTodayUrl, onAnswered: onPointGained });\r\n\r\n          // ついでスワイプ（脇役）。今日の1問と同じく一覧表示はブロックしない。\r\n          // プール回答でも累計ptは動くので同じ onAnswered を通す。\r\n          if (window.PoolSwipe) {\r\n            PoolSwipe.mount({ idToken, url: d.poolQuestionsTodayUrl, onAnswered: onPointGained });\r\n          }\r\n\r\n          // ショート評価の入口。一覧表示はブロックしない。\r\n          fetch(\"/liff/shorts-available\", { headers: { Authorization: `Bearer ${idToken}` } })\r\n            .then((r) => (r.ok ? r.json() : null))\r\n            .then((j) => {\r\n              const el = document.getElementById(\"shorts-entry\");\r\n              if (el && j && j.available) { el.style.display = \"flex\"; }\r\n            })\r\n            .catch(() => {});\r\n\r\n          const _fetchStart = performance.now();\r\n          const res = await fetch(projectsDataUrl, { headers: { Authorization: `Bearer ${idToken}` } });\r\n          const data = await res.json();\r\n          const _dataMs = performance.now() - _fetchStart;\r\n          allProjects = data.projects || [];\r\n\r\n          // 今月の応募数はステータス帯の中に畳んで出すので、描画前に値を入れておく\r\n          // （renderPointCard が帯ごと組み立て直すため、順序が逆だと反映されない）。\r\n          const monthly = data.monthly_applications;\r\n          if (monthly) {\r\n            monthlyState = { count: monthly.count, reco: monthly.recommended };\r\n          }\r\n          renderPointCard(data.point_status, 0);\r\n          const _renderStart = performance.now();\r\n          applyFilters();\r\n          try { LiffAuth.reportPerf('/liff/projects', { dataMs: _dataMs, renderMs: performance.now() - _renderStart }); } catch (_e) {}\r\n        } catch (err) {\r\n          document.getElementById('loading-overlay').style.display = 'none';\r\n          const listEl = document.getElementById('project-list');\r\n          listEl.style.display = '';\r\n          listEl.innerHTML = `<div class=\"hb-empty\"><div class=\"icon\">⚠️</div><p>${esc(err.message || '読み込みに失敗しました')}</p></div>`;\r\n        }\r\n      }\r\n\r\n      document.getElementById('chip-bar').addEventListener('click', e => {\r\n        const chip = e.target.closest('.hb-chip');\r\n        if (!chip) return;\r\n        document.querySelectorAll('.hb-chip').forEach(c => c.classList.remove('on'));\r\n        chip.classList.add('on');\r\n        filter = chip.dataset.filter;\r\n        applyFilters();\r\n      });\r\n      document.getElementById('search-input').addEventListener('input', e => {\r\n        searchText = e.target.value.trim();\r\n        applyFilters();\r\n      });\r\n      document.getElementById('sort-fab').addEventListener('click', () => {\r\n        sortIdx = (sortIdx + 1) % SORTS.length;\r\n        document.getElementById('sort-fab').textContent = SORTS[sortIdx].label;\r\n        applyFilters();\r\n      });\r\n\r\n      void load();\r\n    })();\r\n    </script>\r\n  </body>\r\n</html>\r\n")
   return __output;
 
 } as CompiledTemplate,
@@ -13069,6 +13463,39 @@ function encode_char(c) {
     ; __append("\r\n\r\n    <div id=\"initial-data\" hidden data-json='")
     ; __append(escapeFn( JSON.stringify(initialData) ))
     ; __append("'></div>\r\n\r\n    <script>\r\n    (() => {\r\n      const d = JSON.parse(document.getElementById('initial-data').dataset.json || '{}');\r\n      const { liffId, savedDataUrl, projectDetailBaseUrl, projectsUrl } = d;\r\n      let idToken = null;\r\n      let savedProjects = [];\r\n\r\n      function esc(v) {\r\n        return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');\r\n      }\r\n\r\n      function render() {\r\n        const listEl = document.getElementById('project-list');\r\n        document.getElementById('loading-overlay').style.display = 'none';\r\n        listEl.style.display = '';\r\n\r\n        if (savedProjects.length === 0) {\r\n          listEl.innerHTML = `\r\n            <div class=\"empty-state\">\r\n              <div class=\"icon\">🏷️</div>\r\n              <p>保存した案件がありません</p>\r\n              <a class=\"empty-link\" href=\"${esc(projectsUrl)}\">案件を探す</a>\r\n            </div>`;\r\n          return;\r\n        }\r\n\r\n        listEl.innerHTML = savedProjects.map(p => `\r\n          <div class=\"project-card ${!p.is_active ? 'inactive' : ''}\" data-id=\"${esc(p.id)}\">\r\n            <div class=\"card-thumb\">📋</div>\r\n            <div class=\"card-body\">\r\n              <div class=\"card-title\">${esc(p.title)}</div>\r\n              <div class=\"card-meta\">\r\n                ${p.category ? `<span>${esc(p.category)}</span>` : ''}\r\n                ${p.estimated_minutes ? `<span>約${p.estimated_minutes}分</span>` : ''}\r\n              </div>\r\n              ${p.reward_points ? `<div class=\"card-reward\">${p.reward_points.toLocaleString()}pt</div>` : ''}\r\n              ${!p.is_active ? '<span class=\"status-ended\">募集終了</span>' : ''}\r\n            </div>\r\n            <button class=\"remove-btn\" data-id=\"${esc(p.id)}\" title=\"保存を解除\">×</button>\r\n          </div>`).join('');\r\n\r\n        listEl.querySelectorAll('.project-card').forEach(card => {\r\n          card.addEventListener('click', e => {\r\n            if (e.target.closest('.remove-btn')) return;\r\n            if (!savedProjects.find(p => p.id === card.dataset.id)?.is_active) return;\r\n            window.location.href = `${projectDetailBaseUrl}/${card.dataset.id}`;\r\n          });\r\n        });\r\n\r\n        listEl.querySelectorAll('.remove-btn').forEach(btn => {\r\n          btn.addEventListener('click', async e => {\r\n            e.stopPropagation();\r\n            const projectId = btn.dataset.id;\r\n            btn.disabled = true;\r\n            try {\r\n              await fetch(`/liff/projects/${projectId}/favorite`, {\r\n                method: 'POST',\r\n                headers: { Authorization: `Bearer ${idToken}` }\r\n              });\r\n              savedProjects = savedProjects.filter(p => p.id !== projectId);\r\n              render();\r\n            } catch (err) {\r\n              btn.disabled = false;\r\n            }\r\n          });\r\n        });\r\n      }\r\n\r\n      async function load() {\r\n        try {\r\n          const token = await LiffAuth.initLiffOrWebAuth(liffId);\r\n          if (!token) return;\r\n          idToken = token;\r\n\r\n          // 今日の1問はこの画面の表示をブロックしない（失敗してもカードを出さないだけ）。\r\n          DailyToday.mount({ idToken });\r\n\r\n          const res = await fetch(savedDataUrl, { headers: { Authorization: `Bearer ${idToken}` } });\r\n          const data = await res.json();\r\n          savedProjects = data.projects || [];\r\n          render();\r\n        } catch (err) {\r\n          document.getElementById('loading-overlay').style.display = 'none';\r\n          document.getElementById('project-list').style.display = '';\r\n          document.getElementById('project-list').innerHTML = `\r\n            <div class=\"empty-state\"><div class=\"icon\">⚠️</div><p>${esc(err.message || '読み込みに失敗しました')}</p></div>`;\r\n        }\r\n      }\r\n\r\n      void load();\r\n    })();\r\n    </script>\r\n  </body>\r\n</html>\r\n")
+  return __output;
+
+} as CompiledTemplate,
+  "liff/shorts": function (locals, escapeFn, include, rethrow) {
+  const { c, g, initialData, s, title } = (locals || {});
+
+escapeFn = escapeFn || function (markup) {
+  return markup == undefined
+    ? ''
+    : String(markup)
+      .replace(_MATCH_HTML, encode_char);
+};
+var _ENCODE_HTML_RULES = {
+      "&": "&amp;"
+    , "<": "&lt;"
+    , ">": "&gt;"
+    , '"': "&#34;"
+    , "'": "&#39;"
+    }
+  , _MATCH_HTML = /[&<>'"]/g;
+function encode_char(c) {
+  return _ENCODE_HTML_RULES[c] || c;
+};
+;
+  var __output = "";
+  function __append(s) { if (s !== undefined && s !== null) __output += s }
+    ; __append("<!DOCTYPE html>\r\n<html lang=\"ja\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\r\n    <title>")
+    ; __append(escapeFn( title ))
+    ; __append("</title>\r\n    <script src=\"https://static.line-scdn.net/liff/edge/2/sdk.js\"></script>\r\n    ")
+    ; __append( include('../partials/liff-auth') )
+    ; __append("\r\n    <style>\r\n      /* ショート評価（docs/spec-short-tests.md）。縦の動画を見て「続けて見たい / 飛ばす」、\r\n         サムネは 2 枚から押したくなる方を選ぶ。見る秒数はサーバーが集計に使う。\r\n         ボタンは SHORT_MIN_WATCH_MS 見るまで押せない（短い動画は最後まで）。 */\r\n      * { box-sizing: border-box; margin: 0; padding: 0; }\r\n      html, body { height: 100%; background: #000; color: #fff; }\r\n      body { font-family: -apple-system, BlinkMacSystemFont, \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; overflow: hidden; }\r\n      .stage { position: fixed; inset: 0; display: flex; flex-direction: column; }\r\n      .bar { display: flex; justify-content: space-between; align-items: center;\r\n        padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px; font-size: 13px; color: rgba(255,255,255,.85); z-index: 3; }\r\n      .pt { background: #fff; color: #111; border-radius: 99px; padding: 2px 10px; font-weight: 700; font-size: 12px; }\r\n      .prog { height: 3px; margin: 0 14px; background: rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; z-index: 3; }\r\n      .prog i { display: block; height: 100%; width: 0; background: #fff; transition: width .2s linear; }\r\n      .view { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }\r\n      video { width: 100%; height: 100%; object-fit: contain; background: #000; }\r\n      .tap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }\r\n      .tap button { background: rgba(255,255,255,.92); color: #111; border: 0; border-radius: 99px;\r\n        min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 800; }\r\n      .foot { padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 3; }\r\n      .q { text-align: center; font-weight: 800; font-size: 16px; margin-bottom: 12px; }\r\n      .btns { display: flex; justify-content: center; gap: 28px; }\r\n      .btns button { width: 68px; height: 68px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; }\r\n      .btns .ok { background: #fff; color: #111; }\r\n      .btns .ng { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.6); }\r\n      .btns button:disabled { opacity: .35; }\r\n      .btns button:focus-visible, .pair button:focus-visible { outline: 3px solid #7fb2ff; outline-offset: 3px; }\r\n      .btns svg { width: 28px; height: 28px; }\r\n      .lbl { display: flex; justify-content: center; gap: 28px; margin-top: 6px; font-size: 12px; color: rgba(255,255,255,.75); }\r\n      .lbl span { width: 68px; text-align: center; }\r\n      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px; width: 100%; max-width: 520px; }\r\n      .pair button { border: 3px solid transparent; border-radius: 14px; overflow: hidden; padding: 0; background: #222; aspect-ratio: 9 / 16; cursor: pointer; }\r\n      .pair button.sel { border-color: #fff; }\r\n      .pair img { width: 100%; height: 100%; object-fit: cover; display: block; }\r\n      .msg { padding: 40px 24px; text-align: center; line-height: 1.8; color: rgba(255,255,255,.9); }\r\n      .msg b { display: block; font-size: 20px; margin-bottom: 8px; color: #fff; }\r\n      .msg a { display: inline-block; margin-top: 18px; color: #111; background: #fff; border-radius: 99px; padding: 12px 22px; font-weight: 800; text-decoration: none; }\r\n      .toast { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); background: #fff; color: #111;\r\n        border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 13px; opacity: 0; transition: opacity .2s; z-index: 5; }\r\n      .toast.on { opacity: 1; }\r\n      @media (prefers-reduced-motion: reduce) { .prog i, .toast { transition: none; } }\r\n    </style>\r\n  </head>\r\n  <body>\r\n    <div class=\"stage\">\r\n      <div class=\"bar\"><span>今日 <b id=\"cnt\">0</b> / <span id=\"cap\">30</span></span><span class=\"pt\" id=\"pt\" hidden>+1pt</span></div>\r\n      <div class=\"prog\"><i id=\"prog\"></i></div>\r\n      <div class=\"view\" id=\"view\"><div class=\"msg\">読み込んでいます…</div></div>\r\n      <div class=\"foot\" id=\"foot\" hidden></div>\r\n    </div>\r\n    <div class=\"toast\" id=\"toast\" aria-live=\"polite\"></div>\r\n\r\n    <div id=\"initial-data\" hidden data-json='")
+    ; __append(escapeFn( JSON.stringify(initialData) ))
+    ; __append("'></div>\r\n    <script>\r\n    (function () {\r\n      const initialData = JSON.parse(document.getElementById(\"initial-data\").dataset.json || \"{}\");\r\n      const $ = (id) => document.getElementById(id);\r\n      const esc = (s) => String(s ?? \"\").replace(/[&<>\"']/g, (c) =>\r\n        ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" }[c]));\r\n      const OK = '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"/></svg>';\r\n      const NG = '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>';\r\n\r\n      let idToken = null;\r\n      let cards = [];\r\n      let idx = 0;\r\n      let minWatchMs = 2000;\r\n      let todayCount = 0;\r\n      let started = false;\r\n      let busy = false;\r\n\r\n      // 1 つの video 要素を使い回す（最初のタップで音ありの再生が許されたのを保つため）\r\n      const video = document.createElement(\"video\");\r\n      video.setAttribute(\"playsinline\", \"\");\r\n      video.setAttribute(\"webkit-playsinline\", \"\");\r\n      video.preload = \"auto\";\r\n      video.loop = true;\r\n      let watched = 0;\r\n      let lastT = null;\r\n      let unlocked = false;\r\n\r\n      function toast(text) {\r\n        const t = $(\"toast\");\r\n        t.textContent = text;\r\n        t.classList.add(\"on\");\r\n        setTimeout(() => t.classList.remove(\"on\"), 900);\r\n      }\r\n\r\n      function setCount() {\r\n        $(\"cnt\").textContent = String(todayCount);\r\n      }\r\n\r\n      function message(html) {\r\n        $(\"foot\").hidden = true;\r\n        $(\"pt\").hidden = true;\r\n        $(\"prog\").style.width = \"0\";\r\n        video.pause();\r\n        $(\"view\").innerHTML = '<div class=\"msg\">' + html + \"</div>\";\r\n      }\r\n\r\n      function need(card) {\r\n        const d = card.items[0].durationSec || (video.duration && isFinite(video.duration) ? video.duration : null);\r\n        return d ? Math.min(minWatchMs, d * 1000 * 0.9) : minWatchMs;\r\n      }\r\n\r\n      function unlockButtons(card) {\r\n        if (unlocked) return;\r\n        if (watched >= need(card)) {\r\n          unlocked = true;\r\n          document.querySelectorAll(\"#foot .btns button\").forEach((b) => { b.disabled = false; });\r\n        }\r\n      }\r\n\r\n      video.addEventListener(\"timeupdate\", () => {\r\n        const card = cards[idx];\r\n        if (!card || card.type !== \"video\") return;\r\n        const t = video.currentTime;\r\n        if (lastT !== null && !video.paused) {\r\n          const dt = t - lastT;\r\n          if (dt > 0 && dt < 1.5) watched += dt * 1000;\r\n        }\r\n        lastT = t;\r\n        if (video.duration && isFinite(video.duration)) {\r\n          $(\"prog\").style.width = Math.min(100, (t / video.duration) * 100) + \"%\";\r\n        }\r\n        unlockButtons(card);\r\n      });\r\n      video.addEventListener(\"seeked\", () => { lastT = video.currentTime; });\r\n\r\n      function renderVideo(card) {\r\n        watched = 0;\r\n        lastT = null;\r\n        unlocked = false;\r\n        video.src = card.items[0].mediaUrl;\r\n        if (card.items[0].posterUrl) video.poster = card.items[0].posterUrl; else video.removeAttribute(\"poster\");\r\n        const view = $(\"view\");\r\n        view.innerHTML = \"\";\r\n        view.appendChild(video);\r\n        if (!started) {\r\n          const tap = document.createElement(\"div\");\r\n          tap.className = \"tap\";\r\n          tap.innerHTML = '<button type=\"button\" id=\"start\">はじめる（音が出ます）</button>';\r\n          view.appendChild(tap);\r\n          $(\"start\").addEventListener(\"click\", () => { started = true; tap.remove(); video.muted = false; video.play().catch(() => {}); });\r\n        } else {\r\n          video.play().catch(() => {\r\n            // 自動再生が止められたらタップで再生\r\n            const tap = document.createElement(\"div\");\r\n            tap.className = \"tap\";\r\n            tap.innerHTML = '<button type=\"button\">再生する</button>';\r\n            tap.querySelector(\"button\").addEventListener(\"click\", () => { tap.remove(); video.play().catch(() => {}); });\r\n            view.appendChild(tap);\r\n          });\r\n        }\r\n        const foot = $(\"foot\");\r\n        foot.hidden = false;\r\n        foot.innerHTML =\r\n          '<p class=\"q\">' + esc(card.question) + \"</p>\" +\r\n          '<div class=\"btns\"><button type=\"button\" class=\"ng\" id=\"ng\" aria-label=\"飛ばす\" disabled>' + NG + \"</button>\" +\r\n          '<button type=\"button\" class=\"ok\" id=\"ok\" aria-label=\"続けて見たい\" disabled>' + OK + \"</button></div>\" +\r\n          '<div class=\"lbl\"><span>飛ばす</span><span>見たい</span></div>';\r\n        $(\"ok\").addEventListener(\"click\", () => submitVideo(card, \"keep\"));\r\n        $(\"ng\").addEventListener(\"click\", () => submitVideo(card, \"skip\"));\r\n      }\r\n\r\n      function renderThumb(card) {\r\n        video.pause();\r\n        $(\"prog\").style.width = \"0\";\r\n        const [a, b] = card.items;\r\n        $(\"view\").innerHTML =\r\n          '<div class=\"pair\">' +\r\n          '<button type=\"button\" data-i=\"0\" aria-label=\"左を選ぶ\"><img alt=\"\" src=\"' + esc(a.mediaUrl) + '\"></button>' +\r\n          '<button type=\"button\" data-i=\"1\" aria-label=\"右を選ぶ\"><img alt=\"\" src=\"' + esc(b.mediaUrl) + '\"></button>' +\r\n          \"</div>\";\r\n        const foot = $(\"foot\");\r\n        foot.hidden = false;\r\n        foot.innerHTML = '<p class=\"q\">' + esc(card.question) + '</p><p class=\"lbl\" style=\"margin:0\">押したくなる方をタップ</p>';\r\n        const shownAt = Date.now();\r\n        document.querySelectorAll(\".pair button\").forEach((btn) => {\r\n          btn.addEventListener(\"click\", () => {\r\n            if (busy) return;\r\n            const i = Number(btn.dataset.i);\r\n            btn.classList.add(\"sel\");\r\n            submit({\r\n              testId: card.testId,\r\n              itemId: card.items[i].id,\r\n              otherItemId: card.items[1 - i].id,\r\n              verdict: \"pick\",\r\n              watchMs: Date.now() - shownAt,\r\n              isRepeat: false,\r\n            }, card);\r\n          });\r\n        });\r\n      }\r\n\r\n      function render() {\r\n        const card = cards[idx];\r\n        if (!card) { void load(); return; }\r\n        $(\"pt\").hidden = !(card.rewardPoints > 0);\r\n        $(\"pt\").textContent = \"+\" + card.rewardPoints + \"pt\";\r\n        if (card.type === \"video\") renderVideo(card); else renderThumb(card);\r\n      }\r\n\r\n      function submitVideo(card, verdict) {\r\n        if (busy || !unlocked) return;\r\n        submit({\r\n          testId: card.testId,\r\n          itemId: card.items[0].id,\r\n          otherItemId: null,\r\n          verdict,\r\n          watchMs: Math.round(watched),\r\n          isRepeat: Boolean(card.isRepeat),\r\n        }, card);\r\n      }\r\n\r\n      async function submit(body, card) {\r\n        busy = true;\r\n        try {\r\n          const res = await fetch(\"/liff/shorts/rate\", {\r\n            method: \"POST\",\r\n            headers: { \"Content-Type\": \"application/json\", Authorization: \"Bearer \" + idToken },\r\n            body: JSON.stringify(body),\r\n          });\r\n          const data = await res.json().catch(() => ({}));\r\n          if (res.ok) {\r\n            todayCount = data.todayCount ?? todayCount + 1;\r\n            setCount();\r\n            if (data.pointsAwarded > 0) toast(\"+\" + data.pointsAwarded + \"pt\");\r\n          } else if (res.status === 429) {\r\n            message(\"<b>今日はここまで</b>また明日、新しい動画が届きます\");\r\n            return;\r\n          }\r\n          // 409 などは飛ばして次へ\r\n        } catch (_) {\r\n          // 通信失敗も次へ（もう一度出ることがある）\r\n        } finally {\r\n          busy = false;\r\n        }\r\n        idx += 1;\r\n        render();\r\n      }\r\n\r\n      async function load() {\r\n        try {\r\n          const res = await fetch(\"/liff/shorts-data\", { headers: { Authorization: \"Bearer \" + idToken } });\r\n          const data = await res.json().catch(() => ({}));\r\n          if (!res.ok) throw new Error(data.message || \"読み込みに失敗しました。\");\r\n          minWatchMs = data.minWatchMs || 2000;\r\n          todayCount = data.todayCount || 0;\r\n          $(\"cap\").textContent = String(data.dailyCap || 30);\r\n          setCount();\r\n          cards = data.cards || [];\r\n          idx = 0;\r\n          if (cards.length === 0) {\r\n            if (todayCount >= (data.dailyCap || 30)) {\r\n              message(\"<b>今日はここまで</b>また明日、新しい動画が届きます\");\r\n            } else {\r\n              message('<b>今は判定できる動画がありません</b>また後でのぞいてみてください<br><a href=\"/liff/projects\">案件一覧へ</a>');\r\n            }\r\n            return;\r\n          }\r\n          render();\r\n        } catch (err) {\r\n          message(esc(err.message));\r\n        }\r\n      }\r\n\r\n      async function boot() {\r\n        try {\r\n          idToken = await LiffAuth.initLiffOrWebAuth(initialData.liffId);\r\n          if (!idToken) return;\r\n          await load();\r\n        } catch (err) {\r\n          message(esc(err.message));\r\n        }\r\n      }\r\n\r\n      void boot();\r\n    })();\r\n    </script>\r\n  </body>\r\n</html>\r\n")
   return __output;
 
 } as CompiledTemplate,
@@ -13461,7 +13888,7 @@ function encode_char(c) {
 ;
   var __output = "";
   function __append(s) { if (s !== undefined && s !== null) __output += s }
-    ; __append("<script>\n  // 配布用URL / QR 画像のコピー（案件編集の「配布用URL / QRコード」と印刷用チラシで共用）。\n  //   <button data-copy-text=\"URL\" data-copy-select=\"#要素\">   … URL をコピー。失敗時は要素を選択状態にする\n  //   <button data-copy-qr=\"/…/qr.svg?size=600\">               … SVG を PNG に描き直して画像としてコピー\n  //   <p data-copy-status>                                      … 結果の表示先（無ければ表示しない）\n  // QR を PNG にするのは、LINE・Word・スライドへそのまま貼れる形にするため。\n  (function () {\n    const status = document.querySelector('[data-copy-status]');\n    function say(text, ok) {\n      if (!status) return;\n      status.textContent = text;\n      status.style.color = ok ? '#2a6' : '#b33';\n    }\n    function selectNode(selector) {\n      const el = selector ? document.querySelector(selector) : null;\n      const sel = window.getSelection();\n      if (!el || !sel) return;\n      const range = document.createRange();\n      range.selectNodeContents(el);\n      sel.removeAllRanges();\n      sel.addRange(range);\n    }\n    function qrPngBlob(src) {\n      return fetch(src, { credentials: 'same-origin' })\n        .then(function (res) {\n          if (!res.ok) throw new Error('qr ' + res.status);\n          return res.text();\n        })\n        .then(function (svg) {\n          return new Promise(function (resolve, reject) {\n            const img = new Image();\n            img.onload = function () {\n              const size = 600;\n              const canvas = document.createElement('canvas');\n              canvas.width = size;\n              canvas.height = size;\n              const ctx = canvas.getContext('2d');\n              ctx.fillStyle = '#fff';\n              ctx.fillRect(0, 0, size, size);\n              ctx.drawImage(img, 0, 0, size, size);\n              canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('toBlob')); }, 'image/png');\n            };\n            img.onerror = function () { reject(new Error('svg load')); };\n            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);\n          });\n        });\n    }\n    document.querySelectorAll('[data-copy-text]').forEach(function (btn) {\n      btn.addEventListener('click', function () {\n        const text = btn.getAttribute('data-copy-text') || '';\n        const fallback = function () {\n          // クリップボードが使えない環境では URL を選択状態にして手でコピーしてもらう\n          selectNode(btn.getAttribute('data-copy-select'));\n          say('自動でコピーできなかったため、URLを選択しました。Ctrl+C（⌘+C）でコピーしてください', false);\n        };\n        if (navigator.clipboard && navigator.clipboard.writeText) {\n          navigator.clipboard.writeText(text).then(function () { say('URLをコピーしました', true); }, fallback);\n        } else {\n          fallback();\n        }\n      });\n    });\n    document.querySelectorAll('[data-copy-qr]').forEach(function (btn) {\n      btn.addEventListener('click', function () {\n        if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {\n          say('このブラウザは画像のコピーに対応していません。QRを右クリックして保存してください', false);\n          return;\n        }\n        // Safari はクリック直後に write を呼ぶ必要があるため、Blob は Promise のまま渡す\n        navigator.clipboard\n          .write([new ClipboardItem({ 'image/png': qrPngBlob(btn.getAttribute('data-copy-qr') || '') })])\n          .then(function () { say('QR画像をコピーしました（貼り付けできます）', true); })\n          .catch(function () { say('QR画像をコピーできませんでした。QRを右クリックして保存してください', false); });\n      });\n    });\n  })();\n</script>\n")
+    ; __append("<script>\r\n  // 配布用URL / QR 画像のコピー（案件編集の「配布用URL / QRコード」と印刷用チラシで共用）。\r\n  //   <button data-copy-text=\"URL\" data-copy-select=\"#要素\">   … URL をコピー。失敗時は要素を選択状態にする\r\n  //   <button data-copy-qr=\"/…/qr.svg?size=600\">               … SVG を PNG に描き直して画像としてコピー\r\n  //   <p data-copy-status>                                      … 結果の表示先（無ければ表示しない）\r\n  // QR を PNG にするのは、LINE・Word・スライドへそのまま貼れる形にするため。\r\n  (function () {\r\n    const status = document.querySelector('[data-copy-status]');\r\n    function say(text, ok) {\r\n      if (!status) return;\r\n      status.textContent = text;\r\n      status.style.color = ok ? '#2a6' : '#b33';\r\n    }\r\n    function selectNode(selector) {\r\n      const el = selector ? document.querySelector(selector) : null;\r\n      const sel = window.getSelection();\r\n      if (!el || !sel) return;\r\n      const range = document.createRange();\r\n      range.selectNodeContents(el);\r\n      sel.removeAllRanges();\r\n      sel.addRange(range);\r\n    }\r\n    function qrPngBlob(src) {\r\n      return fetch(src, { credentials: 'same-origin' })\r\n        .then(function (res) {\r\n          if (!res.ok) throw new Error('qr ' + res.status);\r\n          return res.text();\r\n        })\r\n        .then(function (svg) {\r\n          return new Promise(function (resolve, reject) {\r\n            const img = new Image();\r\n            img.onload = function () {\r\n              const size = 600;\r\n              const canvas = document.createElement('canvas');\r\n              canvas.width = size;\r\n              canvas.height = size;\r\n              const ctx = canvas.getContext('2d');\r\n              ctx.fillStyle = '#fff';\r\n              ctx.fillRect(0, 0, size, size);\r\n              ctx.drawImage(img, 0, 0, size, size);\r\n              canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('toBlob')); }, 'image/png');\r\n            };\r\n            img.onerror = function () { reject(new Error('svg load')); };\r\n            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);\r\n          });\r\n        });\r\n    }\r\n    document.querySelectorAll('[data-copy-text]').forEach(function (btn) {\r\n      btn.addEventListener('click', function () {\r\n        const text = btn.getAttribute('data-copy-text') || '';\r\n        const fallback = function () {\r\n          // クリップボードが使えない環境では URL を選択状態にして手でコピーしてもらう\r\n          selectNode(btn.getAttribute('data-copy-select'));\r\n          say('自動でコピーできなかったため、URLを選択しました。Ctrl+C（⌘+C）でコピーしてください', false);\r\n        };\r\n        if (navigator.clipboard && navigator.clipboard.writeText) {\r\n          navigator.clipboard.writeText(text).then(function () { say('URLをコピーしました', true); }, fallback);\r\n        } else {\r\n          fallback();\r\n        }\r\n      });\r\n    });\r\n    document.querySelectorAll('[data-copy-qr]').forEach(function (btn) {\r\n      btn.addEventListener('click', function () {\r\n        if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') {\r\n          say('このブラウザは画像のコピーに対応していません。QRを右クリックして保存してください', false);\r\n          return;\r\n        }\r\n        // Safari はクリック直後に write を呼ぶ必要があるため、Blob は Promise のまま渡す\r\n        navigator.clipboard\r\n          .write([new ClipboardItem({ 'image/png': qrPngBlob(btn.getAttribute('data-copy-qr') || '') })])\r\n          .then(function () { say('QR画像をコピーしました（貼り付けできます）', true); })\r\n          .catch(function () { say('QR画像をコピーできませんでした。QRを右クリックして保存してください', false); });\r\n      });\r\n    });\r\n  })();\r\n</script>\r\n")
   return __output;
 
 } as CompiledTemplate,
@@ -13888,4 +14315,4 @@ function encode_char(c) {
 } as CompiledTemplate
 };
 
-export const COMPILED_VIEW_COUNT = 115;
+export const COMPILED_VIEW_COUNT = 120;
