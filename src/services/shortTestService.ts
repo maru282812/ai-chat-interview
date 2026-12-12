@@ -5,7 +5,10 @@ import {
   ageOn,
   buildFeed,
   checkRating,
+  countInTarget,
+  countTodayPaid,
   SHORT_DAILY_CAP,
+  SHORT_DAILY_TOTAL_CAP,
   SHORT_MIN_WATCH_MS,
 } from "../lib/shortTest";
 import { shortTestRepository, type ShortTestItem } from "../repositories/shortTestRepository";
@@ -33,19 +36,22 @@ function jstMidnightIso(today: string): string {
 const DEFAULT_QUESTION = { video: "このまま続けて見たい？", thumbnail: "どっちを押したくなる？" } as const;
 
 export const shortTestService = {
-  async getFeed(lineUserId: string): Promise<{ cards: ShortFeedCard[]; todayCount: number; dailyCap: number; minWatchMs: number }> {
+  async getFeed(lineUserId: string): Promise<{ cards: ShortFeedCard[]; todayCount: number; todayPaid: number; dailyCap: number; dailyTotalCap: number; minWatchMs: number }> {
     const today = jstDateString();
+    const since = jstMidnightIso(today);
     const tests = await shortTestRepository.listActive();
     const testIds = tests.map((t) => t.id);
-    const [items, profile, userRatings, todayCount, itemCounts] = await Promise.all([
+    const [items, profile, userRatings, todayCount, countRows] = await Promise.all([
       shortTestRepository.listItems(testIds),
       shortTestRepository.getProfile(lineUserId),
       shortTestRepository.listUserRatings(lineUserId, testIds),
-      shortTestRepository.countUserRatingsSince(lineUserId, jstMidnightIso(today)),
-      shortTestRepository.countByItem(testIds),
+      shortTestRepository.countUserRatingsSince(lineUserId, since),
+      shortTestRepository.listCountRows(testIds),
     ]);
+    const itemCounts = countInTarget(tests, countRows);
+    const todayPaid = countTodayPaid(tests, userRatings, since);
 
-    const cards = buildFeed({ tests, items, userRatings, itemCounts, profile, todayJst: today, todayCount, rng: Math.random });
+    const cards = buildFeed({ tests, items, userRatings, itemCounts, profile, todayJst: today, todayCount, todayPaid, rng: Math.random });
     const testById = new Map(tests.map((t) => [t.id, t]));
     const itemById = new Map(items.map((i) => [i.id, i]));
     const view = (i: ShortTestItem) => ({ id: i.id, mediaUrl: i.media_url, posterUrl: i.poster_url, durationSec: i.duration_sec });
@@ -62,11 +68,11 @@ export const shortTestService = {
         testId: t.id,
         question: t.question_text?.trim() || DEFAULT_QUESTION[t.kind],
         isRepeat: c.type === "video" ? c.isRepeat : false,
-        rewardPoints: t.reward_points,
+        rewardPoints: c.paid ? t.reward_points : 0,
         items: its.map(view),
       });
     }
-    return { cards: out, todayCount, dailyCap: SHORT_DAILY_CAP, minWatchMs: SHORT_MIN_WATCH_MS };
+    return { cards: out, todayCount, todayPaid, dailyCap: SHORT_DAILY_CAP, dailyTotalCap: SHORT_DAILY_TOTAL_CAP, minWatchMs: SHORT_MIN_WATCH_MS };
   },
 
   /** 今出せるカードがあるか（案件一覧の入口を出すかどうか）。 */
@@ -80,15 +86,20 @@ export const shortTestService = {
   async rate(
     lineUserId: string,
     input: { testId: string; itemId: string; otherItemId: string | null; verdict: string; watchMs: number | null; isRepeat: boolean }
-  ): Promise<{ pointsAwarded: number; todayCount: number }> {
+  ): Promise<{ pointsAwarded: number; todayCount: number; todayPaid: number }> {
     const today = jstDateString();
+    const since = jstMidnightIso(today);
     const test = await shortTestRepository.getById(input.testId).catch(() => null);
     const [items, profile, userRatings, todayCount] = await Promise.all([
       test ? shortTestRepository.listItems([test.id]) : Promise.resolve([] as ShortTestItem[]),
       shortTestRepository.getProfile(lineUserId),
       test ? shortTestRepository.listUserRatings(lineUserId, [test.id]) : Promise.resolve([]),
-      shortTestRepository.countUserRatingsSince(lineUserId, jstMidnightIso(today)),
+      shortTestRepository.countUserRatingsSince(lineUserId, since),
     ]);
+    // 今日のポイント付きの数は、出しているテスト全部の評価から数える
+    const activeTests = await shortTestRepository.listActive();
+    const allMine = await shortTestRepository.listUserRatings(lineUserId, activeTests.map((t) => t.id));
+    const todayPaid = countTodayPaid(activeTests, allMine, since);
 
     const check = checkRating({
       test,
@@ -102,6 +113,7 @@ export const shortTestService = {
       profile,
       todayJst: today,
       todayCount,
+      todayPaid,
     });
     if (!check.ok) throw new HttpError(check.status, check.message);
     if (!test) throw new HttpError(404, "このテストは終わりました。");
@@ -121,7 +133,7 @@ export const shortTestService = {
     });
 
     let pointsAwarded = 0;
-    if (test.reward_points > 0) {
+    if (check.paid && test.reward_points > 0) {
       await userPointService.ensureRow(lineUserId);
       await userPointService.awardPoints({
         lineUserId,
@@ -135,6 +147,6 @@ export const shortTestService = {
       pointsAwarded = test.reward_points;
     }
     await userRankService.syncRank(lineUserId);
-    return { pointsAwarded, todayCount: todayCount + 1 };
+    return { pointsAwarded, todayCount: todayCount + 1, todayPaid: todayPaid + (check.paid ? 1 : 0) };
   },
 };

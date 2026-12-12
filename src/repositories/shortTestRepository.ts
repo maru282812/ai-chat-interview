@@ -153,27 +153,26 @@ export const shortTestRepository = {
     return out;
   },
 
-  /** 候補ごとの集まった数（2 回目は数えない）。サムネは選ばなかった側にも 1 つ入る。 */
-  async countByItem(testIds: string[]): Promise<Map<string, number>> {
-    const counts = new Map<string, number>();
-    if (testIds.length === 0) return counts;
+  /** 候補の数え上げ用の行（属性の焼き付け込み）。条件に合う分だけ数えるのは countInTarget。 */
+  async listCountRows(testIds: string[]): Promise<
+    Array<{ test_id: string; item_id: string; other_item_id: string | null; is_repeat: boolean; gender: string | null; age: number | null; prefecture: string | null }>
+  > {
+    const out: Array<{ test_id: string; item_id: string; other_item_id: string | null; is_repeat: boolean; gender: string | null; age: number | null; prefecture: string | null }> = [];
+    if (testIds.length === 0) return out;
     const PAGE = 1000;
     for (let from = 0; ; from += PAGE) {
       const { data, error } = await supabase
         .from("short_test_ratings")
-        .select("item_id,other_item_id")
+        .select("test_id,item_id,other_item_id,is_repeat,gender,age,prefecture")
         .in("test_id", testIds)
         .eq("is_repeat", false)
         .range(from, from + PAGE - 1);
       throwIfError(error);
-      const rows = (data ?? []) as Array<{ item_id: string; other_item_id: string | null }>;
-      for (const r of rows) {
-        counts.set(r.item_id, (counts.get(r.item_id) ?? 0) + 1);
-        if (r.other_item_id) counts.set(r.other_item_id, (counts.get(r.other_item_id) ?? 0) + 1);
-      }
+      const rows = (data ?? []) as typeof out;
+      out.push(...rows);
       if (rows.length < PAGE) break;
     }
-    return counts;
+    return out;
   },
 
   async insertRating(input: Omit<ShortRatingLike, "created_at">): Promise<{ id: string }> {

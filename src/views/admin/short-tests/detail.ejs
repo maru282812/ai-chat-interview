@@ -54,6 +54,21 @@
       </div>
     <% } %>
   </div>
+  <% if (result.othersUsed > 0) { %>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:700">条件外の人（ポイントなし・参考） <%= result.othersUsed %> 件</summary>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+        <% for (const r of result.others) { %>
+          <div style="display:grid;grid-template-columns:minmax(80px,140px) 1fr 60px 70px;gap:8px;align-items:center;font-size:13px;color:#555">
+            <span><%= labelOf[r.itemId] %></span>
+            <div style="height:10px;background:#eee;border-radius:5px;overflow:hidden"><div style="height:100%;width:<%= r.rate === null ? 0 : Math.round(r.rate * 100) %>%;background:#999"></div></div>
+            <b><%= pct(r.rate) %></b>
+            <span style="font-size:12px"><%= r.n %> 件</span>
+          </div>
+        <% } %>
+      </div>
+    </details>
+  <% } %>
   <% if (result.used > 0) { %>
     <details style="margin-top:12px">
       <summary style="cursor:pointer;font-weight:700">年代別・性別</summary>
