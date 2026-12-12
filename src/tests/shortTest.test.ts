@@ -6,7 +6,8 @@ import { test } from "node:test";
 import {
   SHORT_BATCH,
   SHORT_DAILY_CAP,
-  SHORT_DAILY_TOTAL_CAP,
+  SHORT_MIN_OPEN,
+  planRefill,
   countInTarget,
   countTodayPaid,
   type ShortItemLike,
@@ -72,7 +73,9 @@ test("buildFeed: 1 回の数・全体の上限で切り、ポイントは今日�
   const capped = buildFeed({ ...base, todayCount: SHORT_DAILY_CAP - 2, todayPaid: SHORT_DAILY_CAP - 2 });
   assert.equal(capped.length, SHORT_BATCH);
   assert.equal(capped.filter((c) => c.paid).length, 2);
-  assert.equal(buildFeed({ ...base, todayCount: SHORT_DAILY_TOTAL_CAP, todayPaid: SHORT_DAILY_CAP }).length, 0);
+  const unpaid = buildFeed({ ...base, todayCount: 500, todayPaid: SHORT_DAILY_CAP });
+  assert.equal(unpaid.length, SHORT_BATCH);
+  assert.ok(unpaid.every((c) => !c.paid));
 });
 
 test("buildFeed: 条件に合わないテストはポイントなしで後ろに出す", () => {
@@ -111,7 +114,7 @@ test("checkRating: 動画は見た秒数・重複・2 回目の条件を見る",
   assert.equal(checkRating({ ...base, userRatings: [rating({})] }).ok, false);
   assert.equal(checkRating({ ...base, isRepeat: true }).ok, false);
   assert.equal(checkRating({ ...base, isRepeat: true, userRatings: [rating({})] }).ok, true);
-  assert.equal(checkRating({ ...base, todayCount: SHORT_DAILY_TOTAL_CAP }).ok, false);
+  assert.equal(checkRating({ ...base, todayCount: 500, todayPaid: SHORT_DAILY_CAP }).ok, true);
   const over = checkRating({ ...base, todayCount: SHORT_DAILY_CAP, todayPaid: SHORT_DAILY_CAP });
   assert.equal(over.ok && over.paid, false);
   assert.equal(over.ok, true);
@@ -201,4 +204,19 @@ test("countInTarget と countTodayPaid は評価時の属性で条件に合う�
   assert.equal(countInTarget(tests, rows).get("a"), 1);
   const today = [rating({ created_at: "2026-12-12T01:00:00Z" }), rating({ item_id: "b", pair_key: "b", gender: "male", created_at: "2026-12-12T02:00:00Z" }), rating({ item_id: "c", pair_key: "c", created_at: "2026-12-10T00:00:00Z" })];
   assert.equal(countTodayPaid(tests, today, "2026-12-11T15:00:00.000Z"), 1);
+});
+
+test("planRefill: 目標に届いたテストは終わりにし、集め中が少なければ控えを古い順に出す", () => {
+  const t = (id: string, status: string, created_at: string) => ({ id, status: status as "active", goal_per_item: 2, created_at });
+  const tests = [t("a1", "active", "1"), t("a2", "active", "2"), t("q2", "queued", "4"), t("q1", "queued", "3"), t("q3", "queued", "5"), t("qe", "queued", "0")];
+  const items = [
+    { id: "x", test_id: "a1" }, { id: "y", test_id: "a2" },
+    { id: "q1i", test_id: "q1" }, { id: "q2i", test_id: "q2" }, { id: "q3i", test_id: "q3" },
+  ];
+  const plan = planRefill(tests, items, new Map([["x", 2], ["y", 1]]));
+  assert.deepEqual(plan.close, ["a1"]);
+  assert.equal(SHORT_MIN_OPEN, 2);
+  assert.deepEqual(plan.promote, ["q1"]);
+  const none = planRefill(tests, items, new Map());
+  assert.deepEqual(none, { close: [], promote: [] });
 });

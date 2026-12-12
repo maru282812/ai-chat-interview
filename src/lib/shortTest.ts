@@ -10,7 +10,7 @@
 
 export type ShortTestKind = "video" | "thumbnail";
 export type ShortTestMedium = "instagram" | "youtube" | "tiktok" | "other";
-export type ShortTestStatus = "draft" | "active" | "paused" | "closed";
+export type ShortTestStatus = "draft" | "queued" | "active" | "paused" | "closed";
 export type ShortVerdict = "keep" | "skip" | "pick";
 
 export interface ShortTarget {
@@ -59,8 +59,7 @@ export interface ShortProfile {
 
 /** 1 人 1 日にポイントが付く評価の上限。15 秒の動画で約 8 分。 */
 export const SHORT_DAILY_CAP = 30;
-/** 1 人 1 日に評価できる上限（ポイントなしの分も含む）。 */
-export const SHORT_DAILY_TOTAL_CAP = 100;
+
 /** 1 回の読み込みで返すカードの数。 */
 export const SHORT_BATCH = 10;
 /** 2 回目（ぶれ確認）を出すのは、そのテストで何本評価した後か。 */
@@ -175,7 +174,7 @@ function shuffle<T>(arr: T[], rng: Rng): T[] {
  * - 動画: まだ評価していない候補（条件に合う人には、集まった数が目標に届いていないものだけ）
  * - 動画の 2 回目: 条件に合うテストで SHORT_REPEAT_AFTER 本以上評価し、2 回目がまだなら 1 本だけ
  * - サムネ: まだ比べていない 2 枚の組み合わせ
- * - ポイント付きは今日の残り（SHORT_DAILY_CAP − todayPaid）まで。全体は SHORT_DAILY_TOTAL_CAP と SHORT_BATCH で切る
+ * - ポイント付きは今日の残り（SHORT_DAILY_CAP − todayPaid）まで。ポイントなしの判定に上限はない（1 回 SHORT_BATCH 枚ずつ）
  */
 export function buildFeed(input: {
   tests: ShortTestLike[];
@@ -188,9 +187,8 @@ export function buildFeed(input: {
   todayPaid: number;
   rng: Rng;
 }): ShortCard[] {
-  const { tests, items, userRatings, itemCounts, profile, todayJst, todayCount, todayPaid, rng } = input;
-  const room = Math.min(SHORT_BATCH, Math.max(0, SHORT_DAILY_TOTAL_CAP - todayCount));
-  if (room === 0) return [];
+  const { tests, items, userRatings, itemCounts, profile, todayJst, todayPaid, rng } = input;
+  const room = SHORT_BATCH;
   let paidRoom = Math.max(0, SHORT_DAILY_CAP - todayPaid);
 
   const itemsByTest = new Map<string, ShortItemLike[]>();
@@ -283,10 +281,9 @@ export function checkRating(input: {
   todayCount: number;
   todayPaid: number;
 }): RateCheck {
-  const { test, testItemIds, itemId, otherItemId, verdict, watchMs, isRepeat, userRatings, profile, todayJst, todayCount, todayPaid } = input;
+  const { test, testItemIds, itemId, otherItemId, verdict, watchMs, isRepeat, userRatings, profile, todayJst, todayPaid } = input;
   if (!test || test.status !== "active") return { ok: false, status: 404, message: "このテストは終わりました。" };
   if (!testItemIds.includes(itemId)) return { ok: false, status: 404, message: "見つかりません。" };
-  if (todayCount >= SHORT_DAILY_TOTAL_CAP) return { ok: false, status: 429, message: "今日はここまでです。また明日。" };
   const inTarget = matchesTarget(test.target, profile, todayJst);
   const paid = inTarget && todayPaid < SHORT_DAILY_CAP;
 
@@ -482,4 +479,34 @@ export function estimateCost(kind: ShortTestKind, itemCount: number, goalPerItem
     // サムネは 1 回の比較で 2 枚に数が入る
     : Math.ceil((itemCount * goalPerItem) / 2);
   return { ratings, yen: Math.round(ratings * rewardPoints * 1.2) };
+}
+
+/** 出しているテストのうち、目標に届いていないものがこの数より少なくなったら控えから補充する。 */
+export const SHORT_MIN_OPEN = 2;
+
+/**
+ * 補充の計画（純関数）。
+ * - close: 出しているテストで、全部の候補が目標（条件に合う人の評価数）に届いたもの
+ * - promote: 控え（queued）を古い順に、目標に届いていない出しているテストが SHORT_MIN_OPEN 本になるまで
+ */
+export function planRefill(
+  tests: Array<Pick<ShortTestLike, "id" | "status" | "goal_per_item"> & { created_at: string }>,
+  items: Array<Pick<ShortItemLike, "id" | "test_id">>,
+  itemCounts: Map<string, number>
+): { close: string[]; promote: string[] } {
+  const itemsByTest = new Map<string, string[]>();
+  for (const it of items) itemsByTest.set(it.test_id, [...(itemsByTest.get(it.test_id) ?? []), it.id]);
+  const close: string[] = [];
+  let open = 0;
+  for (const t of tests) {
+    if (t.status !== "active") continue;
+    const ids = itemsByTest.get(t.id) ?? [];
+    const done = ids.length > 0 && ids.every((id) => (itemCounts.get(id) ?? 0) >= t.goal_per_item);
+    if (done) close.push(t.id); else open += 1;
+  }
+  const queued = tests
+    .filter((t) => t.status === "queued" && (itemsByTest.get(t.id)?.length ?? 0) > 0)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const promote = queued.slice(0, Math.max(0, SHORT_MIN_OPEN - open)).map((t) => t.id);
+  return { close, promote };
 }

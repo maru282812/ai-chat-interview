@@ -8,7 +8,7 @@
 - 動画: 1 本ずつ流して「続けて見たい / 飛ばす」。見た秒数も取る
 - サムネ: 同じテストの 2 枚を並べて「押したくなる方」を選ぶ（総当たりの組み合わせ）
 - 1 評価 = reward_points（既定 1pt = 1 円）。ポイントは 1 人 1 日 30 件まで（`SHORT_DAILY_CAP`）
-- 条件に合う人向けのテストを先に出す（ポイントあり）。条件に合わない人も、そのあとにポイントなしで判定できる（2026-12-12 YOTTO）。判定は 1 日 100 件まで（`SHORT_DAILY_TOTAL_CAP`）
+- 条件に合う人向けのテストを先に出す（ポイントあり）。条件に合わない人も、そのあとにポイントなしで判定できる（2026-12-12 YOTTO）。ポイントなしの判定に上限はない
 - 集計の本体は評価したときの属性が条件に合う人だけ。条件外の人の結果は管理画面に「参考」として別に出す。目標件数も条件に合う人だけで数える
 
 ## 決まり（2026-12-11 YOTTO 決定）
@@ -25,6 +25,12 @@
 | 純関数（誰に出すか・受け付け・集計） | src/lib/shortTest.ts（テスト: src/tests/shortTest.test.ts） |
 | 回答者の画面 | /liff/shorts（src/views/liff/shorts.ejs）。下のタブ「動画」と、案件一覧の上の入口（出せるカードがある人だけ） |
 | 管理画面 | /admin/short-tests（作る・候補を上げる・出す/止める・結果） |
+
+## 補充（2026-12-12 YOTTO「候補がなくなる前に補充する」）
+
+- 状態に「控え（queued）」がある。集め中（出していて目標に届いていない）が `SHORT_MIN_OPEN`（2）本を切ると、控えが古い順に自動で出る。目標に届いたテストは自動で「終わり」（`planRefill`。画面を開いたときに 1 分に 1 回）
+- 控えの入れ方: 管理画面の「控えに入れる」、または `POST /api/short-tests/intake`（`Authorization: Bearer SHORT_INTAKE_TOKEN`）。動画づくり（resto-sns studio）が、冒頭違いの 3 本を書き出したときに広告の候補として入れる。ファイルはこちらの Storage に写す。同じ `source` + `sourceRef` は二重に入らない
+- 本文: `{ source, sourceRef, title, kind, medium, question?, target?, goalPerItem?, note?, items: [{ label, url, durationSec? }] }`。migration 124
 
 ## 手抜き・ぶれの外し方
 

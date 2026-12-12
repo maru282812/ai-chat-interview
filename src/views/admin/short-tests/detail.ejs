@@ -9,7 +9,7 @@
 %>
 
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;flex-wrap:wrap">
-  <h2><%= test.title %> <span class="badge <%= test.status === 'active' ? 'badge-green' : test.status === 'paused' ? 'badge-yellow' : test.status === 'closed' ? 'badge-gray' : '' %>"><%= STATUS_LABELS[test.status] %></span></h2>
+  <h2><%= test.title %> <span class="badge <%= test.status === 'active' ? 'badge-green' : test.status === 'queued' ? 'badge-blue' : test.status === 'paused' ? 'badge-yellow' : test.status === 'closed' ? 'badge-gray' : '' %>"><%= STATUS_LABELS[test.status] %></span></h2>
   <a href="/admin/short-tests" class="btn-secondary">← 一覧</a>
 </div>
 
@@ -21,10 +21,13 @@
   <% } else { %>
     <form method="POST" action="/admin/short-tests/<%= test.id %>/status/paused"><button class="btn-secondary" type="submit">止める</button></form>
   <% } %>
-  <% if (test.status !== "closed" && test.status !== "draft") { %>
+  <% if (test.status !== "closed" && test.status !== "draft" && test.status !== "queued") { %>
     <form method="POST" action="/admin/short-tests/<%= test.id %>/status/closed"><button class="btn-secondary" type="submit">終わりにする</button></form>
   <% } %>
-  <% if (test.status === "paused") { %>
+  <% if (test.status === "draft") { %>
+    <form method="POST" action="/admin/short-tests/<%= test.id %>/status/queued"><button class="btn-secondary" type="submit">控えに入れる</button></form>
+  <% } %>
+  <% if (test.status === "paused" || test.status === "queued") { %>
     <form method="POST" action="/admin/short-tests/<%= test.id %>/status/draft"><button class="btn-secondary" type="submit">下書きに戻す</button></form>
   <% } %>
   <% if (test.status === "draft") { %>

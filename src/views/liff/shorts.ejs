@@ -76,7 +76,6 @@
       let todayCount = 0;
       let todayPaid = 0;
       let dailyCap = 30;
-      let totalCap = 100;
       let started = false;
       let busy = false;
 
@@ -263,17 +262,12 @@
           todayCount = data.todayCount || 0;
           todayPaid = data.todayPaid || 0;
           dailyCap = data.dailyCap || 30;
-          totalCap = data.dailyTotalCap || 100;
           $("cap").textContent = String(dailyCap);
           setCount();
           cards = data.cards || [];
           idx = 0;
           if (cards.length === 0) {
-            if (todayCount >= totalCap) {
-              message("<b>今日はここまで</b>また明日、新しい動画が届きます");
-            } else {
-              message('<b>今は判定できる動画がありません</b>また後でのぞいてみてください<br><a href="/liff/projects">案件一覧へ</a>');
-            }
+            message('<b>今は判定できる動画がありません</b>また後でのぞいてみてください<br><a href="/liff/projects">案件一覧へ</a>');
             return;
           }
           render();
