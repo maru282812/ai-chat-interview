@@ -26,23 +26,24 @@
       .hb-pt {
         display: flex; align-items: center; gap: 10px;
         margin: 0; padding: 9px 16px;
-        background: #fff; border-bottom: 1px solid #e2ece8;
+        background: #fff; border-bottom: 1px solid var(--hb-line);
         text-decoration: none; color: inherit;
       }
-      .hb-pt .medal { font-size: 19px; flex-shrink: 0; line-height: 1; }
+      .hb-pt .medal { flex-shrink: 0; line-height: 0; }
+      .hb-pt .nxt .rk-badge { vertical-align: -3px; margin-right: 2px; }
       .hb-pt .meat { flex: 1; min-width: 0; }
       .hb-pt .line1 { display: flex; align-items: baseline; gap: 3px; }
-      .hb-pt .val { font-size: 17px; font-weight: 900; color: #14493a; line-height: 1.2; font-variant-numeric: tabular-nums; }
-      .hb-pt .unit { font-size: 11px; font-weight: 800; color: #14493a; }
-      .hb-pt .togo { margin-left: auto; font-size: 10.5px; color: #4d7a6b; white-space: nowrap; }
-      .hb-pt .togo b { color: #1f8f66; font-weight: 800; }
+      .hb-pt .val { font-size: 17px; font-weight: 900; color: var(--hb-teal); line-height: 1.2; font-variant-numeric: tabular-nums; }
+      .hb-pt .unit { font-size: 11px; font-weight: 800; color: var(--hb-teal); }
+      .hb-pt .togo { margin-left: auto; font-size: 10.5px; color: var(--hb-sub); white-space: nowrap; }
+      .hb-pt .togo b { color: var(--hb-teal); font-weight: 800; }
       .hb-pt .bar {
-        height: 5px; border-radius: 20px; background: #edf3f1;
+        height: 5px; border-radius: 20px; background: var(--hb-cream);
         overflow: hidden; margin-top: 4px;
       }
       .hb-pt .bar i {
         display: block; height: 100%; border-radius: 20px;
-        background: linear-gradient(90deg, #2ca87a, #1f8f66);
+        background: var(--hb-teal);
         transition: width .45s ease;
       }
       /* 現在地と行き先は文字でも読めるようにする（メダルの色・絵柄だけに意味を載せない）。 */
@@ -50,15 +51,15 @@
         display: flex; align-items: baseline; gap: 8px;
         margin-top: 3px; font-size: 9.5px; font-weight: 700;
       }
-      .hb-pt .line2 .cur { color: #14493a; }
-      .hb-pt .line2 .nxt { color: #6b8c81; font-weight: 600; }
-      .hb-pt .line2 .mon { margin-left: auto; color: #6b8c81; font-weight: 600; white-space: nowrap; }
-      .hb-pt .line2 .mon b { color: #1f8f66; font-weight: 800; }
+      .hb-pt .line2 .cur { color: var(--hb-brand-text); }
+      .hb-pt .line2 .nxt { color: var(--hb-sub); font-weight: 600; }
+      .hb-pt .line2 .mon { margin-left: auto; color: var(--hb-sub); font-weight: 600; white-space: nowrap; }
+      .hb-pt .line2 .mon b { color: var(--hb-teal); font-weight: 800; }
       .hb-pt .gain {
         display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 800;
-        color: #1f8f66; animation: hb-pt-pop 1.6s ease;
+        color: var(--hb-teal); animation: hb-pt-pop 1.6s ease;
       }
-      .hb-h .hb-h-ico { align-self: center; color: #1f8f66; flex-shrink: 0; }
+      .hb-h .hb-h-ico { align-self: center; color: var(--hb-teal); flex-shrink: 0; }
 
       /* すきま時間に（案Q2）。電車の中など短時間で開いた人に、その場で終わる案件だけを
          横スクロールで差し出す。「探す」操作をさせずに目に入ることが狙いなので、
@@ -401,12 +402,6 @@
       // ランクを表すメダル。ranks.badge_label は環境で絵文字/英字と不一致なので、
       // 表示用メダルは rank_code / rank_name から決め打ちする（データに依存させない）。
       // 順序: … → プラチナ → エメラルド → ダイヤモンド → マスター（migration 081）
-      const RANK_MEDAL = { bronze: '🥉', silver: '🥈', gold: '🥇', platinum: '💠', emerald: '💚', diamond: '💎', master: '👑' };
-      const RANK_MEDAL_JP = { 'ブロンズ': '🥉', 'シルバー': '🥈', 'ゴールド': '🥇', 'プラチナ': '💠', 'エメラルド': '💚', 'ダイヤモンド': '💎', 'マスター': '👑' };
-      function rankMedal(name, code) {
-        return RANK_MEDAL_JP[name] || RANK_MEDAL[String(code || '').toLowerCase()] || '🏅';
-      }
-
       const TIER_ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
 
       /**
@@ -422,10 +417,10 @@
 
         const rankName = status.rank_name || 'ブロンズ';
         const tier = status.tier || null;
-        // SVG アイコン（rank-icons.js）。読み込み前や rank_code 不明時は絵文字にフォールバック。
+        // SVG アイコン（rank-icons.js）。読み込み前や rank_code 不明時は出さない（絵文字は使わない）。
         const ICON_SIZE = 42;
-        const medalOf = (code, name, t) =>
-          (window.RankIcons && code) ? RankIcons.badge(code, t || 1, ICON_SIZE) : rankMedal(name, code);
+        const medalOf = (code, name, t, size) =>
+          (window.RankIcons && code) ? RankIcons.badge(code, t || 1, size || ICON_SIZE) : '';
         const curMedal = medalOf(status.rank_code, rankName, tier || 1);
         const curLabel = tier ? `${esc(rankName)} ${TIER_ROMAN[tier]}` : esc(rankName);
         const gainTag = gained > 0 ? `<span class="gain">+${esc(String(gained))}pt</span>` : '';
@@ -436,16 +431,16 @@
           // ── 段位ベース（Phase 2）──
           if (status.points_to_next_tier == null) {
             // 最上位ランクの最上位段位（上限なし）
-            fill = 100; nextMedal = '🏆'; nextName = '最上位';
-            togo = `<b>最上位に到達しています 🎉</b>`;
+            fill = 100; nextMedal = ''; nextName = '最上位';
+            togo = `<b>最上位に到達しています</b>`;
           } else {
             const tpct = Math.max(0, Math.min(100, Number(status.tier_progress_pct) || 0));
             fill = tpct > 0 ? Math.max(tpct, 4) : 0;
             if (status.next_tier_promotes && status.next_rank_code) {
-              nextMedal = medalOf(status.next_rank_code, status.next_rank_name, 1);
+              nextMedal = medalOf(status.next_rank_code, status.next_rank_name, 1, 14);
               nextName = `${esc(status.next_rank_name)} I`;
             } else {
-              nextMedal = medalOf(status.rank_code, rankName, tier + 1);
+              nextMedal = medalOf(status.rank_code, rankName, tier + 1, 14);
               nextName = `${esc(rankName)} ${TIER_ROMAN[tier + 1] || ''}`;
             }
             togo = `次の段位まで <b>あと ${esc(String(status.points_to_next_tier))}pt</b>`;
@@ -455,11 +450,11 @@
           const pct = Math.max(0, Math.min(100, Number(status.progress_pct) || 0));
           fill = pct > 0 ? Math.max(pct, 4) : 0;
           const hasNext = status.next_rank_name && status.points_to_next != null;
-          nextMedal = hasNext ? medalOf(status.next_rank_code, status.next_rank_name, 1) : '🏆';
+          nextMedal = hasNext ? medalOf(status.next_rank_code, status.next_rank_name, 1, 14) : '';
           nextName = hasNext ? esc(status.next_rank_name) : '最上位';
           togo = hasNext
             ? `次のランクまで <b>あと ${esc(String(status.points_to_next))}pt</b>`
-            : `<b>最上位ランクに到達しています 🎉</b>`;
+            : `<b>最上位ランクに到達しています</b>`;
         }
 
         el.href = d.mypageUrl || '#';
