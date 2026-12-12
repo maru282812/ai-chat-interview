@@ -6,6 +6,9 @@ import { test } from "node:test";
 import {
   SHORT_BATCH,
   SHORT_DAILY_CAP,
+  SHORT_DAILY_TOTAL_CAP,
+  countInTarget,
+  countTodayPaid,
   type ShortItemLike,
   type ShortRatingLike,
   type ShortTestLike,
@@ -56,36 +59,43 @@ test("matchesTarget: 空なら誰でも、条件があって属性が無い人�
 test("buildFeed: 未評価の動画と、未比較のサムネの組み合わせを出す", () => {
   const cards = buildFeed({
     tests: [vTest, tTest], items: [...vItems, ...tItems], userRatings: [], itemCounts: new Map(),
-    profile, todayJst: TODAY, todayCount: 0, rng: fixed,
+    profile, todayJst: TODAY, todayCount: 0, todayPaid: 0, rng: fixed,
   });
   assert.equal(cards.filter((c) => c.type === "video").length, 4);
   assert.equal(cards.filter((c) => c.type === "thumbnail").length, 3);
 });
 
-test("buildFeed: 1 日の上限と 1 回の数で切る", () => {
+test("buildFeed: 1 回の数・全体の上限で切り、ポイントは今日の上限まで", () => {
   const many: ShortItemLike[] = Array.from({ length: 40 }, (_, i) => ({ id: `i${i}`, test_id: "t1", duration_sec: 10, sort_order: i }));
   const base = { tests: [vTest], items: many, userRatings: [], itemCounts: new Map(), profile, todayJst: TODAY, rng: fixed };
-  assert.equal(buildFeed({ ...base, todayCount: 0 }).length, SHORT_BATCH);
-  assert.equal(buildFeed({ ...base, todayCount: SHORT_DAILY_CAP - 2 }).length, 2);
-  assert.equal(buildFeed({ ...base, todayCount: SHORT_DAILY_CAP }).length, 0);
+  assert.equal(buildFeed({ ...base, todayCount: 0, todayPaid: 0 }).length, SHORT_BATCH);
+  const capped = buildFeed({ ...base, todayCount: SHORT_DAILY_CAP - 2, todayPaid: SHORT_DAILY_CAP - 2 });
+  assert.equal(capped.length, SHORT_BATCH);
+  assert.equal(capped.filter((c) => c.paid).length, 2);
+  assert.equal(buildFeed({ ...base, todayCount: SHORT_DAILY_TOTAL_CAP, todayPaid: SHORT_DAILY_CAP }).length, 0);
 });
 
-test("buildFeed: 目標に届いた候補と、対象外のテストは出さない", () => {
+test("buildFeed: 条件に合わないテストはポイントなしで後ろに出す", () => {
   const cards = buildFeed({
     tests: [vTest, { ...tTest, target: { genders: ["male"] } }], items: [...vItems, ...tItems], userRatings: [],
-    itemCounts: new Map([["a", 100]]), profile, todayJst: TODAY, todayCount: 0, rng: fixed,
+    itemCounts: new Map([["a", 100]]), profile, todayJst: TODAY, todayCount: 0, todayPaid: 0, rng: fixed,
   });
-  assert.deepEqual(cards.map((c) => (c.type === "video" ? c.itemId : "t")).sort(), ["b", "c", "d"]);
+  const paid = cards.filter((c) => c.paid);
+  assert.deepEqual(paid.map((c) => (c.type === "video" ? c.itemId : "t")).sort(), ["b", "c", "d"]);
+  assert.ok(cards.slice(0, 3).every((c) => c.paid));
+  const unpaid = cards.slice(3);
+  assert.equal(unpaid.length, 3);
+  assert.ok(unpaid.every((c) => !c.paid && c.type === "thumbnail"));
 });
 
 test("buildFeed: 3 本評価したら 2 回目を 1 本だけ最後に混ぜる", () => {
   const rated = ["a", "b", "c"].map((id, i) => rating({ item_id: id, pair_key: id, created_at: `2026-12-12T0${i}:00:00Z` }));
-  const cards = buildFeed({ tests: [vTest], items: vItems, userRatings: rated, itemCounts: new Map(), profile, todayJst: TODAY, todayCount: 3, rng: fixed });
+  const cards = buildFeed({ tests: [vTest], items: vItems, userRatings: rated, itemCounts: new Map(), profile, todayJst: TODAY, todayCount: 3, todayPaid: 3, rng: fixed });
   assert.equal(cards.length, 2);
-  assert.deepEqual(cards[1], { type: "video", testId: "t1", itemId: "a", isRepeat: true });
+  assert.deepEqual(cards[1], { type: "video", testId: "t1", itemId: "a", isRepeat: true, paid: true });
   const again = buildFeed({
     tests: [vTest], items: vItems, userRatings: [...rated, rating({ item_id: "a", is_repeat: true })],
-    itemCounts: new Map(), profile, todayJst: TODAY, todayCount: 4, rng: fixed,
+    itemCounts: new Map(), profile, todayJst: TODAY, todayCount: 4, todayPaid: 4, rng: fixed,
   });
   assert.equal(again.some((c) => c.type === "video" && c.isRepeat), false);
 });
@@ -93,24 +103,30 @@ test("buildFeed: 3 本評価したら 2 回目を 1 本だけ最後に混ぜる"
 test("checkRating: 動画は見た秒数・重複・2 回目の条件を見る", () => {
   const base = {
     test: vTest, testItemIds: ["a", "b"], itemId: "a", otherItemId: null, verdict: "keep", watchMs: 5000,
-    isRepeat: false, userRatings: [] as ShortRatingLike[], profile, todayJst: TODAY, todayCount: 0,
+    isRepeat: false, userRatings: [] as ShortRatingLike[], profile, todayJst: TODAY, todayCount: 0, todayPaid: 0,
   };
-  assert.deepEqual(checkRating(base), { ok: true, pairKey: "a", otherItemId: null });
+  assert.deepEqual(checkRating(base), { ok: true, pairKey: "a", otherItemId: null, paid: true });
   assert.equal(checkRating({ ...base, watchMs: 300 }).ok, false);
   assert.equal(checkRating({ ...base, itemId: "zz" }).ok, false);
   assert.equal(checkRating({ ...base, userRatings: [rating({})] }).ok, false);
   assert.equal(checkRating({ ...base, isRepeat: true }).ok, false);
   assert.equal(checkRating({ ...base, isRepeat: true, userRatings: [rating({})] }).ok, true);
-  assert.equal(checkRating({ ...base, todayCount: SHORT_DAILY_CAP }).ok, false);
+  assert.equal(checkRating({ ...base, todayCount: SHORT_DAILY_TOTAL_CAP }).ok, false);
+  const over = checkRating({ ...base, todayCount: SHORT_DAILY_CAP, todayPaid: SHORT_DAILY_CAP });
+  assert.equal(over.ok && over.paid, false);
+  assert.equal(over.ok, true);
+  const outside = checkRating({ ...base, test: { ...vTest, target: { genders: ["male"] } } });
+  assert.deepEqual(outside, { ok: true, pairKey: "a", otherItemId: null, paid: false });
+  assert.equal(checkRating({ ...base, test: { ...vTest, target: { genders: ["male"] } }, isRepeat: true, userRatings: [rating({})] }).ok, false);
   assert.equal(checkRating({ ...base, test: { ...vTest, status: "paused" } }).ok, false);
 });
 
 test("checkRating: サムネは同じテストの別の 1 枚と比べたときだけ", () => {
   const base = {
     test: tTest, testItemIds: ["x", "y"], itemId: "y", otherItemId: "x", verdict: "pick", watchMs: null,
-    isRepeat: false, userRatings: [] as ShortRatingLike[], profile, todayJst: TODAY, todayCount: 0,
+    isRepeat: false, userRatings: [] as ShortRatingLike[], profile, todayJst: TODAY, todayCount: 0, todayPaid: 0,
   };
-  assert.deepEqual(checkRating(base), { ok: true, pairKey: pairKeyOf("x", "y"), otherItemId: "x" });
+  assert.deepEqual(checkRating(base), { ok: true, pairKey: pairKeyOf("x", "y"), otherItemId: "x", paid: true });
   assert.equal(checkRating({ ...base, otherItemId: "y" }).ok, false);
   assert.equal(checkRating({ ...base, otherItemId: "q" }).ok, false);
   assert.equal(
@@ -163,4 +179,26 @@ test("parseTarget と見積もり", () => {
   });
   assert.deepEqual(estimateCost("video", 4, 100, 1), { ratings: 400, yen: 480 });
   assert.deepEqual(estimateCost("thumbnail", 4, 100, 1), { ratings: 200, yen: 240 });
+});
+
+test("aggregate: 条件に合う人と、ポイントなしの人を分ける", () => {
+  const rs = [
+    rating({ line_user_id: "U1", item_id: "a", verdict: "keep" }),
+    rating({ line_user_id: "U2", item_id: "a", verdict: "skip", gender: "male" }),
+  ];
+  const r = aggregate("video", vItems, rs, { genders: ["female"] });
+  assert.equal(r.items.find((x) => x.itemId === "a")?.rate, 1);
+  assert.equal(r.others.find((x) => x.itemId === "a")?.rate, 0);
+  assert.equal(r.othersUsed, 1);
+});
+
+test("countInTarget と countTodayPaid は評価時の属性で条件に合う分だけ数える", () => {
+  const tests = [{ id: "t1", target: { genders: ["female"] } }];
+  const rows = [
+    { test_id: "t1", item_id: "a", other_item_id: null, is_repeat: false, gender: "female", age: 20, prefecture: null },
+    { test_id: "t1", item_id: "a", other_item_id: null, is_repeat: false, gender: "male", age: 20, prefecture: null },
+  ];
+  assert.equal(countInTarget(tests, rows).get("a"), 1);
+  const today = [rating({ created_at: "2026-12-12T01:00:00Z" }), rating({ item_id: "b", pair_key: "b", gender: "male", created_at: "2026-12-12T02:00:00Z" }), rating({ item_id: "c", pair_key: "c", created_at: "2026-12-10T00:00:00Z" })];
+  assert.equal(countTodayPaid(tests, today, "2026-12-11T15:00:00.000Z"), 1);
 });

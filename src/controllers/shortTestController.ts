@@ -3,6 +3,7 @@ import { env } from "../config/env";
 import { HttpError } from "../lib/http";
 import {
   aggregate,
+  countInTarget,
   estimateCost,
   GENDER_LABELS,
   MEDIUM_LABELS,
@@ -130,7 +131,7 @@ export const shortTestController = {
   async adminIndex(_req: Request, res: Response): Promise<void> {
     const tests = await shortTestRepository.list();
     const items = await shortTestRepository.listItems(tests.map((t) => t.id));
-    const counts = await shortTestRepository.countByItem(tests.map((t) => t.id));
+    const counts = countInTarget(tests, await shortTestRepository.listCountRows(tests.map((t) => t.id)));
     const rows = tests.map((t) => {
       const its = items.filter((i) => i.test_id === t.id);
       const got = its.reduce((s, i) => s + (counts.get(i.id) ?? 0), 0);
@@ -167,7 +168,7 @@ export const shortTestController = {
       shortTestRepository.listItems([id]),
       shortTestRepository.listTestRatings(id),
     ]);
-    const result = aggregate(test.kind, items, ratings);
+    const result = aggregate(test.kind, items, ratings, test.target);
     const est = estimateCost(test.kind, items.length, test.goal_per_item, test.reward_points);
     res.render("admin/short-tests/detail", {
       title: `ショート評価: ${test.title}`,

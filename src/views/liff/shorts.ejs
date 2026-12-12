@@ -13,10 +13,11 @@
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body { height: 100%; background: #000; color: #fff; }
       body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; overflow: hidden; }
-      .stage { position: fixed; inset: 0; display: flex; flex-direction: column; }
+      .stage { position: fixed; top: 0; left: 0; right: 0; bottom: 60px; display: flex; flex-direction: column; }
       .bar { display: flex; justify-content: space-between; align-items: center;
         padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px; font-size: 13px; color: rgba(255,255,255,.85); z-index: 3; }
       .pt { background: #fff; color: #111; border-radius: 99px; padding: 2px 10px; font-weight: 700; font-size: 12px; }
+      .pt.free { background: transparent; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.4); font-weight: 600; }
       .prog { height: 3px; margin: 0 14px; background: rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; z-index: 3; }
       .prog i { display: block; height: 100%; width: 0; background: #fff; transition: width .2s linear; }
       .view { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
@@ -24,7 +25,7 @@
       .tap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
       .tap button { background: rgba(255,255,255,.92); color: #111; border: 0; border-radius: 99px;
         min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 800; }
-      .foot { padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 3; }
+      .foot { padding: 10px 16px 14px; z-index: 3; }
       .q { text-align: center; font-weight: 800; font-size: 16px; margin-bottom: 12px; }
       .btns { display: flex; justify-content: center; gap: 28px; }
       .btns button { width: 68px; height: 68px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; }
@@ -50,12 +51,13 @@
   </head>
   <body>
     <div class="stage">
-      <div class="bar"><span>今日 <b id="cnt">0</b> / <span id="cap">30</span></span><span class="pt" id="pt" hidden>+1pt</span></div>
+      <div class="bar"><span>今日のポイント <b id="cnt">0</b> / <span id="cap">30</span></span><span class="pt" id="pt" hidden>+1pt</span></div>
       <div class="prog"><i id="prog"></i></div>
       <div class="view" id="view"><div class="msg">読み込んでいます…</div></div>
       <div class="foot" id="foot" hidden></div>
     </div>
     <div class="toast" id="toast" aria-live="polite"></div>
+    <%- include('../partials/liff-bottom-nav', { active: 'shorts', dark: true }) %>
 
     <div id="initial-data" hidden data-json='<%= JSON.stringify(initialData) %>'></div>
     <script>
@@ -72,6 +74,9 @@
       let idx = 0;
       let minWatchMs = 2000;
       let todayCount = 0;
+      let todayPaid = 0;
+      let dailyCap = 30;
+      let totalCap = 100;
       let started = false;
       let busy = false;
 
@@ -93,7 +98,7 @@
       }
 
       function setCount() {
-        $("cnt").textContent = String(todayCount);
+        $("cnt").textContent = String(Math.min(todayPaid, dailyCap));
       }
 
       function message(html) {
@@ -202,8 +207,10 @@
       function render() {
         const card = cards[idx];
         if (!card) { void load(); return; }
-        $("pt").hidden = !(card.rewardPoints > 0);
-        $("pt").textContent = "+" + card.rewardPoints + "pt";
+        // 条件に合う人向けの動画が先（ポイントあり）。そのあとはポイントなしで判定だけ
+        $("pt").hidden = false;
+        $("pt").classList.toggle("free", !(card.rewardPoints > 0));
+        $("pt").textContent = card.rewardPoints > 0 ? "+" + card.rewardPoints + "pt" : "ポイントなし";
         if (card.type === "video") renderVideo(card); else renderThumb(card);
       }
 
@@ -230,6 +237,7 @@
           const data = await res.json().catch(() => ({}));
           if (res.ok) {
             todayCount = data.todayCount ?? todayCount + 1;
+            todayPaid = data.todayPaid ?? todayPaid;
             setCount();
             if (data.pointsAwarded > 0) toast("+" + data.pointsAwarded + "pt");
           } else if (res.status === 429) {
@@ -253,12 +261,15 @@
           if (!res.ok) throw new Error(data.message || "読み込みに失敗しました。");
           minWatchMs = data.minWatchMs || 2000;
           todayCount = data.todayCount || 0;
-          $("cap").textContent = String(data.dailyCap || 30);
+          todayPaid = data.todayPaid || 0;
+          dailyCap = data.dailyCap || 30;
+          totalCap = data.dailyTotalCap || 100;
+          $("cap").textContent = String(dailyCap);
           setCount();
           cards = data.cards || [];
           idx = 0;
           if (cards.length === 0) {
-            if (todayCount >= (data.dailyCap || 30)) {
+            if (todayCount >= totalCap) {
               message("<b>今日はここまで</b>また明日、新しい動画が届きます");
             } else {
               message('<b>今は判定できる動画がありません</b>また後でのぞいてみてください<br><a href="/liff/projects">案件一覧へ</a>');

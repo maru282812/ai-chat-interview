@@ -2,14 +2,15 @@
   LIFF共通下部ナビゲーション
   使い方（呼び出し側）: include('../partials/liff-bottom-nav', { active: 'projects' })
   注意: EJSコメント内にEJSタグのデリミタを書くとコメントの閉じ解釈が壊れるため書かないこと
-  active: 'projects' | 'answer' | 'interactions' | 'mypage'
+  active: 'projects' | 'answer' | 'shorts' | 'interactions' | 'mypage'
+  dark: true のときは黒い画面（ショート評価）向けの黒いナビ
 
   「保存」は「回答する」に合流した（保存＝あとで回答するつもりのもの）。
   タブは移動先を表し、単発の操作（保存する/外す）は案件カード側の☆が担う。
   バッジは「いま手を動かせる件数」だけを出す。保存や選考待ちは足さないこと
   （数字が対応要否を意味しなくなり、バッジとして読めなくなるため）。
 %>
-<nav class="bottom-nav" id="liff-bottom-nav">
+<nav class="bottom-nav <%= (typeof dark !== 'undefined' && dark) ? 'bottom-nav--dark' : '' %>" id="liff-bottom-nav">
   <a class="bottom-nav__item <%= active === 'projects' ? 'bottom-nav__item--active' : '' %>" href="/liff/projects">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <span>探す</span>
@@ -18,6 +19,10 @@
     <span class="bottom-nav__badge" id="nav-answer-badge" hidden></span>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
     <span>回答する</span>
+  </a>
+  <a class="bottom-nav__item <%= active === 'shorts' ? 'bottom-nav__item--active' : '' %>" href="/liff/shorts">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/></svg>
+    <span>動画</span>
   </a>
   <a class="bottom-nav__item <%= active === 'interactions' ? 'bottom-nav__item--active' : '' %>" href="/liff/interactions">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -51,6 +56,9 @@
   transition: color 0.15s;
 }
 .bottom-nav__item--active { color: #2ca87a; }
+.bottom-nav--dark { background: #000; border-top-color: #222; box-shadow: none; }
+.bottom-nav--dark .bottom-nav__item { color: #777; }
+.bottom-nav--dark .bottom-nav__item--active { color: #fff; }
 .bottom-nav__item svg { stroke: currentColor; }
 /* 「いま回答できる件数」バッジ。対応が要るものだけを数える。 */
 .bottom-nav__item { position: relative; }
