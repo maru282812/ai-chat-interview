@@ -7,7 +7,7 @@
  *
  * デザイン（2026-12-12 作り直し・案 A「クリームに刻印」）:
  *   Hibi の画面（クリームの地・ゴールド・ティール・平らな線）に合わせ、
- *   地はクリーム、ランク色は輪と線の月桂冠と中央の印だけに使う。段位 I〜III は下の点 3 つ。
+ *   地はクリーム、ランク色は輪と線の月桂冠と中央の印だけに使う。段位 I〜III は葉の数（3・4・5 枚）と下の点 3 つ。
  *   以前の「暗い七宝のつやメダル」は画面の中でそこだけゲームの色になっていたのでやめた。
  * 外部リクエストゼロ（CSP 安全）。
  * ============================================================ */
@@ -30,16 +30,17 @@
   function f(n) { return n.toFixed(1); }
   function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
 
-  // 線の月桂冠。左右に 5 枚ずつ、下から上へ小さくなる。
-  function laurel(c, light, sw) {
+  // 線の月桂冠。下から上へ小さくなる。葉の数は段位で増える（I=3・II=4・III=5 枚ずつ）。
+  function laurel(c, light, sw, n) {
+    n = n || 5;
     var out = "", cx = 32, cy = 32, rad = 16.5;
     for (var side = -1; side <= 1; side += 2) {
       var a0 = side < 0 ? 132 : 48, step = side < 0 ? 22 : -22;
       // 茎
-      var s0 = polar(cx, cy, rad, a0), s1 = polar(cx, cy, rad, a0 + step * 4.3);
+      var s0 = polar(cx, cy, rad, a0), s1 = polar(cx, cy, rad, a0 + step * (n - 0.7));
       out += '<path d="M' + f(s0[0]) + " " + f(s0[1]) + " A" + rad + " " + rad + " 0 0 " + (side < 0 ? 1 : 0) + " " + f(s1[0]) + " " + f(s1[1]) +
         '" fill="none" stroke="' + c + '" stroke-width="' + (sw * 0.7) + '" stroke-linecap="round"/>';
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < n; i++) {
         var deg = a0 + step * i, p = polar(cx, cy, rad, deg), sc = 1 - i * 0.09;
         var rot = deg - side * 32;
         out += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="' + f(2.2 * sc) + '" ry="' + f(4.6 * sc) +
@@ -87,7 +88,7 @@
 
   function badgeMedal(code, tier, size) {
     var r = RANK_COLORS[code] || RANK_COLORS.bronze;
-    return svg(size, disc(r.base, 3) + laurel(r.base, r.light, 1.2) + emblem(code, r.base, r.light) + tierDots(r.base, tier));
+    return svg(size, disc(r.base, 3) + laurel(r.base, r.light, 1.2, tier + 2) + emblem(code, r.base, r.light) + tierDots(r.base, tier));
   }
 
   // マスター：二重の輪＋王冠
@@ -97,7 +98,7 @@
       '" stroke="' + r.base + '" stroke-width="2" stroke-linejoin="round"/>' +
       '<path d="M24.5 40 H39.5" stroke="' + r.base + '" stroke-width="2" stroke-linecap="round"/>';
     return svg(size, disc(r.base, 3) + '<circle cx="32" cy="32" r="31" fill="none" stroke="' + r.base + '" stroke-width="1"/>' +
-      laurel(r.base, r.light, 1.2) + crown + tierDots(r.base, tier));
+      laurel(r.base, r.light, 1.2, tier + 2) + crown + tierDots(r.base, tier));
   }
 
   // グランドマスター：ゴールドの二重輪＋順位
