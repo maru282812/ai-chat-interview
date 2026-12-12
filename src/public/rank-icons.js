@@ -1,7 +1,7 @@
 /* ============================================================
  * rank-icons.js — ランクアイコンのインライン SVG ビルダー（LIFF 共有）
  *
- * window.RankIcons.badge(rankCode, tier, size)  … ブロンズ〜マスターのメダル
+ * window.RankIcons.badge(rankCode, tier, size)  … ブロンズ〜マスターのメダル（画像。下の IMG_VER を参照）
  * window.RankIcons.grandmaster(pos, size)        … グランドマスター #pos のメダル
  * window.RankIcons.colors                        … ランク色（base / light / dark）
  *
@@ -113,15 +113,38 @@
 
   function normTier(t) { return (t === 1 || t === 2 || t === 3) ? t : 1; }
 
+  // 2026-12-12: ランクの絵は画像（src/public/ranks/<rank>_<tier>.webp）。
+  // fal（flux-pro v1.1）で描いた 7 枚に、段位の印（I=札の宝石 1 / II=ランク色の輪 / III=輪＋光）を重ねたもの。
+  // 出どころ: resto-sns の非公開ブランチ claude/project-thread-b6s38n の rank-candidates/v2/（gen.mjs・tiers.mjs）。
+  var IMG_VER = "2";
+  var RANK_NAMES = { bronze: "ブロンズ", silver: "シルバー", gold: "ゴールド", platinum: "プラチナ", emerald: "エメラルド", diamond: "ダイヤモンド", master: "マスター" };
+  function img(code, tier, size, extra) {
+    var c = RANK_COLORS[code] ? code : "bronze";
+    return '<span class="rk-badge" style="display:inline-block;position:relative;line-height:0;width:' + size + "px;height:" + size + 'px">' +
+      '<img src="/public/ranks/' + c + "_" + tier + ".webp?v=" + IMG_VER + '" width="' + size + '" height="' + size +
+      '" alt="' + RANK_NAMES[c] + " " + ["I", "II", "III"][tier - 1] + '" decoding="async" draggable="false" style="width:' + size + "px;height:" + size + 'px;display:block">' +
+      (extra || "") + "</span>";
+  }
+
   window.RankIcons = {
     colors: RANK_COLORS,
     badge: function (rankCode, tier, size) {
+      return img(rankCode, normTier(tier), size || 64);
+    },
+    // 線で描いた版（旧）。画像が読めない環境の予備として残す。
+    vector: function (rankCode, tier, size) {
       tier = normTier(tier);
       size = size || 64;
       return rankCode === "master" ? badgeMaster(tier, size) : badgeMedal(rankCode, tier, size);
     },
-    // 旧 API（枠なし月桂冠）。今は同じメダルを返す。
     wreath: function (rankCode, tier, size) { return this.badge(rankCode, tier, size); },
-    grandmaster: function (pos, size) { return badgeGrandmaster(pos, size || 64); }
+    // グランドマスター: マスター III の絵に順位を重ねる
+    grandmaster: function (pos, size) {
+      size = size || 64;
+      var n = String(pos == null ? "" : pos).replace(/[^0-9]/g, "");
+      var tag = n ? '<span style="position:absolute;left:50%;top:6%;transform:translateX(-50%);background:#0E6B5A;color:#fff;border-radius:999px;padding:0 .5em;font:800 ' +
+        Math.max(9, Math.round(size * 0.16)) + 'px/1.5 system-ui,sans-serif">#' + n + "</span>" : "";
+      return img("master", 3, size, tag);
+    }
   };
 })();
