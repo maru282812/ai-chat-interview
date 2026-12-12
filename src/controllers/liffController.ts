@@ -44,7 +44,7 @@ import { cycleService } from "../services/cycleService";
 import { aiService } from "../services/aiService";
 import { analysisService } from "../services/analysisService";
 import { liffAuthService } from "../services/liffAuthService";
-import { liffService, getSurveyLiffConfig, buildMemberJoinLiffUrl } from "../services/liffService";
+import { liffService, getSurveyLiffConfig, getSurveyLiffId, buildMemberJoinLiffUrl } from "../services/liffService";
 import { personalityService } from "../services/personalityService";
 import { postService } from "../services/postService";
 import { respondentService } from "../services/respondentService";
@@ -653,7 +653,7 @@ export const liffController = {
       decodedNext,
       assignmentId,
       sessionId,
-      liffIdEnv: "LINE_LIFF_ID_SURVEY",
+      liffIdEnv: "LINE_LIFF_ID_MYPAGE",
       liffIdSet: Boolean(liffConfig.liffId),
     });
 
@@ -661,7 +661,7 @@ export const liffController = {
       title: "プロフィール確認",
       initialData: {
         liffId: liffConfig.liffId,
-        liffIdEnv: "LINE_LIFF_ID_SURVEY",
+        liffIdEnv: "LINE_LIFF_ID_MYPAGE",
         next: decodedNext,
         sessionId,
         profileUrl: "/liff/profile-check-data",
@@ -2376,7 +2376,7 @@ export const liffController = {
   // ============================================================
 
   async dailySurveyPage(req: Request, res: Response): Promise<void> {
-    const liffId = env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "";
+    const liffId = getSurveyLiffId() ?? "";
     const surveyId = stringValue(req.query.survey_id).trim();
     res.render("liff/daily-survey", {
       title: "デイリーアンケート",
@@ -2791,7 +2791,7 @@ export const liffController = {
    * resolve API を叩いて専用アンケートの assignment を確保し、survey へ遷移する。
    */
   async storeEntryPage(req: Request, res: Response): Promise<void> {
-    const liffId = env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "";
+    const liffId = getSurveyLiffId() ?? "";
 
     // entry_code は query / liff.state(LIFF SDK のエンコード済みクエリ) の双方から拾う
     let liffStateEntryCode: string | undefined;
@@ -2881,7 +2881,7 @@ export const liffController = {
    * デモは「QRさえ読めば回答できる」ことを優先し、ステータス・公開区分・一覧に出すは見ない。
    */
   async demoEntryPage(req: Request, res: Response): Promise<void> {
-    const liffId = env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? "";
+    const liffId = getSurveyLiffId() ?? "";
     // ?code=<entry_code>（新形式）を優先し、無ければ旧形式の ?project_id=<UUID>。
     const liffState = parseLiffStateQuery(req.query["liff.state"]);
     const projectId =

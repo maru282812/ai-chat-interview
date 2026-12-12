@@ -107,8 +107,9 @@ function getLiffId(entry: LiffEntrypoint | null): string | null {
   if (entryKey === "personality" && env.LINE_LIFF_ID_PERSONALITY) {
     return env.LINE_LIFF_ID_PERSONALITY;
   }
-  if (entryKey === "survey" && env.LINE_LIFF_ID_SURVEY) {
-    return env.LINE_LIFF_ID_SURVEY;
+  if (entryKey === "survey" && (env.LINE_LIFF_ID_MYPAGE || env.LINE_LIFF_ID_SURVEY)) {
+    // 回答も Hibi の 1 本の LIFF（マイページ用・endpoint は /liff）に寄せる（2026-12-12）
+    return env.LINE_LIFF_ID_MYPAGE ?? env.LINE_LIFF_ID_SURVEY ?? null;
   }
   if (entryKey === "mypage" && env.LINE_LIFF_ID_MYPAGE) {
     return env.LINE_LIFF_ID_MYPAGE;
@@ -139,7 +140,10 @@ function getLiffId(entry: LiffEntrypoint | null): string | null {
  * 未設定でも動作はするが、LIFF 認証（ID token 取得）ができないため本人確認不可になる。
  */
 export function getSurveyLiffId(): string | null {
-  return env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? null;
+  // 2026-12-12: 回答用とマイページ用の 2 つの LIFF アプリを行き来すると LINE が "Invalid LIFF ID" で断るため、
+  // 新しく作るリンク・画面はマイページ用（endpoint は {APP_BASE_URL}/liff）に揃える。回答用の ID は
+  // 配布済みの QR・通知のために残す（liff-auth.ejs が開いたアプリの ID に合わせて開き直す）。
+  return env.LINE_LIFF_ID_MYPAGE ?? env.LINE_LIFF_ID_SURVEY ?? env.LINE_LIFF_ID ?? null;
 }
 
 export function getMypageLiffId(): string | null {
@@ -263,13 +267,13 @@ export function buildDailySurveyLiffUrl(surveyId: string): string {
 
 /**
  * マイページのURL。
- * mypage LIFF は endpoint が /liff/mypage を直接指すため、パスは付けない
- * （survey LIFF と違い liff.line.me/{id} 素で開けばマイページに着地する）。
+ * mypage LIFF の endpoint は {APP_BASE_URL}/liff（素で開くと探す一覧へ 302）なので、/mypage を付ける。
+ * 2026-12-12 本番で確認（liff.line.me/{MYPAGE} → /liff/projects）。
  */
 export function buildMypageLiffUrl(): string {
   const liffId = getMypageLiffId();
   if (liffId) {
-    return `https://liff.line.me/${liffId}`;
+    return `https://liff.line.me/${liffId}/mypage`;
   }
   return buildAbsoluteUrl("/liff/mypage");
 }
