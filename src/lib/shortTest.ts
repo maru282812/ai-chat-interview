@@ -27,6 +27,8 @@ export interface ShortTestLike {
   target: ShortTarget | null;
   goal_per_item: number;
   reward_points: number;
+  /** お店（ミセトモ）のテスト。あるときは「そのお店の常連（short_shop_members）」が見てほしい人。 */
+  shop_id?: string | null;
 }
 
 export interface ShortItemLike {
@@ -48,6 +50,8 @@ export interface ShortRatingLike {
   gender: string | null;
   age: number | null;
   prefecture: string | null;
+  /** 評価したとき、その人がテストのお店の常連だったか（お店のテストの集計の切り口） */
+  via_shop?: boolean;
   created_at: string;
 }
 
@@ -117,16 +121,37 @@ export function matchesSnapshot(
   return true;
 }
 
+/** この人がこのテストの「見てほしい人」か。お店のテストはそのお店の常連だけ、ほかは属性の条件。 */
+export function userInTarget(
+  test: Pick<ShortTestLike, "target" | "shop_id">,
+  profile: ShortProfile,
+  todayJst: string,
+  shopIds: ReadonlySet<string> = new Set()
+): boolean {
+  if (test.shop_id) return shopIds.has(test.shop_id);
+  return matchesTarget(test.target, profile, todayJst);
+}
+
+/** 評価 1 件が「見てほしい人」のものか。お店のテストは常連の評価（via_shop）、ほかは焼き付けた属性。 */
+export function rowInTarget(
+  test: Pick<ShortTestLike, "target" | "shop_id"> | undefined,
+  row: { gender: string | null; age: number | null; prefecture: string | null; via_shop?: boolean }
+): boolean {
+  if (!test) return false;
+  if (test.shop_id) return row.via_shop === true;
+  return matchesSnapshot(test.target, row);
+}
+
 /** 候補ごとの「条件に合う人の」評価の数（2 回目は数えない）。目標に届いたかの判定に使う。 */
 export function countInTarget(
-  tests: Array<Pick<ShortTestLike, "id" | "target">>,
-  rows: Array<{ test_id: string; item_id: string; other_item_id: string | null; is_repeat: boolean; gender: string | null; age: number | null; prefecture: string | null }>
+  tests: Array<Pick<ShortTestLike, "id" | "target" | "shop_id">>,
+  rows: Array<{ test_id: string; item_id: string; other_item_id: string | null; is_repeat: boolean; gender: string | null; age: number | null; prefecture: string | null; via_shop?: boolean }>
 ): Map<string, number> {
-  const targetById = new Map(tests.map((t) => [t.id, t.target]));
+  const testById = new Map(tests.map((t) => [t.id, t]));
   const counts = new Map<string, number>();
   for (const r of rows) {
     if (r.is_repeat) continue;
-    if (!matchesSnapshot(targetById.get(r.test_id) ?? null, r)) continue;
+    if (!rowInTarget(testById.get(r.test_id), r)) continue;
     counts.set(r.item_id, (counts.get(r.item_id) ?? 0) + 1);
     if (r.other_item_id) counts.set(r.other_item_id, (counts.get(r.other_item_id) ?? 0) + 1);
   }
@@ -135,14 +160,12 @@ export function countInTarget(
 
 /** 今日のポイント付きの評価の数（今日の評価のうち、そのテストの条件に合っていたもの）。 */
 export function countTodayPaid(
-  tests: Array<Pick<ShortTestLike, "id" | "target">>,
+  tests: Array<Pick<ShortTestLike, "id" | "target" | "shop_id">>,
   userRatings: ShortRatingLike[],
   sinceIso: string
 ): number {
-  const targetById = new Map(tests.map((t) => [t.id, t.target]));
-  return userRatings.filter(
-    (r) => r.created_at >= sinceIso && targetById.has(r.test_id) && matchesSnapshot(targetById.get(r.test_id) ?? null, r)
-  ).length;
+  const testById = new Map(tests.map((t) => [t.id, t]));
+  return userRatings.filter((r) => r.created_at >= sinceIso && rowInTarget(testById.get(r.test_id), r)).length;
 }
 
 /** サムネの 2 枚の組み合わせを、並び順によらず 1 つに決める鍵。 */
@@ -186,8 +209,11 @@ export function buildFeed(input: {
   todayCount: number;
   todayPaid: number;
   rng: Rng;
+  /** この人が常連になっているお店（short_shops.id） */
+  shopIds?: ReadonlySet<string>;
 }): ShortCard[] {
   const { tests, items, userRatings, itemCounts, profile, todayJst, todayPaid, rng } = input;
+  const shopIds = input.shopIds ?? new Set<string>();
   const room = SHORT_BATCH;
   let paidRoom = Math.max(0, SHORT_DAILY_CAP - todayPaid);
 
@@ -198,18 +224,20 @@ export function buildFeed(input: {
     itemsByTest.set(it.test_id, list);
   }
 
+  const fromShop: ShortCard[] = [];
   const targeted: ShortCard[] = [];
   const open: ShortCard[] = [];
   const repeats: ShortCard[] = [];
 
   for (const test of tests) {
     if (test.status !== "active") continue;
-    const inTarget = matchesTarget(test.target, profile, todayJst);
+    const inTarget = userInTarget(test, profile, todayJst, shopIds);
     const list = (itemsByTest.get(test.id) ?? []).slice().sort((a, b) => a.sort_order - b.sort_order);
     const mine = userRatings.filter((r) => r.test_id === test.id);
     const doneKeys = new Set(mine.filter((r) => !r.is_repeat).map((r) => r.pair_key));
     const under = (id: string) => (itemCounts.get(id) ?? 0) < test.goal_per_item;
-    const bucket = inTarget ? targeted : open;
+    // 常連になっているお店のテストを一番先に（お店の「どっちがいい？」から来た人がすぐ答えられる）
+    const bucket = inTarget ? (test.shop_id ? fromShop : targeted) : open;
 
     if (test.kind === "video") {
       for (const it of list) {
@@ -242,7 +270,7 @@ export function buildFeed(input: {
 
   // 条件に合う分（ポイント付き）を先に。今日のポイントの残りを超えた分はポイントなしにする。
   const out: ShortCard[] = [];
-  for (const c of shuffle(targeted, rng)) {
+  for (const c of [...shuffle(fromShop, rng), ...shuffle(targeted, rng)]) {
     if (out.length >= room) break;
     if (paidRoom > 0) { out.push(c); paidRoom -= 1; } else { out.push({ ...c, paid: false }); }
   }
@@ -259,7 +287,7 @@ export function buildFeed(input: {
 }
 
 export type RateCheck =
-  | { ok: true; pairKey: string; otherItemId: string | null; paid: boolean }
+  | { ok: true; pairKey: string; otherItemId: string | null; paid: boolean; viaShop: boolean }
   | { ok: false; status: number; message: string };
 
 /**
@@ -280,12 +308,14 @@ export function checkRating(input: {
   todayJst: string;
   todayCount: number;
   todayPaid: number;
+  shopIds?: ReadonlySet<string>;
 }): RateCheck {
   const { test, testItemIds, itemId, otherItemId, verdict, watchMs, isRepeat, userRatings, profile, todayJst, todayPaid } = input;
   if (!test || test.status !== "active") return { ok: false, status: 404, message: "このテストは終わりました。" };
   if (!testItemIds.includes(itemId)) return { ok: false, status: 404, message: "見つかりません。" };
-  const inTarget = matchesTarget(test.target, profile, todayJst);
+  const inTarget = userInTarget(test, profile, todayJst, input.shopIds);
   const paid = inTarget && todayPaid < SHORT_DAILY_CAP;
+  const viaShop = Boolean(test.shop_id) && inTarget;
 
   const mine = userRatings.filter((r) => r.test_id === test.id);
 
@@ -301,7 +331,7 @@ export function checkRating(input: {
     } else if (original) {
       return { ok: false, status: 409, message: "評価済みです。" };
     }
-    return { ok: true, pairKey: itemId, otherItemId: null, paid };
+    return { ok: true, pairKey: itemId, otherItemId: null, paid, viaShop };
   }
 
   if (verdict !== "pick") return { ok: false, status: 400, message: "評価が不正です。" };
@@ -311,7 +341,7 @@ export function checkRating(input: {
   }
   const key = pairKeyOf(itemId, otherItemId);
   if (mine.some((r) => !r.is_repeat && r.pair_key === key)) return { ok: false, status: 409, message: "評価済みです。" };
-  return { ok: true, pairKey: key, otherItemId, paid };
+  return { ok: true, pairKey: key, otherItemId, paid, viaShop };
 }
 
 /** この評価は「見る秒数が短すぎる」か（動画のみ）。3 秒未満、かつ動画の半分未満。 */
@@ -427,7 +457,13 @@ function summarize(kind: ShortTestKind, items: ShortItemLike[], used: ShortRatin
  * 結果の集計。2 回目の評価そのものは数えない（ぶれの判定だけに使う）。
  * 見てほしい人（評価時の属性が条件に合う人）と、それ以外（ポイントなしで判定した人）を分ける。
  */
-export function aggregate(kind: ShortTestKind, items: ShortItemLike[], ratings: ShortRatingLike[], target: ShortTarget | null = null): ShortResult {
+export function aggregate(
+  kind: ShortTestKind,
+  items: ShortItemLike[],
+  ratings: ShortRatingLike[],
+  target: ShortTarget | null = null,
+  shopId: string | null = null
+): ShortResult {
   const bad = inconsistentUsers(ratings);
   const durations = new Map(items.map((i) => [i.id, i.duration_sec]));
   const originals = ratings.filter((r) => !r.is_repeat);
@@ -438,7 +474,7 @@ export function aggregate(kind: ShortTestKind, items: ShortItemLike[], ratings: 
   for (const r of originals) {
     if (bad.has(r.line_user_id)) { droppedInc += 1; continue; }
     if (kind === "video" && isLowAttention(r.watch_ms, durations.get(r.item_id) ?? null)) { droppedLow += 1; continue; }
-    if (matchesSnapshot(target, r)) used.push(r); else others.push(r);
+    if (rowInTarget({ target, shop_id: shopId }, r)) used.push(r); else others.push(r);
   }
   return {
     items: summarize(kind, items, used),
@@ -490,7 +526,7 @@ export const SHORT_MIN_OPEN = 2;
  * - promote: 控え（queued）を古い順に、目標に届いていない出しているテストが SHORT_MIN_OPEN 本になるまで
  */
 export function planRefill(
-  tests: Array<Pick<ShortTestLike, "id" | "status" | "goal_per_item"> & { created_at: string }>,
+  tests: Array<Pick<ShortTestLike, "id" | "status" | "goal_per_item" | "shop_id"> & { created_at: string }>,
   items: Array<Pick<ShortItemLike, "id" | "test_id">>,
   itemCounts: Map<string, number>
 ): { close: string[]; promote: string[] } {
@@ -502,7 +538,8 @@ export function planRefill(
     if (t.status !== "active") continue;
     const ids = itemsByTest.get(t.id) ?? [];
     const done = ids.length > 0 && ids.every((id) => (itemCounts.get(id) ?? 0) >= t.goal_per_item);
-    if (done) close.push(t.id); else open += 1;
+    // お店のテストはそのお店の常連向けなので、補充の「出している本数」には数えない
+    if (done) close.push(t.id); else if (!t.shop_id) open += 1;
   }
   const queued = tests
     .filter((t) => t.status === "queued" && (itemsByTest.get(t.id)?.length ?? 0) > 0)

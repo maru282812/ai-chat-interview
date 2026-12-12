@@ -178,6 +178,12 @@ export function createApp() {
   app.use("/api/cron", cronRoutes);
   // ショート評価の補充（動画づくりなどが控えの候補を入れる）。鍵は SHORT_INTAKE_TOKEN。docs/spec-short-tests.md
   app.post("/api/short-tests/intake", asyncHandler(shortTestController.intake));
+  // ミセトモのお店が常連に聞く（第 2 段）。鍵は同じ SHORT_INTAKE_TOKEN。docs/spec-short-tests.md「お店（第 2 段）」
+  app.post("/api/short-shops/upsert", asyncHandler(shortTestController.shopUpsert));
+  app.post("/api/short-shops/upload-url", asyncHandler(shortTestController.shopUploadUrl));
+  app.post("/api/short-shops/tests", asyncHandler(shortTestController.shopCreateTest));
+  app.post("/api/short-shops/summary", asyncHandler(shortTestController.shopSummary));
+  app.post("/api/short-shops/tests/close", asyncHandler(shortTestController.shopCloseTest));
   app.use("/api/mental", mentalProxyRoutes);
   // 調査票プレビュー（読み取り専用・HTML を返す）。
   // **partnerRoutes より先に置く**。partnerRoutes はルータ全体に JSON 前提の
