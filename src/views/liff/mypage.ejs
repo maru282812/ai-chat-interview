@@ -18,7 +18,7 @@
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
-        background: #f0f4f3;
+        background: #FBF5E2;
         min-height: 100vh;
       }
       .container { max-width: 480px; margin: 0 auto; padding: 16px; }
@@ -42,18 +42,18 @@
       .avatar {
         width: 56px; height: 56px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #2ca87a, #1a7a5a);
+        background: linear-gradient(150deg, #0E6B5A, #17977f);
         display: flex; align-items: center; justify-content: center;
         color: #fff; font-size: 22px; font-weight: 700;
         flex-shrink: 0;
       }
-      .profile-name { font-size: 18px; font-weight: 700; color: #1a2f2a; }
+      .profile-name { font-size: 18px; font-weight: 700; color: #222; }
       .rank-badge {
         display: inline-block;
         font-size: 12px; font-weight: 600;
         padding: 3px 10px;
         border-radius: 20px;
-        background: #e8f5ef; color: #1a7a5a;
+        background: #E9F3F0; color: #0E6B5A;
         margin-top: 4px;
       }
       .rank-badge.silver { background: #f0f0f5; color: #556080; }
@@ -61,7 +61,7 @@
       .rank-badge.platinum { background: #f0eef8; color: #5a3a9a; }
       /* SVG ランクアイコン＋段位ラベル（rank-icons.js） */
       .rank-line { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-      .rank-line .rank-name { font-size: 13px; font-weight: 800; color: #14493a; }
+      .rank-line .rank-name { font-size: 13px; font-weight: 800; color: #A97814; }
 
       .stats-row {
         display: grid;
@@ -70,42 +70,42 @@
         margin-bottom: 12px;
       }
       .stat-box {
-        background: #f8faf9;
+        background: #FBF5E2;
         border-radius: 12px;
         padding: 14px 16px;
         text-align: center;
       }
-      .stat-value { font-size: 24px; font-weight: 700; color: #1a2f2a; }
-      .stat-unit  { font-size: 12px; color: #2ca87a; font-weight: 600; }
-      .stat-label { font-size: 11px; color: #60726f; margin-top: 2px; }
+      .stat-value { font-size: 24px; font-weight: 700; color: #222; }
+      .stat-unit  { font-size: 12px; color: #0E6B5A; font-weight: 600; }
+      .stat-label { font-size: 11px; color: #777; margin-top: 2px; }
 
       /* 回答の安定度（誠実度）。粒度は5段階まで落としてある＝判定式は見せない。 */
       .honesty-head { display: flex; align-items: center; justify-content: space-between; }
-      .honesty-title { font-size: 12px; font-weight: 700; color: #1a2f2a; }
-      .honesty-stars { font-size: 14px; color: #2ca87a; letter-spacing: 1px; }
-      .honesty-stars .off { color: #d6e5df; }
-      .honesty-note { font-size: 11px; color: #60726f; margin-top: 5px; line-height: 1.5; }
+      .honesty-title { font-size: 12px; font-weight: 700; color: #222; }
+      .honesty-stars { font-size: 14px; color: #0E6B5A; letter-spacing: 1px; }
+      .honesty-stars .off { color: #F0E6C8; }
+      .honesty-note { font-size: 11px; color: #777; margin-top: 5px; line-height: 1.5; }
 
       .progress-section { margin-bottom: 4px; }
       .progress-label {
         display: flex; justify-content: space-between;
-        font-size: 12px; color: #60726f; margin-bottom: 6px;
+        font-size: 12px; color: #777; margin-bottom: 6px;
       }
-      .progress-bar-wrap { background: #e0ede9; border-radius: 6px; height: 8px; }
-      .progress-bar { background: #2ca87a; height: 100%; border-radius: 6px; transition: width 0.4s; }
+      .progress-bar-wrap { background: #FAF0D2; border-radius: 6px; height: 8px; }
+      .progress-bar { background: #0E6B5A; height: 100%; border-radius: 6px; transition: width 0.4s; }
 
-      .section-title { font-size: 13px; font-weight: 600; color: #60726f; margin-bottom: 10px; }
+      .section-title { font-size: 13px; font-weight: 600; color: #777; margin-bottom: 10px; }
 
       .tx-list { list-style: none; }
       .tx-item {
         display: flex; justify-content: space-between; align-items: center;
         padding: 10px 0;
-        border-bottom: 1px solid #f0f4f3;
+        border-bottom: 1px solid #FBF5E2;
         font-size: 13px;
       }
       .tx-item:last-child { border-bottom: none; }
       .tx-reason { color: #333; flex: 1; }
-      .tx-points { font-weight: 700; color: #2ca87a; white-space: nowrap; padding-left: 8px; }
+      .tx-points { font-weight: 700; color: #0E6B5A; white-space: nowrap; padding-left: 8px; }
       .tx-date   { font-size: 11px; color: #999; white-space: nowrap; padding-left: 8px; }
 
       .btn {
@@ -122,10 +122,10 @@
         transition: opacity 0.15s;
       }
       .btn:active { opacity: 0.8; }
-      .btn-primary { background: #2ca87a; color: #fff; }
+      .btn-primary { background: #0E6B5A; color: #fff; }
       .btn-secondary {
-        background: #f0f4f3; color: #333;
-        border: 1px solid #d8e3e0;
+        background: #FBF5E2; color: #333;
+        border: 1px solid #F0E6C8;
       }
       .btn-sm {
         padding: 10px 14px;
@@ -145,13 +145,13 @@
       }
       .form-control {
         width: 100%; padding: 11px 14px;
-        border: 1px solid #d8e3e0; border-radius: 10px;
+        border: 1px solid #F0E6C8; border-radius: 10px;
         font-size: 15px; color: #222;
         background: #fff;
         appearance: none;
       }
       .form-control:focus {
-        outline: none; border-color: #2ca87a;
+        outline: none; border-color: #0E6B5A;
         box-shadow: 0 0 0 3px rgba(44,168,122,.15);
       }
       .radio-group, .checkbox-group {
@@ -160,34 +160,34 @@
       .radio-group label, .checkbox-group label {
         display: flex; align-items: center; gap: 6px;
         padding: 8px 12px;
-        border: 1px solid #d8e3e0; border-radius: 8px;
+        border: 1px solid #F0E6C8; border-radius: 8px;
         font-size: 14px; font-weight: 400; color: #333;
         cursor: pointer;
       }
-      .radio-group input, .checkbox-group input { accent-color: #2ca87a; }
+      .radio-group input, .checkbox-group input { accent-color: #0E6B5A; }
 
       .setup-header {
         text-align: center; padding: 20px 0 8px;
       }
       .setup-header .icon { font-size: 40px; margin-bottom: 8px; }
-      .setup-header h2 { font-size: 18px; color: #1a2f2a; margin-bottom: 6px; }
-      .setup-header p { font-size: 13px; color: #60726f; line-height: 1.6; }
+      .setup-header h2 { font-size: 18px; color: #222; margin-bottom: 6px; }
+      .setup-header p { font-size: 13px; color: #777; line-height: 1.6; }
 
-      .status-msg { text-align: center; font-size: 13px; color: #60726f; padding: 8px 0; min-height: 20px; }
+      .status-msg { text-align: center; font-size: 13px; color: #777; padding: 8px 0; min-height: 20px; }
       .status-msg.error { color: #c0392b; }
-      .status-msg.success { color: #2ca87a; font-weight: 600; }
+      .status-msg.success { color: #0E6B5A; font-weight: 600; }
 
       /* ---- ローディング ---- */
       #loading-view {
         display: flex; flex-direction: column;
         align-items: center; justify-content: center;
         padding: 60px 20px;
-        color: #60726f; font-size: 14px; gap: 12px;
+        color: #777; font-size: 14px; gap: 12px;
       }
       .spinner {
         width: 32px; height: 32px;
-        border: 3px solid #e0ede9;
-        border-top-color: #2ca87a;
+        border: 3px solid #FAF0D2;
+        border-top-color: #0E6B5A;
         border-radius: 50%;
         animation: spin 0.7s linear infinite;
       }
@@ -198,16 +198,16 @@
         background: #fff; border-radius: 16px; padding: 18px 20px;
         margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07);
       }
-      .monthly-title { font-size: 13px; font-weight: 600; color: #60726f; margin-bottom: 12px; }
+      .monthly-title { font-size: 13px; font-weight: 600; color: #777; margin-bottom: 12px; }
       .monthly-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .monthly-item { background: #f8faf9; border-radius: 10px; padding: 12px; text-align: center; }
-      .monthly-value { font-size: 22px; font-weight: 700; color: #1a2f2a; }
-      .monthly-unit  { font-size: 12px; color: #2ca87a; margin-left: 2px; }
-      .monthly-label { font-size: 11px; color: #60726f; margin-top: 3px; }
+      .monthly-item { background: #FBF5E2; border-radius: 10px; padding: 12px; text-align: center; }
+      .monthly-value { font-size: 22px; font-weight: 700; color: #222; }
+      .monthly-unit  { font-size: 12px; color: #0E6B5A; margin-left: 2px; }
+      .monthly-label { font-size: 11px; color: #777; margin-top: 3px; }
 
       /* ---- ポイント交換 ---- */
       .balance-card {
-        background: linear-gradient(135deg, #1a7a5a, #2ca87a);
+        background: linear-gradient(135deg, #0E6B5A, #0E6B5A);
         border-radius: 16px;
         padding: 22px 20px 18px;
         margin-bottom: 12px;
@@ -236,7 +236,7 @@
       }
 
       .btn-exchange {
-        background: #fff; color: #1a7a5a; font-weight: 700; font-size: 16px;
+        background: #fff; color: #0E6B5A; font-weight: 700; font-size: 16px;
         border: none; border-radius: 12px; padding: 15px; width: 100%; cursor: pointer;
         box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: opacity .15s;
       }
@@ -261,23 +261,23 @@
       .badge-canceled  { background: #e9ecef; color: #495057; }
 
       .gift-url-box {
-        background: #f0faf6; border: 1.5px solid #2ca87a; border-radius: 10px;
+        background: #E9F3F0; border: 1.5px solid #0E6B5A; border-radius: 10px;
         padding: 12px 14px; margin-top: 8px;
       }
       .gift-url-box a {
-        color: #1a7a5a; font-weight: 700; font-size: 14px; word-break: break-all;
+        color: #0E6B5A; font-weight: 700; font-size: 14px; word-break: break-all;
       }
-      .gift-url-label { font-size: 11px; color: #60726f; margin-bottom: 4px; }
+      .gift-url-label { font-size: 11px; color: #777; margin-bottom: 4px; }
 
       .tab-bar {
-        display: flex; border-bottom: 2px solid #e0ede9; margin-bottom: 14px;
+        display: flex; border-bottom: 2px solid #FAF0D2; margin-bottom: 14px;
       }
       .tab-btn {
         flex: 1; padding: 10px; font-size: 13px; font-weight: 600;
-        border: none; background: none; color: #60726f; cursor: pointer;
+        border: none; background: none; color: #777; cursor: pointer;
         border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color .15s;
       }
-      .tab-btn.active { color: #1a7a5a; border-bottom-color: #2ca87a; }
+      .tab-btn.active { color: #0E6B5A; border-bottom-color: #0E6B5A; }
 
       .confirm-overlay {
         position: fixed; inset: 0; background: rgba(0,0,0,.5);
@@ -287,8 +287,8 @@
         background: #fff; border-radius: 20px 20px 0 0;
         padding: 24px 20px 32px; width: 100%; max-width: 480px; margin: 0 auto;
       }
-      .confirm-title { font-size: 17px; font-weight: 700; color: #1a2f2a; margin-bottom: 6px; }
-      .confirm-body  { font-size: 14px; color: #60726f; line-height: 1.7; margin-bottom: 20px; }
+      .confirm-title { font-size: 17px; font-weight: 700; color: #222; margin-bottom: 6px; }
+      .confirm-body  { font-size: 14px; color: #777; line-height: 1.7; margin-bottom: 20px; }
       .confirm-btns  { display: flex; gap: 10px; }
     </style>
   </head>
@@ -418,8 +418,8 @@
         const badgeHtml = badges.length === 0
           ? `<p style="font-size:12px;color:#999;text-align:center;padding:8px 0">まだバッジがありません</p>`
           : badges.slice(0, 6).map(b => `
-              <div style="text-align:center;font-size:11px;color:#60726f;flex:1;min-width:60px;max-width:80px;">
-                <div style="font-size:28px;margin-bottom:2px;">${esc(b.badge_icon || "🏅")}</div>
+              <div style="text-align:center;font-size:11px;color:#777;flex:1;min-width:60px;max-width:80px;">
+                <div style="margin-bottom:4px;line-height:0;color:#C9911F"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
                 <div style="word-break:break-all;line-height:1.3">${esc(b.badge_name || b.badge_code)}</div>
               </div>`).join("");
 
@@ -470,7 +470,7 @@
             <div class="monthly-title">今月の応募状況</div>
             <div class="monthly-grid" id="monthly-grid"></div>
             <div style="text-align:right;margin-top:10px">
-              <a href="${interactionsUrl || '/liff/interactions'}" style="font-size:12px;color:#2ca87a;font-weight:600;text-decoration:none">やりとりを見る →</a>
+              <a href="${interactionsUrl || '/liff/interactions'}" style="font-size:12px;color:#0E6B5A;font-weight:600;text-decoration:none">やりとりを見る →</a>
             </div>
           </div>
 
@@ -479,7 +479,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start">
               ${badgeHtml}
             </div>
-            ${badges.length > 6 ? `<p style="font-size:12px;color:#2ca87a;text-align:center;margin-top:10px">他 ${badges.length - 6} 個</p>` : ""}
+            ${badges.length > 6 ? `<p style="font-size:12px;color:#0E6B5A;text-align:center;margin-top:10px">他 ${badges.length - 6} 個</p>` : ""}
           </div>
 
           <div class="card">
@@ -526,7 +526,7 @@
           </div>
           <div class="card">
             <div class="section-title" style="margin-bottom:4px">必須項目</div>
-            <p style="font-size:12px;color:#60726f;margin-bottom:14px">以下の項目は全て入力が必要です。</p>
+            <p style="font-size:12px;color:#777;margin-bottom:14px">以下の項目は全て入力が必要です。</p>
             <form id="setup-form" class="form-stack">
               <div class="form-group">
                 <label>呼び名<span class="required">必須</span></label>
@@ -566,11 +566,11 @@
                 </select>
               </div>
 
-              <div class="card" style="background:#f8faf9;border-radius:12px;padding:14px;margin-top:4px">
+              <div class="card" style="background:#FBF5E2;border-radius:12px;padding:14px;margin-top:4px">
                 <div class="section-title" style="margin-bottom:8px">推奨項目（任意）</div>
-                <p style="font-size:12px;color:#60726f;margin-bottom:12px;line-height:1.6">
+                <p style="font-size:12px;color:#777;margin-bottom:12px;line-height:1.6">
                   アンケートには「お子さまがいる方」「特定のご職業の方」など、プロフィールが条件になっているものがあります。
-                  任意項目も埋めておくほど<strong style="color:#2e7d5b">答えられるアンケートが増え、ポイントを貯めるチャンスが広がります</strong>。
+                  任意項目も埋めておくほど<strong style="color:#0E6B5A">答えられるアンケートが増え、ポイントを貯めるチャンスが広がります</strong>。
                   未入力の項目が条件のアンケートは届かないことがあります。
                 </p>
                 <div class="form-stack">
@@ -599,7 +599,7 @@
                 </div>
               </div>
 
-              <p style="font-size:12px;color:#60726f;line-height:1.6;margin-top:4px">
+              <p style="font-size:12px;color:#777;line-height:1.6;margin-top:4px">
                 利用規約・プライバシーポリシーへの同意は確認済みです。内容は「マイページ」からいつでも再確認できます。
               </p>
               <p id="setup-status" class="status-msg"></p>
@@ -685,7 +685,7 @@
 
       // ---- 回答履歴描画 ----
       async function renderHistory() {
-        show(`<div id="loading-inner" style="text-align:center;padding:40px;color:#60726f">読み込み中...</div>`);
+        show(`<div id="loading-inner" style="text-align:center;padding:40px;color:#777">読み込み中...</div>`);
         try {
           const res = await fetch(historyUrl, { headers: { Authorization: `Bearer ${idToken}` } });
           if (!res.ok) throw new Error("取得に失敗しました");
@@ -696,7 +696,7 @@
             assigned: "未開始", sent: "送付済", opened: "開封済",
             started: "回答中", completed: "完了", expired: "期限切れ", cancelled: "キャンセル"
           };
-          const statusColor = { completed: "#2ca87a", expired: "#999", cancelled: "#999" };
+          const statusColor = { completed: "#0E6B5A", expired: "#999", cancelled: "#999" };
 
           const rows = history.length === 0
             ? `<div style="text-align:center;color:#999;padding:24px">回答履歴がありません</div>`
@@ -707,8 +707,8 @@
                   <span style="font-size:12px;font-weight:600;color:${statusColor[h.status]||'#333'}">${statusLabel[h.status]||h.status}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;width:100%">
-                  <span style="font-size:12px;color:#60726f">${fmtDate(h.assigned_at)}</span>
-                  ${h.status === 'completed' && h.reward_points ? `<span style="font-size:12px;color:#2ca87a;font-weight:600">+${h.reward_points}pt</span>` : ''}
+                  <span style="font-size:12px;color:#777">${fmtDate(h.assigned_at)}</span>
+                  ${h.status === 'completed' && h.reward_points ? `<span style="font-size:12px;color:#0E6B5A;font-weight:600">+${h.reward_points}pt</span>` : ''}
                 </div>
               </div>`).join("");
 
@@ -730,7 +730,7 @@
 
       // ---- ポイント画面 ----
       async function renderPointsDetail() {
-        show(`<div style="text-align:center;padding:40px;color:#60726f">読み込み中...</div>`);
+        show(`<div style="text-align:center;padding:40px;color:#777">読み込み中...</div>`);
         try {
           const res = await fetch(pointsUrl, { headers: { Authorization: `Bearer ${idToken}` } });
           if (!res.ok) throw new Error("取得に失敗しました");
@@ -802,12 +802,12 @@
               ? `<div style="font-size:12px;color:#c0392b;margin-top:4px">却下理由: ${esc(e.failed_reason)}</div>`
               : "";
             return `
-              <div style="padding:14px 0;border-bottom:1px solid #f0f4f3">
+              <div style="padding:14px 0;border-bottom:1px solid #FBF5E2">
                 <div style="display:flex;justify-content:space-between;align-items:center">
-                  <span style="font-size:15px;font-weight:700;color:#1a2f2a">${e.requested_points}pt</span>
+                  <span style="font-size:15px;font-weight:700;color:#222">${e.requested_points}pt</span>
                   <span class="exchange-status-badge ${exchangeStatusClass[e.status] || ''}">${exchangeStatusLabel[e.status] || e.status}</span>
                 </div>
-                <div style="font-size:12px;color:#60726f;margin-top:3px">${fmtDate(e.requested_at)} 申請</div>
+                <div style="font-size:12px;color:#777;margin-top:3px">${fmtDate(e.requested_at)} 申請</div>
                 ${failedNote}
                 ${giftHtml}
                 ${cancelBtn}
@@ -832,7 +832,7 @@
             <li class="tx-item">
               <span class="tx-reason">${esc(t.reason || typeLabel[t.type] || t.type)}</span>
               <span class="tx-date">${fmtDate(t.created_at)}</span>
-              <span class="tx-points" style="color:${t.points >= 0 ? '#2ca87a' : '#c0392b'}">
+              <span class="tx-points" style="color:${t.points >= 0 ? '#0E6B5A' : '#c0392b'}">
                 ${t.points >= 0 ? '+' : ''}${t.points}pt
               </span>
             </li>`).join("");
@@ -941,7 +941,7 @@
             <div class="confirm-title">ポイントを交換申請する</div>
             <div class="confirm-body">
               交換するポイントを選択してください（500pt＝500円分）。<br>
-              <select id="exchange-points" style="width:100%;margin:10px 0;padding:10px;font-size:15px;border:1px solid #d5e0de;border-radius:8px;background:#fff">
+              <select id="exchange-points" style="width:100%;margin:10px 0;padding:10px;font-size:15px;border:1px solid #F0E6C8;border-radius:8px;background:#fff">
                 ${optionsHtml}
               </select>
               選択したポイントを <strong>Amazonギフト等</strong> と交換申請します。<br>
@@ -1003,7 +1003,7 @@
       // ---- 規約・同意状況 ----
       // バージョン管理された書類（利用規約・PP等）の実際の同意状況を表示し、本文を再確認できる。
       async function renderConsentPage() {
-        show(`<div style="text-align:center;padding:40px;color:#60726f">読み込み中...</div>`);
+        show(`<div style="text-align:center;padding:40px;color:#777">読み込み中...</div>`);
         try {
           const res = await fetch(consentStatusUrl, { headers: { Authorization: `Bearer ${idToken}` } });
           if (!res.ok) throw new Error("取得に失敗しました");
@@ -1011,7 +1011,7 @@
           const statuses = data.statuses || [];
 
           const rows = statuses.length === 0
-            ? `<p style="font-size:13px;color:#60726f;padding:8px 0">現在、同意が必要な書類はありません。</p>`
+            ? `<p style="font-size:13px;color:#777;padding:8px 0">現在、同意が必要な書類はありません。</p>`
             : statuses.map(s => {
               let badge;
               if (!s.consented) {
@@ -1019,20 +1019,20 @@
               } else if (!s.isLatestVersion) {
                 badge = `<span style="font-size:12px;font-weight:600;color:#b45309;background:#fbf0e0;padding:3px 10px;border-radius:12px">要再同意</span>`;
               } else {
-                badge = `<span style="font-size:12px;font-weight:600;color:#1a7a5a;background:#e8f5ef;padding:3px 10px;border-radius:12px">同意済み</span>`;
+                badge = `<span style="font-size:12px;font-weight:600;color:#0E6B5A;background:#E9F3F0;padding:3px 10px;border-radius:12px">同意済み</span>`;
               }
               const detail = s.consented
                 ? `v${esc(s.consentedVersionNo || "")}${s.consentedAt ? "・" + fmtDate(s.consentedAt) : ""}${!s.isLatestVersion && s.currentVersionNo ? `（最新 v${esc(s.currentVersionNo)}）` : ""}`
                 : (s.currentVersionNo ? `最新 v${esc(s.currentVersionNo)}` : "");
               return `
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #f0f4f3">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #FBF5E2">
                   <div style="flex:1">
-                    <div style="font-size:14px;font-weight:600;color:#1a2f2a">${esc(s.title)}</div>
-                    <div style="font-size:12px;color:#60726f;margin-top:3px">${detail}</div>
+                    <div style="font-size:14px;font-weight:600;color:#222">${esc(s.title)}</div>
+                    <div style="font-size:12px;color:#777;margin-top:3px">${detail}</div>
                   </div>
                   ${badge}
                   <button class="doc-read-btn" data-id="${esc(s.documentId)}" data-title="${esc(s.title)}"
-                    style="background:none;border:1px solid #cfe0db;border-radius:8px;padding:6px 12px;font-size:12px;color:#2ca87a;cursor:pointer;white-space:nowrap">読む</button>
+                    style="background:none;border:1px solid #F0E6C8;border-radius:8px;padding:6px 12px;font-size:12px;color:#0E6B5A;cursor:pointer;white-space:nowrap">読む</button>
                 </div>`;
             }).join("");
 
@@ -1046,7 +1046,7 @@
               <span style="font-weight:600;font-size:16px;">規約・同意状況</span>
             </div>
             <div class="card">
-              <div style="font-size:12px;color:#60726f;margin-bottom:8px;line-height:1.6">
+              <div style="font-size:12px;color:#777;margin-bottom:8px;line-height:1.6">
                 ご利用にあたって同意いただいた書類の状況です。本文は「読む」からいつでも再確認できます。
               </div>
               ${rows}
@@ -1075,7 +1075,7 @@
         overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:flex-end;justify-content:center";
         overlay.innerHTML = `
           <div style="background:#fff;width:100%;max-width:560px;max-height:85vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column">
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0f4f3">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #FBF5E2">
               <span style="font-weight:600;font-size:15px">${esc(title || "書類")}</span>
               <button class="ov-close" style="background:none;border:none;font-size:22px;cursor:pointer;color:#999">×</button>
             </div>
@@ -1106,8 +1106,8 @@
             <span style="font-weight:600;font-size:16px;">プロフィール編集</span>
           </div>
           <div class="card">
-            <div style="background:#f0f7f4;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#4a5f5b;line-height:1.6;">
-              💡 プロフィールを埋めるほど、条件に合う<strong style="color:#2e7d5b">答えられるアンケートが増えます</strong>。
+            <div style="background:#E9F3F0;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#555;line-height:1.6;">
+              💡 プロフィールを埋めるほど、条件に合う<strong style="color:#0E6B5A">答えられるアンケートが増えます</strong>。
               未入力の項目が条件になっているアンケートは届かないことがあるため、任意項目もぜひご登録ください。
             </div>
             <form id="edit-form" class="form-stack">

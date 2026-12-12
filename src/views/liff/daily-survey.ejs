@@ -99,7 +99,7 @@
 
       /* ---- 完了演出 ---- */
       .completion-card { text-align: center; padding: 32px 20px; }
-      .completion-icon { font-size: 64px; margin-bottom: 16px; animation: pop 0.4s ease; }
+      .completion-icon { line-height: 0; margin-bottom: 16px; animation: pop 0.4s ease; }
       @keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 80% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
       .completion-title { font-size: 20px; font-weight: 700; color: #1a2f2a; margin-bottom: 8px; }
       .completion-sub { font-size: 14px; color: #60726f; line-height: 1.7; margin-bottom: 20px; }
@@ -122,8 +122,8 @@
       }
 
       .rank-up-banner {
-        background: linear-gradient(135deg, #2ca87a, #1a7a5a);
-        color: #fff; border-radius: 12px;
+        background: #FAF0D2; border: 1.5px solid #C9911F;
+        color: #A97814; border-radius: 12px;
         padding: 14px 20px; margin-bottom: 16px;
         font-size: 14px; font-weight: 600; text-align: center;
       }
@@ -342,16 +342,16 @@
         const badges = r.newBadges || [];
 
         const badgeHtml = badges.length
-          ? `<div class="badge-list">${badges.map(b => `<div class="badge-chip">🏅 ${esc(b)}</div>`).join("")}</div>`
+          ? `<div class="badge-list">${badges.map(b => `<div class="badge-chip">${esc(b)}</div>`).join("")}</div>`
           : "";
 
         const rankHtml = rankUp
-          ? `<div class="rank-up-banner">🎉 ランクアップ！ → ${esc(r.newRankName)}</div>`
+          ? `<div class="rank-up-banner">ランクアップ → ${esc(r.newRankName)}</div>`
           : "";
 
         show(`
           <div class="card completion-card">
-            <div class="completion-icon">🎉</div>
+            <div class="completion-icon"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0E6B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
             <div class="completion-title">回答ありがとうございました！</div>
             <div class="completion-sub">
               ポイントを獲得しました。<br>
@@ -405,7 +405,7 @@
 
           if (surveyData.alreadyAnswered) {
             show(`<div class="card completion-card">
-              <div class="completion-icon">✅</div>
+              <div class="completion-icon"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0E6B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
               <div class="completion-title">回答済みです</div>
               <div class="completion-sub">このアンケートはすでに回答されています。<br>また明日のアンケートをお楽しみに！</div>
               <button class="btn btn-secondary" style="margin-top:4px" onclick="LiffAuth.closeOrBack()">閉じる</button>

@@ -9,6 +9,8 @@
                画面隅からの紙吹雪・ファンファーレ増強で最大化。
 
   依存: rank-icons.js（先に読み込むこと）。外部リクエストゼロ・CSP安全。
+  見た目（2026-12-12）: Hibi の画面に合わせ、地はクリームの光・文字はティール・紙吹雪はゴールドとランク色。
+  明るい地では加算合成（lighter）が消えるので使わない。
 
   使い方:
     RankCelebration.maybePlay(prevStatus, nextStatus)  … 昇格していれば演出。
@@ -17,13 +19,13 @@
 %>
 <style>
   .rkc-root { position: fixed; inset: 0; z-index: 2147483000; display: none;
-    align-items: center; justify-content: center; overflow: hidden; --rkc-glow: #7ff0cf; }
+    align-items: center; justify-content: center; overflow: hidden; --rkc-glow: #C9911F; }
   .rkc-root.on { display: flex; }
 
   .rkc-dim { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease;
-    background: radial-gradient(circle at 50% 44%, rgba(12,36,28,.86), rgba(3,9,7,.97)); }
+    background: radial-gradient(circle at 50% 44%, rgba(255,253,246,.97), rgba(250,240,210,.98)); }
   .rkc-root.show .rkc-dim { opacity: 1; }
-  .rkc-root.epic .rkc-dim { background: radial-gradient(circle at 50% 44%, rgba(30,16,52,.86), rgba(6,4,12,.98)); }
+  .rkc-root.epic .rkc-dim { background: radial-gradient(circle at 50% 44%, rgba(255,253,246,.97), rgba(236,228,248,.98)); }
 
   /* 着弾時の白フラッシュ */
   .rkc-white { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 4; }
@@ -34,25 +36,25 @@
   .rkc-rays, .rkc-rays2 { position: absolute; top: 50%; left: 50%; width: 160vmax; height: 160vmax;
     margin: -80vmax 0 0 -80vmax; opacity: 0; will-change: transform; pointer-events: none; z-index: 1; }
   .rkc-rays { background: conic-gradient(from 0deg,
-      transparent 0 5deg, rgba(255,255,255,.10) 5deg 7deg, transparent 7deg 22deg,
-      rgba(127,240,207,.10) 22deg 25deg, transparent 25deg 45deg); }
+      transparent 0 5deg, rgba(201,145,31,.10) 5deg 7deg, transparent 7deg 22deg,
+      rgba(14,107,90,.06) 22deg 25deg, transparent 25deg 45deg); }
   .rkc-rays2 { background: conic-gradient(from 12deg,
-      transparent 0 8deg, rgba(242,181,68,.12) 8deg 11deg, transparent 11deg 30deg); }
+      transparent 0 8deg, rgba(223,160,47,.10) 8deg 11deg, transparent 11deg 30deg); }
   .rkc-root.show .rkc-rays { animation: rkc-rayin .6s ease-out both, rkc-spin 26s linear infinite; }
   .rkc-root.show .rkc-rays2 { animation: rkc-rayin .7s ease-out .1s both, rkc-spin-r 34s linear infinite; }
   @keyframes rkc-rayin { 0% { opacity: 0; transform: scale(.35); } 100% { opacity: 1; transform: scale(1); } }
   @keyframes rkc-spin { to { transform: rotate(360deg); } }
   @keyframes rkc-spin-r { to { transform: rotate(-360deg); } }
-  .rkc-root.classup .rkc-rays { filter: brightness(1.7) saturate(1.2); }
-  .rkc-root.epic .rkc-rays { filter: brightness(2.1) saturate(1.35); }
-  .rkc-root.epic .rkc-rays2 { filter: brightness(1.8); }
+  .rkc-root.classup .rkc-rays { filter: saturate(1.3); }
+  .rkc-root.epic .rkc-rays { filter: saturate(1.5); }
+  .rkc-root.epic .rkc-rays2 { filter: saturate(1.3); }
 
   /* 多重ショックウェーブ（着弾＝reveal 起点） */
   .rkc-shock { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
-    border-radius: 50%; border: 4px solid rgba(255,255,255,.9); opacity: 0; pointer-events: none; z-index: 2; }
+    border-radius: 50%; border: 4px solid rgba(201,145,31,.7); opacity: 0; pointer-events: none; z-index: 2; }
   .rkc-root.reveal .rkc-shock.s1 { animation: rkc-shock 1s ease-out .02s; }
-  .rkc-root.reveal .rkc-shock.s2 { animation: rkc-shock 1.15s ease-out .14s; border-color: rgba(127,240,207,.85); }
-  .rkc-root.reveal .rkc-shock.s3 { animation: rkc-shock 1.3s ease-out .28s; border-color: rgba(242,181,68,.8); }
+  .rkc-root.reveal .rkc-shock.s2 { animation: rkc-shock 1.15s ease-out .14s; border-color: rgba(14,107,90,.45); }
+  .rkc-root.reveal .rkc-shock.s3 { animation: rkc-shock 1.3s ease-out .28s; border-color: rgba(223,160,47,.6); }
   .rkc-root:not(.classup) .rkc-shock.s3 { display: none; }
   @keyframes rkc-shock {
     0% { opacity: .9; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-width: 5px; }
@@ -62,9 +64,9 @@
   /* epic 専用：光の柱（多層）＋放射ズーム */
   /* 外周ハロー（金→白→紫）。開いた瞬間に一気に立ち上がる（スラム）→ シマー → 減衰 */
   .rkc-pillar { position: absolute; top: 0; bottom: 0; left: 50%; width: 220px; margin-left: -110px;
-    opacity: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; filter: blur(11px);
+    opacity: 0; z-index: 1; pointer-events: none; filter: blur(11px);
     transform: scaleY(0) scaleX(.4); transform-origin: center 44%;
-    background: linear-gradient(to top, transparent, rgba(242,181,68,.42) 16%, rgba(255,255,255,.82) 45%, rgba(200,150,255,.55) 74%, transparent); }
+    background: linear-gradient(to top, transparent, rgba(223,160,47,.30) 16%, rgba(245,217,138,.55) 45%, rgba(154,123,214,.35) 74%, transparent); }
   /* 高輝度の白コア */
   .rkc-pillar::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 78px; margin-left: -39px; filter: blur(3px);
     background: linear-gradient(to top, transparent, rgba(255,255,255,.98) 44%, rgba(255,255,255,.62) 72%, transparent); }
@@ -90,12 +92,12 @@
   @keyframes rkc-zoom { 0% { opacity: .95; transform: scale(.3); } 100% { opacity: 0; transform: scale(40); } }
   /* 立ち上がりの一撃：根元から一瞬だけ極細・高輝度のビーム */
   .rkc-beam { position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; margin-left: -23px; opacity: 0; z-index: 2;
-    pointer-events: none; mix-blend-mode: screen; filter: blur(2px); transform: scaleY(0); transform-origin: center 44%;
+    pointer-events: none; filter: blur(2px); transform: scaleY(0); transform-origin: center 44%;
     background: linear-gradient(to top, transparent, rgba(255,255,255,1) 42%, rgba(255,255,255,.82) 70%, transparent); }
   .rkc-root.epic.reveal .rkc-beam { animation: rkc-beam .55s cubic-bezier(.1,.9,.2,1) both; }
   @keyframes rkc-beam { 0% { opacity: 0; transform: scaleY(0) scaleX(1.7); } 12% { opacity: 1; transform: scaleY(1.15) scaleX(1); } 45% { opacity: .7; } 100% { opacity: 0; transform: scaleY(1) scaleX(.6); } }
 
-  .rkc-card { position: relative; z-index: 3; text-align: center; color: #fff; padding: 24px; }
+  .rkc-card { position: relative; z-index: 3; text-align: center; color: #222; padding: 24px; }
   .rkc-shake { display: inline-block; }
   .rkc-root.reveal .rkc-shake { animation: rkc-shake .55s ease; }
   .rkc-root.epic.reveal .rkc-shake { animation: rkc-shake .75s ease; }
@@ -122,8 +124,8 @@
     0% { transform: scale(.4); opacity: 0; } 28% { transform: scale(1); opacity: 1; filter: none; }
     50% { transform: scale(1.02) translate(-2px,1px); } 58% { transform: scale(1.03) translate(3px,-1px); }
     66% { transform: scale(1.04) translate(-3px,1px); } 74% { transform: scale(1.05) translate(2px,-2px); }
-    85% { transform: scale(1.08); filter: brightness(1.7) drop-shadow(0 0 14px #fff); }
-    100% { transform: scale(1.14); filter: brightness(2.4) drop-shadow(0 0 24px #fff); }
+    85% { transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(223,160,47,.8)); }
+    100% { transform: scale(1.14); filter: drop-shadow(0 0 24px rgba(223,160,47,1)); }
   }
 
   /* 破片（JSで生成。旧バッジのコピーを扇形に切って放射状に飛散） */
@@ -155,23 +157,22 @@
   @keyframes rkc-glare { 0%,52% { left: -60%; } 78%,100% { left: 150%; } }
 
   .rkc-kicker { font-size: 13px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
-    color: #ffe6b0; opacity: 0; text-shadow: 0 0 14px rgba(242,181,68,.6); }
+    color: #A97814; opacity: 0; }
   .rkc-root.reveal .rkc-kicker { animation: rkc-rise .5s ease .42s both; }
-  .rkc-root.epic .rkc-kicker { color: #f0d8ff; text-shadow: 0 0 16px rgba(200,150,255,.7); }
+  .rkc-root.epic .rkc-kicker { color: #7A4FC2; }
   .rkc-title { font-size: 40px; font-weight: 900; margin-top: 4px; letter-spacing: -.01em; opacity: 0;
-    background: linear-gradient(180deg,#ffffff,#ffe6b0); -webkit-background-clip: text; background-clip: text;
-    color: transparent; filter: drop-shadow(0 3px 18px rgba(0,0,0,.5)); }
+    color: #0E6B5A; }
   .rkc-root.classup .rkc-title { font-size: 46px; }
-  .rkc-root.epic .rkc-title { font-size: 52px; background: linear-gradient(180deg,#ffffff,#f0d8ff); -webkit-background-clip: text; background-clip: text; }
-  .rkc-title .tier { -webkit-text-fill-color: #7ff0cf; }
+  .rkc-root.epic .rkc-title { font-size: 52px; color: #563489; }
+  .rkc-title .tier { color: #C9911F; }
   .rkc-root.reveal .rkc-title { animation: rkc-titlein .6s cubic-bezier(.34,1.56,.5,1) .52s both; }
   @keyframes rkc-titlein { 0% { opacity: 0; transform: scale(.55); } 70% { transform: scale(1.09); } 100% { opacity: 1; transform: scale(1); } }
-  .rkc-sub { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.78); margin-top: 10px; opacity: 0; }
-  .rkc-sub .arw { color: #7ff0cf; margin: 0 7px; }
+  .rkc-sub { font-size: 13px; font-weight: 700; color: #777; margin-top: 10px; opacity: 0; }
+  .rkc-sub .arw { color: #C9911F; margin: 0 7px; }
   .rkc-root.reveal .rkc-sub { animation: rkc-rise .5s ease .72s both; }
-  .rkc-btn { margin-top: 24px; background: #fff; color: #0f3a2c; border: 0; border-radius: 999px;
+  .rkc-btn { margin-top: 24px; background: #0E6B5A; color: #fff; border: 0; border-radius: 999px;
     padding: 13px 32px; font-size: 15px; font-weight: 850; cursor: pointer; opacity: 0;
-    box-shadow: 0 12px 30px -8px rgba(0,0,0,.55); }
+    box-shadow: 0 3px 10px rgba(0,0,0,.12); }
   .rkc-root.reveal .rkc-btn { animation: rkc-rise .5s ease .92s both; }
   .rkc-btn:active { transform: scale(.97); }
   @keyframes rkc-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -216,7 +217,7 @@
     function plainLabel(status) { return (status.rank_name || '') + (status.tier ? ' ' + ROMAN[status.tier] : ''); }
     function rankColor(code, key) {
       const c = (window.RankIcons && RankIcons.colors && RankIcons.colors[code]);
-      return (c && c[key || 'base']) || '#7ff0cf';
+      return (c && c[key || 'base']) || '#C9911F';
     }
 
     let root = null, canvas = null, ctx = null, parts = [], raf = null, dismissT = null, breakT = null, active = false;
@@ -301,7 +302,7 @@
         const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 8;
         parts.push({ k: 's', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.5,
           g: 0.05, s: 5 + Math.random() * 7, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2,
-          c: i % 3 ? '#fff' : '#ffe6b0', life: 1, dl: 0.006 + Math.random() * 0.006, tw: Math.random() * 6 });
+          c: i % 3 ? '#DFA02F' : '#C9911F', life: 1, dl: 0.006 + Math.random() * 0.006, tw: Math.random() * 6 });
       }
     }
     function addStreamers(cx, cy, n, colors) {
@@ -329,7 +330,7 @@
       for (let i = 0; i < 130; i++) {
         parts.push({ k: 'up', x: cx + (Math.random() - 0.5) * band * (0.4 + Math.random()),
           y: h * (0.45 + Math.random() * 0.55), vx: (Math.random() - 0.5) * 0.6, vy: -(2.5 + Math.random() * 6),
-          s: 1.4 + Math.random() * 3, c: Math.random() < 0.5 ? '#ffffff' : (Math.random() < 0.6 ? '#ffe6b0' : '#e6c7ff'),
+          s: 1.4 + Math.random() * 3, c: Math.random() < 0.5 ? '#DFA02F' : (Math.random() < 0.6 ? '#F5D98A' : '#B89AE6'),
           life: 0.7 + Math.random() * 0.6, dl: 0.004 + Math.random() * 0.004, ph: Math.random() * 6 });
       }
     }
@@ -337,11 +338,11 @@
       const cx = w / 2, cy = h * 0.42;
       for (let i = 0; i < 6; i++) {
         parts.push({ k: 'ring', x: cx, y: cy + 46, r: 14, vr: 1.5, vy: -(3 + i * 0.5),
-          life: 1, dl: 0.012, delay: i * 7, t: 0, c: i % 2 ? '#ffe6b0' : '#e6c7ff' });
+          life: 1, dl: 0.012, delay: i * 7, t: 0, c: i % 2 ? '#DFA02F' : '#9A7BD6' });
       }
     }
     function addDebris(cx, cy, base) { // 旧バッジの破片ダスト
-      const cols = [base, '#dddddd', '#ffffff', '#999999'];
+      const cols = [base, '#C9911F', '#F0E6C8', '#A97814'];
       for (let i = 0; i < 60; i++) {
         const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 11;
         parts.push({ k: 'c', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2,
@@ -353,13 +354,15 @@
       if (reduce) return;
       sizeCanvas();
       const cx = w / 2, cy = h * 0.42;
+      // 紙吹雪はゴールドとランク色（--rkc-glow）。明るい地で見えるよう白は入れない。
+      const rk = (getComputedStyle(root).getPropertyValue('--rkc-glow') || '#C9911F').trim();
       if (mode === 'tier') {
-        addConfetti(cx, cy, 120, ['#7ff0cf', '#42c896', '#ffffff', '#f2b544'], 8);
+        addConfetti(cx, cy, 120, ['#C9911F', '#DFA02F', rk, '#0E6B5A'], 8);
         addStars(cx, cy, 22);
       } else {
         const pal = mode === 'epic'
-          ? ['#ffffff', '#f2b544', '#ffd98a', '#c9a2ff', '#9a63e6', '#7ff0cf']
-          : ['#ffffff', '#f2b544', '#ffd98a', '#7ff0cf', '#42c896', '#c9a2ff', '#ff8fb0'];
+          ? ['#C9911F', '#DFA02F', '#F5D98A', '#7A4FC2', '#B89AE6', '#0E6B5A']
+          : ['#C9911F', '#DFA02F', '#F5D98A', rk, '#0E6B5A'];
         addConfetti(cx, cy, mode === 'epic' ? 340 : 240, pal, 12);
         addStars(cx, cy, mode === 'epic' ? 64 : 48);
         addStreamers(cx, cy, mode === 'epic' ? 36 : 26, pal);
@@ -370,7 +373,7 @@
     function tick(now) {
       ctx.clearRect(0, 0, w, h);
       if (ambient && now - lastMote > 90) { lastMote = now; if (parts.length < 340) parts.push(mote()); }
-      const glow = (getComputedStyle(root).getPropertyValue('--rkc-glow') || '#7ff0cf').trim();
+      const glow = (getComputedStyle(root).getPropertyValue('--rkc-glow') || '#C9911F').trim();
       let alive = false;
       for (const p of parts) {
         if (p.life <= 0) continue;
@@ -384,7 +387,7 @@
         } else if (p.k === 's') {
           p.vy += p.g; p.vx *= 0.98; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.tw += 0.3; p.life -= p.dl;
           const tw = 0.55 + 0.45 * Math.sin(p.tw);
-          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.max(0, p.life) * tw;
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life) * tw;
           ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 8;
           star4(ctx, p.s); ctx.fill(); ctx.restore();
         } else if (p.k === 't') {
@@ -394,20 +397,20 @@
           ctx.fillStyle = p.c; roundRect(ctx, -p.wdt / 2, -p.len / 2, p.wdt, p.len, p.wdt / 2); ctx.fill(); ctx.restore();
         } else if (p.k === 'm') {
           p.y += p.vy; p.x += p.vx; p.ph += 0.05; p.life -= p.dl;
-          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          ctx.save();
           ctx.globalAlpha = Math.max(0, p.life) * (0.4 + 0.3 * Math.sin(p.ph));
           ctx.fillStyle = p.c === 'var' ? glow : p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); ctx.restore();
         } else if (p.k === 'up') {
           p.y += p.vy; p.x += p.vx; p.ph += 0.2; p.life -= p.dl;
           if (p.y < h * 0.08) p.life = 0;
-          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          ctx.save();
           ctx.globalAlpha = Math.max(0, p.life) * (0.5 + 0.4 * Math.sin(p.ph));
           ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); ctx.restore();
         } else if (p.k === 'ring') {
           if (p.t < p.delay) { p.t++; }
           else {
             p.y += p.vy; p.r += p.vr; p.life -= p.dl;
-            ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.max(0, p.life) * 0.7;
+            ctx.save(); ctx.globalAlpha = Math.max(0, p.life) * 0.7;
             ctx.strokeStyle = p.c; ctx.lineWidth = 2.4; ctx.beginPath();
             ctx.ellipse(p.x, p.y, p.r, p.r * 0.34, 0, 0, 7); ctx.stroke(); ctx.restore();
           }
@@ -420,7 +423,7 @@
     function mote() {
       return { k: 'm', x: Math.random() * w, y: h + 10, vx: (Math.random() - 0.5) * 0.4,
         vy: -(0.5 + Math.random() * 1.1), s: 1.5 + Math.random() * 2.5,
-        c: Math.random() < 0.5 ? '#fff' : 'var', life: 1, dl: 0.004 + Math.random() * 0.003, ph: Math.random() * 6 };
+        c: Math.random() < 0.5 ? '#DFA02F' : 'var', life: 1, dl: 0.004 + Math.random() * 0.003, ph: Math.random() * 6 };
     }
     function star4(c, r) {
       c.beginPath();
@@ -501,7 +504,7 @@
       root.style.setProperty('--rkc-glow', rankColor(next.rank_code, 'base'));
       root.querySelector('.rkc-badge').innerHTML = RankIcons.badge(next.rank_code, next.tier || 1, 176);
       root.querySelector('.rkc-oldbadge').innerHTML = (prev && staged) ? RankIcons.badge(prev.rank_code, prev.tier || 1, 176) : '';
-      root.querySelector('.rkc-kicker').textContent = epic ? '◆ 頂点到達 ◆' : (classUp ? '★ ランクアップ ★' : '段位アップ');
+      root.querySelector('.rkc-kicker').textContent = epic ? '頂点到達' : (classUp ? 'ランクアップ' : '段位アップ');
       root.querySelector('.rkc-title').innerHTML = label(next);
       root.querySelector('.rkc-sub').innerHTML = prev
         ? esc(plainLabel(prev)) + '<span class="arw">→</span>' + esc(plainLabel(next)) : '';
