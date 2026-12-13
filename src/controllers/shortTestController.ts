@@ -179,6 +179,11 @@ export const shortTestController = {
     res.status(201).json({ ok: true, ...(await shortShopService.createTest(req.body ?? {})) });
   },
 
+  async shopCreateYoutubeTest(req: Request, res: Response): Promise<void> {
+    if (!checkIntakeToken(req, res)) return;
+    res.status(201).json({ ok: true, ...(await shortShopService.createYoutubeTest(req.body ?? {})) });
+  },
+
   async shopSummary(req: Request, res: Response): Promise<void> {
     if (!checkIntakeToken(req, res)) return;
     res.json({ ok: true, ...(await shortShopService.summary(req.body ?? {})) });

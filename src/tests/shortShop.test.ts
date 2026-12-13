@@ -75,3 +75,14 @@ test("まだ答えていない数（動画は本数、画像は組み合わせ�
     1 + 2
   );
 });
+
+test("YouTube の動画 ID と URL", async () => {
+  const { isYoutubeId, youtubeIdOf, youtubeUrl, youtubeThumb } = await import("../lib/shortShop");
+  assert.ok(isYoutubeId("dQw4w9WgXcQ"));
+  assert.ok(!isYoutubeId("short"));
+  assert.equal(youtubeIdOf(youtubeUrl("dQw4w9WgXcQ")), "dQw4w9WgXcQ");
+  assert.equal(youtubeIdOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1"), "dQw4w9WgXcQ");
+  assert.equal(youtubeIdOf("https://evil.example/shorts/dQw4w9WgXcQ"), null);
+  assert.equal(youtubeIdOf("https://abc.supabase.co/x.mp4"), null);
+  assert.ok(youtubeThumb("dQw4w9WgXcQ").startsWith("https://i.ytimg.com/"));
+});

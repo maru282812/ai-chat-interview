@@ -279,3 +279,16 @@ test("補充: お店のテストは出している本数に数えない", () => 
   );
   assert.deepEqual(plan.promote, ["q1"]);
 });
+
+test("ポイントの無いテスト（YouTube）は今日のポイントの残りを使わず、数えもしない", () => {
+  const yt: ShortTestLike = { id: "y1", kind: "video", status: "active", target: {}, goal_per_item: 30, reward_points: 0, shop_id: "shopA" };
+  const ytItems: ShortItemLike[] = ["y", "z"].map((id, i) => ({ id, test_id: "y1", duration_sec: 20, sort_order: i }));
+  const cards = buildFeed({
+    tests: [yt, vTest], items: [...ytItems, ...vItems], userRatings: [], itemCounts: new Map(),
+    profile, todayJst: TODAY, todayCount: 0, todayPaid: SHORT_DAILY_CAP - 1, rng: fixed, shopIds: new Set(["shopA"]),
+  });
+  // 残り 1 のポイントは通常のテストに使われる（YouTube の 2 本が先でも）
+  assert.equal(cards.filter((c) => c.testId === "t1" && c.paid).length, 1);
+  const rows = [rating({ test_id: "y1", item_id: "y", pair_key: "y", via_shop: true, created_at: "2026-12-12T01:00:00Z" })];
+  assert.equal(countTodayPaid([yt], rows, "2026-12-11T15:00:00Z"), 0);
+});

@@ -102,3 +102,26 @@ export function shopUnitsLeft(
   }
   return left;
 }
+
+// ── YouTube の動画（お店が検索して選んだもの・2026-12-13 YOTTO）────────────
+// 埋め込みのプレーヤーでそのまま見せる。YouTube API 開発者ポリシー III.F.3.c（見る・反応することへの報酬の禁止）
+// のため、ポイントもお店のお礼も付けない（reward_points = 0、お礼の数え上げから外す）。
+
+export function isYoutubeId(v: unknown): v is string {
+  return typeof v === "string" && /^[A-Za-z0-9_-]{11}$/.test(v);
+}
+
+/** 候補の URL が YouTube の動画なら、その動画 ID。 */
+export function youtubeIdOf(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const m = /^https:\/\/www\.youtube\.com\/(?:shorts\/|watch\?v=)([A-Za-z0-9_-]{11})(?:[?&#].*)?$/.exec(url);
+  return m ? (m[1] as string) : null;
+}
+
+export function youtubeUrl(id: string): string {
+  return `https://www.youtube.com/shorts/${id}`;
+}
+
+export function youtubeThumb(id: string): string {
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}

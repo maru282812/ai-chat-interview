@@ -48,6 +48,11 @@ YOTTO 12-13「ミセトモで Hibi の会員を増やす」。ミセトモ（sma
 - 受け口（ミセトモのサーバーから・`Authorization: Bearer SHORT_INTAKE_TOKEN`）: `POST /api/short-shops/upsert {shopRef,name,reward?}` → 印・リンク・常連の数 / `upload-url {shopRef,mimeType}` → 署名付き URL（Storage の short-tests/shops/<お店>/）/ `tests {shopRef,title?,question?,items:[{url,label?,durationSec?}]}`（候補はそのお店の置き場の URL だけ）/ `summary {shopRef}` / `tests/close {shopRef,testId}`
 - 回答者: `POST /liff/shorts/join {shop}`、`GET /liff/shorts-data?shop=<印>`（お店の残り・お礼）。お礼は景品表示法の総付景品の上限の中でお店が決める（ミセトモの画面に注意書き）
 
+### YouTube の動画（2026-12-13 YOTTO「検索して選んだ動画をそのまま見せる」）
+
+- ミセトモの画面で YouTube のショートを言葉で探して 1〜4 本選ぶ → `POST /api/short-shops/youtube-tests {shopRef,question?,videos:[{videoId,durationSec?}]}` → 候補は `https://www.youtube.com/shorts/<ID>`、回答者の画面は IFrame API の埋め込みで見せ、再生中の時間を見た秒数にする
+- YouTube API 開発者ポリシー III.F.3.c（埋め込みの視聴・反応への報酬の禁止）のため reward_points = 0。今日のポイントの残りを使わず、お店のお礼の数え上げにも入れない（12-13 に YOTTO へ説明済み）
+
 ## まだやらないこと
 
 - 企業が自分で依頼する画面・支払い（第 3 段）
