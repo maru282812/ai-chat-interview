@@ -57,3 +57,15 @@ YOTTO 12-13「ミセトモで Hibi の会員を増やす」。ミセトモ（sma
 
 - 企業が自分で依頼する画面・支払い（第 3 段）
 - 回答者への LINE 通知
+
+## 権利・期限・設計図（Phase 1、2026-12-13、migration 126）
+
+YOTTO の方針（12-13）: 企業・お店が用意した動画・サムネを Hibi で自前配信して見てもらい、ポイントを返す。将来は YOTTO が「動画設計図」から検証動画を作り、企業が選べるようにする。
+
+- 候補ごとに `rights_status`（own 依頼主のもの / licensed 許諾あり / yotto_original YOTTO 制作 / reference 参考）・`rights_until`（日本時間のその日まで。過ぎたら回答者に出さず、受け付けもしない）・`rights_note`
+- reference は他人の公開動画（YouTube の埋め込み）。ポイントは付けない（YouTube API 開発者ポリシー III.F.3.c）。reference が入ったテストは保存のたびに reward_points = 0
+- `params` = 動画設計図の項目（blueprint_id・variant_id・industry・objective・hook_type・hook_copy・actor_type・visual_style・offer・cta・brand_name・test_variable・message_order・duration_sec）。知らないキーは捨てる（`cleanParams`）
+- `short_tests.compare` = このテストで比べるもの（例 hook_copy・actor_type・広告まるごと）
+- 受け口 `/api/short-tests/intake` の items に `rightsStatus`（既定 yotto_original、reference は受けない）・`rightsUntil`・`rightsNote`・`params`、テストに `compare`
+- 管理画面: 候補ごとの「権利・設計図」で変える（出している途中でも可）。結果の「CSV」は LINE の ID を出さずテストの中の通し番号（BOM 付き・式にならないよう ' を前に付ける）
+- 配信は今の Supabase Storage（自前配信）。重くなったら Cloudflare Stream へ移す（未着手）

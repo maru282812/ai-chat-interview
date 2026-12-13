@@ -159,6 +159,8 @@ export const shortShopService = {
         poster_url: null,
         duration_sec: Number.isFinite(dur) && dur > 0 ? Math.min(600, Math.round(dur * 100) / 100) : null,
         sort_order: i,
+        // お店が自分で撮った写真・動画（ミセトモの画面で「自分で撮ったもの」と書いている）
+        rights_status: "own",
       });
     }
     return { id: test.id };
@@ -203,6 +205,8 @@ export const shortShopService = {
         poster_url: youtubeThumb(id),
         duration_sec: Number.isFinite(dur) && dur > 0 ? Math.min(600, Math.round(dur)) : null,
         sort_order: i,
+        // 他人の公開動画。参考として見るだけ（ポイントなし。YouTube API ポリシー III.F.3.c）
+        rights_status: "reference",
       });
     }
     return { id: test.id };

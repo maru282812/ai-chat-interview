@@ -46,6 +46,8 @@
   </p>
   <% if (result.used === 0) { %>
     <p style="color:#777">まだ評価がありません。</p>
+  <% } else { %>
+    <p style="margin-bottom:8px"><a href="/admin/short-tests/<%= test.id %>/ratings.csv" class="btn-secondary" style="font-size:13px">CSV</a></p>
   <% } %>
   <div style="display:flex;flex-direction:column;gap:8px">
     <% for (const r of result.items) { %>
@@ -97,7 +99,7 @@
   <h3 style="margin-bottom:.5rem">候補</h3>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
     <% for (const it of items) { %>
-      <div style="width:120px">
+      <div style="width:120px" id="item-<%= it.id %>">
         <div style="aspect-ratio:9/16;background:#111;border-radius:8px;overflow:hidden">
           <% if (isVideo) { %>
             <video src="<%= it.media_url %>" <% if (it.poster_url) { %>poster="<%= it.poster_url %>"<% } %> muted playsinline preload="metadata" controls style="width:100%;height:100%;object-fit:cover"></video>
@@ -106,6 +108,25 @@
           <% } %>
         </div>
         <div style="font-size:13px;margin-top:4px"><%= it.label %><% if (it.duration_sec) { %> ・ <%= it.duration_sec %> 秒<% } %></div>
+        <% const expired = it.rights_until && it.rights_until < todayJst; %>
+        <div style="font-size:11px;color:<%= expired ? '#c0392b' : '#666' %>"><%= RIGHTS_LABELS[it.rights_status] || it.rights_status %><% if (it.rights_until) { %> ・ <%= it.rights_until %> まで<% if (expired) { %>（期限切れ・出さない）<% } %><% } %></div>
+        <% for (const [k, v] of Object.entries(it.params || {})) { %>
+          <div style="font-size:11px;color:#555;overflow-wrap:anywhere"><%= PARAM_LABELS[k] || k %>: <%= Array.isArray(v) ? v.join("→") : v %></div>
+        <% } %>
+        <details style="font-size:12px">
+          <summary style="cursor:pointer">権利・設計図</summary>
+          <form method="POST" action="/admin/short-tests/<%= test.id %>/items/<%= it.id %>/meta" style="display:flex;flex-direction:column;gap:4px;margin-top:4px;width:240px;background:#fff;position:relative;z-index:1">
+            <select name="rights_status">
+              <% for (const [k, label] of Object.entries(RIGHTS_LABELS)) { %><option value="<%= k %>" <%= it.rights_status === k ? 'selected' : '' %>><%= label %></option><% } %>
+            </select>
+            <label>使える期限<input type="date" name="rights_until" value="<%= it.rights_until || '' %>"></label>
+            <input type="text" name="rights_note" maxlength="200" placeholder="権利のメモ（許諾の相手など）" value="<%= it.rights_note || '' %>">
+            <% for (const k of ["test_variable", "hook_type", "hook_copy", "actor_type", "message_order", "offer", "cta", "industry", "objective", "visual_style", "blueprint_id", "variant_id"]) { const v = (it.params || {})[k]; %>
+              <input type="text" name="<%= k %>" placeholder="<%= PARAM_LABELS[k] %><%= k === 'message_order' ? '（悩み→解決→CTA）' : '' %>" value="<%= Array.isArray(v) ? v.join('→') : (v || '') %>" maxlength="200">
+            <% } %>
+            <button class="btn-secondary" type="submit" style="font-size:12px">保存</button>
+          </form>
+        </details>
         <% if (test.status === "draft") { %>
           <form method="POST" action="/admin/short-tests/<%= test.id %>/items/<%= it.id %>/delete"><button class="btn-secondary" type="submit" style="font-size:12px;padding:2px 8px">外す</button></form>
         <% } %>

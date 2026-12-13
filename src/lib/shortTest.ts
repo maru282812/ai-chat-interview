@@ -556,3 +556,126 @@ export function planRefill(
   const promote = queued.slice(0, Math.max(0, SHORT_MIN_OPEN - open)).map((t) => t.id);
   return { close, promote };
 }
+
+// ─── 権利・期限・設計図（Phase 1、migration 126） ──────────────────────
+export const RIGHTS_STATUSES = ["own", "licensed", "yotto_original", "reference"] as const;
+export type RightsStatus = (typeof RIGHTS_STATUSES)[number];
+export const RIGHTS_LABELS: Record<RightsStatus, string> = {
+  own: "依頼主のもの",
+  licensed: "許諾あり",
+  yotto_original: "YOTTO 制作",
+  reference: "参考（ポイントなし）",
+};
+
+export function rightsStatusOr(v: unknown, fallback: RightsStatus = "own"): RightsStatus {
+  return (RIGHTS_STATUSES as readonly string[]).includes(String(v)) ? (v as RightsStatus) : fallback;
+}
+
+/** YYYY-MM-DD なら返す。空・不正は null（期限なし）。 */
+export function dateOrNull(v: unknown): string | null {
+  const s = String(v ?? "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const d = new Date(`${s}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s ? null : s;
+}
+
+/** 回答者に出してよい候補か。期限（日本時間のその日まで）を過ぎたら出さない。 */
+export function itemUsable(item: { rights_until?: string | null }, todayJst: string): boolean {
+  return !item.rights_until || item.rights_until >= todayJst;
+}
+
+/**
+ * 動画設計図の項目。動画づくり（別プロジェクト）からそのまま入れられる形。
+ * 知らないキーは捨てる。文字は 200 字まで、message_order は 8 個まで。
+ */
+export const PARAM_KEYS = [
+  "blueprint_id",
+  "variant_id",
+  "industry",
+  "objective",
+  "hook_type",
+  "hook_copy",
+  "actor_type",
+  "visual_style",
+  "offer",
+  "cta",
+  "brand_name",
+  "test_variable",
+] as const;
+export const PARAM_LABELS: Record<(typeof PARAM_KEYS)[number] | "message_order" | "duration_sec", string> = {
+  blueprint_id: "設計図",
+  variant_id: "案",
+  industry: "業種",
+  objective: "目的",
+  hook_type: "冒頭の型",
+  hook_copy: "冒頭のセリフ",
+  actor_type: "人物",
+  visual_style: "見た目",
+  offer: "オファー",
+  cta: "CTA",
+  brand_name: "ブランド",
+  test_variable: "比べるもの",
+  message_order: "構成",
+  duration_sec: "尺",
+};
+
+export function cleanParams(raw: unknown): Record<string, string | number | string[]> {
+  const out: Record<string, string | number | string[]> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  const r = raw as Record<string, unknown>;
+  for (const k of PARAM_KEYS) {
+    const v = r[k];
+    if (typeof v === "string" && v.trim()) out[k] = v.trim().slice(0, 200);
+  }
+  const order = r.message_order;
+  const list = Array.isArray(order) ? order : typeof order === "string" ? order.split(/[→>,、\s]+/) : [];
+  const cleaned = list.map((x) => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 8);
+  if (cleaned.length) out.message_order = cleaned;
+  const dur = Number(r.duration_sec);
+  if (Number.isFinite(dur) && dur > 0 && dur <= 600) out.duration_sec = Math.round(dur * 10) / 10;
+  return out;
+}
+
+/** CSV の 1 マス。=+-@ で始まる値は式にされないよう ' を前に付ける。 */
+export function csvCell(v: unknown): string {
+  let s = v === null || v === undefined ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** 評価の CSV。LINE の ID は出さず、テストの中での通し番号（回答者 1, 2…）にする。BOM 付き（Excel で文字化けしない）。 */
+export function ratingsCsv(
+  test: { kind: ShortTestKind; compare?: string | null },
+  items: Array<{ id: string; label: string; duration_sec: number | null; rights_status?: string; params?: Record<string, unknown> }>,
+  ratings: Array<ShortRatingLike & { created_at: string }>
+): string {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const people = new Map<string, number>();
+  const paramKeys = [...PARAM_KEYS, "message_order"] as const;
+  const head = [
+    "回答者", "候補", "比べた相手", "答え", "見た秒数", "動画の秒数", "見た割合", "2回目", "お店から",
+    "性別", "年齢", "都道府県", "日時", "権利", "比べるもの",
+    ...paramKeys.map((k) => PARAM_LABELS[k]),
+  ];
+  const lines = [head.map(csvCell).join(",")];
+  for (const r of ratings) {
+    if (!people.has(r.line_user_id)) people.set(r.line_user_id, people.size + 1);
+    const it = byId.get(r.item_id);
+    const other = r.other_item_id ? byId.get(r.other_item_id) : undefined;
+    const sec = r.watch_ms === null || r.watch_ms === undefined ? null : Math.round(r.watch_ms / 100) / 10;
+    const dur = it?.duration_sec ?? null;
+    const ratio = sec !== null && dur ? Math.min(1, Math.round((sec / dur) * 100) / 100) : null;
+    const verdict = r.verdict === "keep" ? "見たい" : r.verdict === "skip" ? "飛ばす" : "選んだ";
+    const at = new Date(new Date(r.created_at).getTime() + 9 * 3600_000).toISOString().slice(0, 16).replace("T", " ");
+    const p = (it?.params ?? {}) as Record<string, unknown>;
+    lines.push(
+      [
+        people.get(r.line_user_id), it?.label ?? r.item_id, other?.label ?? "", verdict, sec, dur, ratio,
+        r.is_repeat ? "1" : "", r.via_shop ? "1" : "", r.gender ?? "", r.age ?? "", r.prefecture ?? "", at,
+        it?.rights_status ?? "", test.compare ?? "",
+        ...paramKeys.map((k) => (Array.isArray(p[k]) ? (p[k] as unknown[]).join("→") : (p[k] as string | undefined) ?? "")),
+      ].map(csvCell).join(",")
+    );
+  }
+  return `﻿${lines.join("\r\n")}\r\n`;
+}

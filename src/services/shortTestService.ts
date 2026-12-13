@@ -1,7 +1,12 @@
 import { jstDateString } from "../lib/dailyQueue";
 import { HttpError } from "../lib/http";
 import {
+  type RightsStatus,
   type ShortCard,
+  cleanParams,
+  dateOrNull,
+  itemUsable,
+  rightsStatusOr,
   ageOn,
   buildFeed,
   checkRating,
@@ -61,7 +66,10 @@ export interface IntakeInput {
   target?: unknown;
   goalPerItem?: unknown;
   note?: string;
-  items?: Array<{ label?: string; url?: string; durationSec?: unknown }>;
+  /** このテストで比べるもの（例 hook_copy・actor_type・whole） */
+  compare?: string;
+  /** 権利。既定は yotto_original（動画づくりが作った検証動画）。reference は受けない */
+  items?: Array<{ label?: string; url?: string; durationSec?: unknown; rightsStatus?: string; rightsUntil?: string; rightsNote?: string; params?: unknown }>;
 }
 
 let lastRefillAt = 0;
@@ -78,7 +86,7 @@ export const shortTestService = {
     await this.refillIfDue();
     const tests = await shortTestRepository.listActive();
     const testIds = tests.map((t) => t.id);
-    const [items, profile, userRatings, todayCount, countRows, memberships] = await Promise.all([
+    const [allItems, profile, userRatings, todayCount, countRows, memberships] = await Promise.all([
       shortTestRepository.listItems(testIds),
       shortTestRepository.getProfile(lineUserId),
       shortTestRepository.listUserRatings(lineUserId, testIds),
@@ -86,6 +94,8 @@ export const shortTestService = {
       shortTestRepository.listCountRows(testIds),
       shortShopRepository.listMemberships(lineUserId),
     ]);
+    // 使える期限を過ぎた候補は出さない（migration 126）
+    const items = allItems.filter((i) => itemUsable(i, today));
     const itemCounts = countInTarget(tests, countRows);
     const todayPaid = countTodayPaid(tests, userRatings, since);
     const shopIds = new Set(memberships.map((m) => m.shop_id));
@@ -170,7 +180,7 @@ export const shortTestService = {
     const existing = await shortTestRepository.findBySource(source, sourceRef);
     if (existing) return { id: existing.id, duplicate: true };
 
-    const copied: Array<{ label: string; media_url: string; duration_sec: number | null }> = [];
+    const copied: Array<{ label: string; media_url: string; duration_sec: number | null; rights_status: RightsStatus; rights_until: string | null; rights_note: string | null; params: Record<string, unknown> }> = [];
     const stamp = `${source}/${Date.now()}`;
     for (const [i, it] of items.entries()) {
       const url = String(it.url ?? "");
@@ -185,7 +195,17 @@ export const shortTestService = {
       const ext = type.includes("webm") ? "webm" : type.includes("quicktime") ? "mov" : type.includes("png") ? "png" : type.includes("webp") ? "webp" : kind === "video" ? "mp4" : "jpg";
       const publicUrl = await shortTestRepository.uploadFile(`${stamp}-${i + 1}.${ext}`, buf, type.split(";")[0] ?? type);
       const dur = Number(it.durationSec);
-      copied.push({ label: String(it.label ?? `候補 ${i + 1}`).slice(0, 40), media_url: publicUrl, duration_sec: Number.isFinite(dur) && dur > 0 ? Math.min(600, dur) : null });
+      const rights = rightsStatusOr(it.rightsStatus, "yotto_original");
+      copied.push({
+        label: String(it.label ?? `候補 ${i + 1}`).slice(0, 40),
+        media_url: publicUrl,
+        duration_sec: Number.isFinite(dur) && dur > 0 ? Math.min(600, dur) : null,
+        // ポイント付きで出すので、参考（他人の動画）は受けない
+        rights_status: rights === "reference" ? "yotto_original" : rights,
+        rights_until: dateOrNull(it.rightsUntil),
+        rights_note: it.rightsNote ? String(it.rightsNote).slice(0, 200) : null,
+        params: cleanParams(it.params),
+      });
     }
 
     const goal = Math.round(Number(input.goalPerItem));
@@ -201,9 +221,10 @@ export const shortTestService = {
       note: input.note ? String(input.note).slice(0, 500) : null,
       source,
       source_ref: sourceRef,
+      compare: input.compare ? String(input.compare).trim().slice(0, 40) || null : null,
     });
     for (const [i, c] of copied.entries()) {
-      await shortTestRepository.addItem({ test_id: test.id, label: c.label, media_url: c.media_url, poster_url: null, duration_sec: c.duration_sec, sort_order: i });
+      await shortTestRepository.addItem({ test_id: test.id, poster_url: null, sort_order: i, ...c });
     }
     lastRefillAt = 0;
     return { id: test.id, duplicate: false };
@@ -239,7 +260,7 @@ export const shortTestService = {
 
     const check = checkRating({
       test,
-      testItemIds: items.map((i) => i.id),
+      testItemIds: items.filter((i) => itemUsable(i, today)).map((i) => i.id),
       itemId: input.itemId,
       otherItemId: input.otherItemId,
       verdict: input.verdict,

@@ -11545,14 +11545,16 @@ function encode_char(c) {
     ; __append(escapeFn( v.goal_per_item ))
     ; __append("\" style=\"width:120px\">\n  </div>\n  <div class=\"form-group\">\n    <label>1 評価のポイント（0〜3）</label>\n    <input type=\"number\" name=\"reward_points\" min=\"0\" max=\"3\" value=\"")
     ; __append(escapeFn( v.reward_points ))
-    ; __append("\" style=\"width:120px\">\n  </div>\n</div>\n<div class=\"form-group\">\n  <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>\n  <textarea name=\"note\" rows=\"2\" style=\"width:100%\">")
+    ; __append("\" style=\"width:120px\">\n  </div>\n</div>\n<div class=\"form-group\">\n  <label>比べるもの（任意・例 冒頭のセリフ / 人物 / 広告まるごと）</label>\n  <input type=\"text\" name=\"compare\" maxlength=\"40\" value=\"")
+    ; __append(escapeFn( v.compare || '' ))
+    ; __append("\" style=\"width:100%\">\n</div>\n<div class=\"form-group\">\n  <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>\n  <textarea name=\"note\" rows=\"2\" style=\"width:100%\">")
     ; __append(escapeFn( v.note || '' ))
     ; __append("</textarea>\n</div>\n")
   return __output;
 
 } as CompiledTemplate,
   "admin/short-tests/detail": function (locals, escapeFn, include, rethrow) {
-  const { GENDER_LABELS, MEDIUM_LABELS, PREFECTURES, STATUS_LABELS, est, items, result, s, test, title } = (locals || {});
+  const { GENDER_LABELS, MEDIUM_LABELS, PARAM_LABELS, PREFECTURES, RIGHTS_LABELS, STATUS_LABELS, est, items, result, s, test, title, todayJst } = (locals || {});
 
 escapeFn = escapeFn || function (markup) {
   return markup == undefined
@@ -11648,6 +11650,10 @@ function encode_char(c) {
     ; __append(" 件。2 回目の評価そのものは数えない。</span>\n    </details>\n  </p>\n  ")
     ;  if (result.used === 0) { 
     ; __append("\n    <p style=\"color:#777\">まだ評価がありません。</p>\n  ")
+    ;  } else { 
+    ; __append("\n    <p style=\"margin-bottom:8px\"><a href=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/ratings.csv\" class=\"btn-secondary\" style=\"font-size:13px\">CSV</a></p>\n  ")
     ;  } 
     ; __append("\n  <div style=\"display:flex;flex-direction:column;gap:8px\">\n    ")
     ;  for (const r of result.items) { 
@@ -11717,7 +11723,9 @@ function encode_char(c) {
     ;  } 
     ; __append("\n</div>\n\n<div class=\"card\" style=\"margin-bottom:1rem\">\n  <h3 style=\"margin-bottom:.5rem\">候補</h3>\n  <div style=\"display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px\">\n    ")
     ;  for (const it of items) { 
-    ; __append("\n      <div style=\"width:120px\">\n        <div style=\"aspect-ratio:9/16;background:#111;border-radius:8px;overflow:hidden\">\n          ")
+    ; __append("\n      <div style=\"width:120px\" id=\"item-")
+    ; __append(escapeFn( it.id ))
+    ; __append("\">\n        <div style=\"aspect-ratio:9/16;background:#111;border-radius:8px;overflow:hidden\">\n          ")
     ;  if (isVideo) { 
     ; __append("\n            <video src=\"")
     ; __append(escapeFn( it.media_url ))
@@ -11741,6 +11749,57 @@ function encode_char(c) {
     ; __append(" 秒")
     ;  } 
     ; __append("</div>\n        ")
+    ;  const expired = it.rights_until && it.rights_until < todayJst; 
+    ; __append("\n        <div style=\"font-size:11px;color:")
+    ; __append(escapeFn( expired ? '#c0392b' : '#666' ))
+    ; __append("\">")
+    ; __append(escapeFn( RIGHTS_LABELS[it.rights_status] || it.rights_status ))
+    ;  if (it.rights_until) { 
+    ; __append(" ・ ")
+    ; __append(escapeFn( it.rights_until ))
+    ; __append(" まで")
+    ;  if (expired) { 
+    ; __append("（期限切れ・出さない）")
+    ;  } 
+    ;  } 
+    ; __append("</div>\n        ")
+    ;  for (const [k, v] of Object.entries(it.params || {})) { 
+    ; __append("\n          <div style=\"font-size:11px;color:#555;overflow-wrap:anywhere\">")
+    ; __append(escapeFn( PARAM_LABELS[k] || k ))
+    ; __append(": ")
+    ; __append(escapeFn( Array.isArray(v) ? v.join("→") : v ))
+    ; __append("</div>\n        ")
+    ;  } 
+    ; __append("\n        <details style=\"font-size:12px\">\n          <summary style=\"cursor:pointer\">権利・設計図</summary>\n          <form method=\"POST\" action=\"/admin/short-tests/")
+    ; __append(escapeFn( test.id ))
+    ; __append("/items/")
+    ; __append(escapeFn( it.id ))
+    ; __append("/meta\" style=\"display:flex;flex-direction:column;gap:4px;margin-top:4px;width:240px;background:#fff;position:relative;z-index:1\">\n            <select name=\"rights_status\">\n              ")
+    ;  for (const [k, label] of Object.entries(RIGHTS_LABELS)) { 
+    ; __append("<option value=\"")
+    ; __append(escapeFn( k ))
+    ; __append("\" ")
+    ; __append(escapeFn( it.rights_status === k ? 'selected' : '' ))
+    ; __append(">")
+    ; __append(escapeFn( label ))
+    ; __append("</option>")
+    ;  } 
+    ; __append("\n            </select>\n            <label>使える期限<input type=\"date\" name=\"rights_until\" value=\"")
+    ; __append(escapeFn( it.rights_until || '' ))
+    ; __append("\"></label>\n            <input type=\"text\" name=\"rights_note\" maxlength=\"200\" placeholder=\"権利のメモ（許諾の相手など）\" value=\"")
+    ; __append(escapeFn( it.rights_note || '' ))
+    ; __append("\">\n            ")
+    ;  for (const k of ["test_variable", "hook_type", "hook_copy", "actor_type", "message_order", "offer", "cta", "industry", "objective", "visual_style", "blueprint_id", "variant_id"]) { const v = (it.params || {})[k]; 
+    ; __append("\n              <input type=\"text\" name=\"")
+    ; __append(escapeFn( k ))
+    ; __append("\" placeholder=\"")
+    ; __append(escapeFn( PARAM_LABELS[k] ))
+    ; __append(escapeFn( k === 'message_order' ? '（悩み→解決→CTA）' : '' ))
+    ; __append("\" value=\"")
+    ; __append(escapeFn( Array.isArray(v) ? v.join('→') : (v || '') ))
+    ; __append("\" maxlength=\"200\">\n            ")
+    ;  } 
+    ; __append("\n            <button class=\"btn-secondary\" type=\"submit\" style=\"font-size:12px\">保存</button>\n          </form>\n        </details>\n        ")
     ;  if (test.status === "draft") { 
     ; __append("\n          <form method=\"POST\" action=\"/admin/short-tests/")
     ; __append(escapeFn( test.id ))

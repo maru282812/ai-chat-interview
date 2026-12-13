@@ -352,6 +352,8 @@ adminRoutes.post("/short-tests/:id/status/:status", asyncHandler(shortTestContro
 adminRoutes.post("/short-tests/:id/delete", asyncHandler(shortTestController.adminDelete));
 adminRoutes.post("/short-tests/:id/items", asyncHandler(shortTestController.adminAddItem));
 adminRoutes.post("/short-tests/:id/items/:itemId/delete", asyncHandler(shortTestController.adminRemoveItem));
+adminRoutes.post("/short-tests/:id/items/:itemId/meta", asyncHandler(shortTestController.adminItemMeta));
+adminRoutes.get("/short-tests/:id/ratings.csv", asyncHandler(shortTestController.adminCsv));
 adminRoutes.post("/short-tests/:id/upload-url", asyncHandler(shortTestController.adminUploadUrl));
 
 // AI 不足属性自動判定 API

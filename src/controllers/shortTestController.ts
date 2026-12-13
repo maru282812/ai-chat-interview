@@ -12,7 +12,14 @@ import {
   type ShortTestKind,
   type ShortTestMedium,
   type ShortTestStatus,
+  cleanParams,
+  dateOrNull,
+  PARAM_LABELS,
+  RIGHTS_LABELS,
+  ratingsCsv,
+  rightsStatusOr,
 } from "../lib/shortTest";
+import { jstDateString } from "../lib/dailyQueue";
 import { shortTestRepository } from "../repositories/shortTestRepository";
 import { liffAuthService } from "../services/liffAuthService";
 import { secureEquals } from "../lib/secureCompare";
@@ -86,6 +93,7 @@ function testFields(body: Record<string, unknown>) {
     goal_per_item: clampInt(body.goal_per_item, 1, 5000, 100),
     reward_points: clampInt(body.reward_points, 0, 3, 1),
     note: str(body.note).trim().slice(0, 2000) || null,
+    compare: str(body.compare).trim().slice(0, 40) || null,
   };
 }
 
@@ -269,6 +277,9 @@ export const shortTestController = {
       GENDER_LABELS,
       STATUS_LABELS,
       PREFECTURES,
+      RIGHTS_LABELS,
+      PARAM_LABELS,
+      todayJst: jstDateString(),
     });
   },
 
@@ -278,6 +289,9 @@ export const shortTestController = {
     const fields = testFields(req.body ?? {});
     // 種類（動画 / サムネ）は評価が入った後に変えると集計が壊れるので、下書きのときだけ変えられる。
     if (test.status !== "draft") fields.kind = test.kind;
+    // 参考（他人の動画）が入っているテストにはポイントを付けない（YouTube API ポリシー III.F.3.c）
+    const items = await shortTestRepository.listItems([id]);
+    if (items.some((i) => i.rights_status === "reference")) fields.reward_points = 0;
     await shortTestRepository.update(id, fields);
     res.redirect(`/admin/short-tests/${id}`);
   },
@@ -325,6 +339,38 @@ export const shortTestController = {
       return;
     }
     res.redirect(`/admin/short-tests/${id}`);
+  },
+
+  /** 候補の権利・使える期限・設計図の項目（migration 126）。 */
+  async adminItemMeta(req: Request, res: Response): Promise<void> {
+    const id = uuidOr404(req.params.id);
+    const itemId = uuidOr404(req.params.itemId);
+    const b = (req.body ?? {}) as Record<string, unknown>;
+    const test = await shortTestRepository.getById(id);
+    const items = await shortTestRepository.listItems([id]);
+    const item = items.find((i) => i.id === itemId);
+    if (!item) throw new HttpError(404, "候補がありません。");
+    let rights = rightsStatusOr(b.rights_status, item.rights_status);
+    // ポイント付きのテストに参考（他人の動画）は入れない。YouTube の埋め込みは参考のまま
+    if (item.media_url.startsWith("https://www.youtube.com/")) rights = "reference";
+    else if (rights === "reference" && test.reward_points > 0) throw new HttpError(400, "ポイント付きのテストに参考（他人の動画）は入れられません。");
+    await shortTestRepository.updateItemMeta(id, itemId, {
+      rights_status: rights,
+      rights_until: dateOrNull(b.rights_until),
+      rights_note: str(b.rights_note).trim().slice(0, 200) || null,
+      params: cleanParams(b),
+    });
+    res.redirect(`/admin/short-tests/${id}#item-${itemId}`);
+  },
+
+  /** 評価の CSV（LINE の ID は出さず、テストごとの通し番号にする）。 */
+  async adminCsv(req: Request, res: Response): Promise<void> {
+    const id = uuidOr404(req.params.id);
+    const test = await shortTestRepository.getById(id);
+    const [items, ratings] = await Promise.all([shortTestRepository.listItems([id]), shortTestRepository.listTestRatings(id)]);
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="short-test-${id.slice(0, 8)}.csv"`);
+    res.send(ratingsCsv(test, items, ratings));
   },
 
   async adminRemoveItem(req: Request, res: Response): Promise<void> {
