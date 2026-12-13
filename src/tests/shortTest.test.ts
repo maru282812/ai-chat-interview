@@ -292,3 +292,55 @@ test("ポイントの無いテスト（YouTube）は今日のポイントの残�
   const rows = [rating({ test_id: "y1", item_id: "y", pair_key: "y", via_shop: true, created_at: "2026-12-12T01:00:00Z" })];
   assert.equal(countTodayPaid([yt], rows, "2026-12-11T15:00:00Z"), 0);
 });
+
+test("権利: 期限の日まで出し、過ぎたら出さない", async () => {
+  const { itemUsable } = await import("../lib/shortTest");
+  assert.equal(itemUsable({ rights_until: null }, "2026-12-13"), true);
+  assert.equal(itemUsable({ rights_until: "2026-12-13" }, "2026-12-13"), true);
+  assert.equal(itemUsable({ rights_until: "2026-12-12" }, "2026-12-13"), false);
+});
+test("権利: 日付は正しい YYYY-MM-DD だけ", async () => {
+  const { dateOrNull } = await import("../lib/shortTest");
+  assert.equal(dateOrNull("2026-12-31"), "2026-12-31");
+  assert.equal(dateOrNull("2026-02-30"), null);
+  assert.equal(dateOrNull(""), null);
+  assert.equal(dateOrNull("12/31"), null);
+});
+test("権利: 権利は決まった値だけ", async () => {
+  const { rightsStatusOr } = await import("../lib/shortTest");
+  assert.equal(rightsStatusOr("licensed"), "licensed");
+  assert.equal(rightsStatusOr("x"), "own");
+  assert.equal(rightsStatusOr(undefined, "yotto_original"), "yotto_original");
+});
+test("権利: 設計図は知らないキーを捨て、構成は矢印で分ける", async () => {
+  const { cleanParams } = await import("../lib/shortTest");
+  assert.deepEqual(cleanParams({ hook_copy: " 毎朝セット大変？ ", evil: "x", message_order: "悩み→解決→CTA", duration_sec: "20" }), {
+    hook_copy: "毎朝セット大変？",
+    message_order: ["悩み", "解決", "CTA"],
+    duration_sec: 20,
+  });
+  assert.deepEqual(cleanParams(null), {});
+  assert.deepEqual(cleanParams(["a"]), {});
+});
+test("権利: CSV は LINE の ID を出さず通し番号・式にならない・BOM 付き", async () => {
+  const { ratingsCsv } = await import("../lib/shortTest");
+  const items = [
+    { id: "i1", label: "=A", duration_sec: 10, rights_status: "own", params: { hook_copy: "悩み", message_order: ["悩み", "CTA"] } },
+    { id: "i2", label: "B", duration_sec: null },
+  ];
+  const base = { test_id: "t", other_item_id: null, is_repeat: false, pair_key: "p", gender: "female", age: 30, prefecture: "宮城県" };
+  const csv = ratingsCsv({ kind: "video", compare: "hook_copy" }, items, [
+    { ...base, item_id: "i1", line_user_id: "Uaaa", verdict: "keep", watch_ms: 5000, created_at: "2026-12-13T00:00:00Z" },
+    { ...base, item_id: "i2", line_user_id: "Ubbb", verdict: "skip", watch_ms: null, created_at: "2026-12-13T01:00:00Z" },
+    { ...base, item_id: "i2", line_user_id: "Uaaa", verdict: "keep", watch_ms: 1000, created_at: "2026-12-13T02:00:00Z" },
+  ]);
+  assert.ok(csv.startsWith("﻿回答者,"));
+  assert.ok(!csv.includes("Uaaa") && !csv.includes("Ubbb"));
+  const rows = csv.trim().split("\r\n");
+  assert.equal(rows.length, 4);
+  assert.ok(rows[1]!.startsWith("1,'=A,,見たい,5,10,0.5,"));
+  assert.ok(rows[1]!.includes("2026-12-13 09:00"));
+  assert.ok(rows[1]!.includes("悩み→CTA"));
+  assert.ok(rows[2]!.startsWith("2,B,,飛ばす,,,"));
+  assert.ok(rows[3]!.startsWith("1,B,"));
+});

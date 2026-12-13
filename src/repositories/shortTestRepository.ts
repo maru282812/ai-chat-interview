@@ -2,6 +2,7 @@ import { supabase } from "../config/supabase";
 import type {
   ShortItemLike,
   ShortRatingLike,
+  RightsStatus,
   ShortTarget,
   ShortTestKind,
   ShortTestMedium,
@@ -31,6 +32,7 @@ export interface ShortTest {
   source: string;
   source_ref: string | null;
   shop_id: string | null;
+  compare: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -39,6 +41,10 @@ export interface ShortTestItem extends ShortItemLike {
   label: string;
   media_url: string;
   poster_url: string | null;
+  rights_status: RightsStatus;
+  rights_until: string | null;
+  rights_note: string | null;
+  params: Record<string, unknown>;
   created_at: string;
 }
 
@@ -135,8 +141,22 @@ export const shortTestRepository = {
     poster_url: string | null;
     duration_sec: number | null;
     sort_order: number;
+    rights_status?: RightsStatus;
+    rights_until?: string | null;
+    rights_note?: string | null;
+    params?: Record<string, unknown>;
   }): Promise<void> {
     const { error } = await supabase.from("short_test_items").insert(input);
+    throwIfError(error);
+  },
+
+  /** 権利・期限・設計図の項目だけ変える（評価の比べ方は変わらないので、出している途中でも変えてよい）。 */
+  async updateItemMeta(
+    testId: string,
+    itemId: string,
+    fields: { rights_status: RightsStatus; rights_until: string | null; rights_note: string | null; params: Record<string, unknown> }
+  ): Promise<void> {
+    const { error } = await supabase.from("short_test_items").update(fields).eq("id", itemId).eq("test_id", testId);
     throwIfError(error);
   },
 
