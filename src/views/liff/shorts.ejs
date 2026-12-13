@@ -22,6 +22,9 @@
       .prog i { display: block; height: 100%; width: 0; background: #fff; transition: width .2s linear; }
       .view { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
       video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+      /* YouTube の動画（お店が探して選んだもの）は埋め込みのプレーヤー。ポイントなし */
+      .yt { position: absolute; inset: 0; }
+      .yt iframe { width: 100%; height: 100%; border: 0; }
       .tap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
       .tap button { background: rgba(255,255,255,.92); color: #111; border: 0; border-radius: 99px;
         min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 800; }
@@ -124,6 +127,7 @@
       }
 
       function message(html) {
+        stopYt();
         $("foot").hidden = true;
         $("pt").hidden = true;
         $("prog").style.width = "0";
@@ -131,7 +135,36 @@
         $("view").innerHTML = '<div class="msg">' + html + "</div>";
       }
 
+      // ── YouTube の埋め込み（IFrame API）。見た秒数は再生中の経過時間で数える ──
+      let ytPlayer = null;
+      let ytTimer = null;
+      let ytApi = null;
+      function loadYtApi() {
+        if (ytApi) return ytApi;
+        ytApi = new Promise((resolve) => {
+          if (window.YT && window.YT.Player) { resolve(window.YT); return; }
+          const prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function () { if (prev) prev(); resolve(window.YT); };
+          const tag = document.createElement("script");
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+        });
+        return ytApi;
+      }
+      function stopYt() {
+        if (ytTimer) { clearInterval(ytTimer); ytTimer = null; }
+        if (ytPlayer) { try { ytPlayer.destroy(); } catch (_) {} ytPlayer = null; }
+      }
+      function ytDuration(card) {
+        if (card.items[0].durationSec) return card.items[0].durationSec;
+        try { const d = ytPlayer && ytPlayer.getDuration(); return d > 0 ? d : null; } catch (_) { return null; }
+      }
+
       function need(card) {
+        if (card.items[0].youtubeId) {
+          const yd = ytDuration(card);
+          return yd ? Math.min(minWatchMs, yd * 1000 * 0.9) : minWatchMs;
+        }
         const d = card.items[0].durationSec || (video.duration && isFinite(video.duration) ? video.duration : null);
         return d ? Math.min(minWatchMs, d * 1000 * 0.9) : minWatchMs;
       }
@@ -160,7 +193,58 @@
       });
       video.addEventListener("seeked", () => { lastT = video.currentTime; });
 
+      function renderYoutube(card) {
+        watched = 0;
+        unlocked = false;
+        video.pause();
+        const view = $("view");
+        view.innerHTML = '<div class="yt"><div id="ytp"></div></div>';
+        const play = () => {
+          started = true;
+          void loadYtApi().then((YT) => {
+            if (cards[idx] !== card) return;
+            ytPlayer = new YT.Player("ytp", {
+              videoId: card.items[0].youtubeId,
+              playerVars: { playsinline: 1, rel: 0, autoplay: 1, controls: 1 },
+              events: { onReady: (e) => { try { e.target.playVideo(); } catch (_) {} } },
+            });
+            let last = Date.now();
+            ytTimer = setInterval(() => {
+              const now = Date.now();
+              let state = -1;
+              try { state = ytPlayer.getPlayerState(); } catch (_) {}
+              if (state === 1) watched += Math.min(1000, now - last);
+              last = now;
+              try {
+                const d = ytDuration(card);
+                const t = ytPlayer.getCurrentTime();
+                if (d) $("prog").style.width = Math.min(100, (t / d) * 100) + "%";
+              } catch (_) {}
+              unlockButtons(card);
+            }, 250);
+          });
+        };
+        if (started) play();
+        else {
+          const tap = document.createElement("div");
+          tap.className = "tap";
+          tap.innerHTML = '<button type="button">はじめる（音が出ます）</button>';
+          tap.querySelector("button").addEventListener("click", () => { tap.remove(); play(); });
+          view.appendChild(tap);
+        }
+        const foot = $("foot");
+        foot.hidden = false;
+        foot.innerHTML =
+          '<p class="q">' + esc(card.question) + "</p>" +
+          '<div class="btns"><button type="button" class="ng" id="ng" aria-label="飛ばす" disabled>' + NG + "</button>" +
+          '<button type="button" class="ok" id="ok" aria-label="続けて見たい" disabled>' + OK + "</button></div>" +
+          '<div class="lbl"><span>飛ばす</span><span>見たい</span></div>';
+        $("ok").addEventListener("click", () => submitVideo(card, "keep"));
+        $("ng").addEventListener("click", () => submitVideo(card, "skip"));
+      }
+
       function renderVideo(card) {
+        if (card.items[0].youtubeId) { renderYoutube(card); return; }
         watched = 0;
         lastT = null;
         unlocked = false;
@@ -227,6 +311,7 @@
       }
 
       function render() {
+        stopYt();
         const card = cards[idx];
         if (!card) { void load(); return; }
         // 条件に合う人向けの動画が先（ポイントあり）。そのあとはポイントなしで判定だけ
@@ -298,6 +383,7 @@
 
       // お店の質問を全部答えたときのお礼。お店で見せてもらう画面
       function showReward(r) {
+        stopYt();
         rewardShown = true;
         $("foot").hidden = true;
         $("pt").hidden = true;

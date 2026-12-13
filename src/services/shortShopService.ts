@@ -8,9 +8,12 @@ import {
   checkShopItems,
   cleanReward,
   isShopMediaUrl,
+  isYoutubeId,
   kindOfUrls,
   newShopCode,
   shopJoinUrl,
+  youtubeThumb,
+  youtubeUrl,
 } from "../lib/shortShop";
 import { type ShortShop, shortShopRepository, shortTestRepository } from "../repositories/shortTestRepository";
 import { lineMessagingService } from "./lineMessagingService";
@@ -46,6 +49,8 @@ export interface ShopTestView {
   kind: "video" | "thumbnail";
   question: string | null;
   status: string;
+  /** youtube = お店が探して選んだ YouTube の動画（ポイント・お礼なし）/ upload = お店が上げた写真・動画 */
+  source: "youtube" | "upload";
   createdAt: string;
   goalPerItem: number;
   items: Array<{
@@ -159,6 +164,50 @@ export const shortShopService = {
     return { id: test.id };
   },
 
+  /**
+   * お店が YouTube で探して選んだ動画で聞く。埋め込みのプレーヤーでそのまま見せる。
+   * YouTube API 開発者ポリシー III.F.3.c のため、ポイントもお礼も付けない（reward_points = 0）。
+   */
+  async createYoutubeTest(input: {
+    shopRef?: unknown;
+    question?: unknown;
+    videos?: Array<{ videoId?: unknown; title?: unknown; durationSec?: unknown }>;
+  }): Promise<{ id: string }> {
+    const shop = await requireShop(input.shopRef);
+    const videos = Array.isArray(input.videos) ? input.videos : [];
+    if (videos.length < 1) throw new HttpError(400, "動画を選んでください。");
+    if (videos.length > 4) throw new HttpError(400, "動画は 4 本までです。");
+    if (!videos.every((v) => isYoutubeId(v?.videoId))) throw new HttpError(400, "動画の ID が不正です。");
+    const question = typeof input.question === "string" && input.question.trim() ? input.question.trim().slice(0, 60) : null;
+    const test = await shortTestRepository.create({
+      title: question ?? "続けて見たい？",
+      kind: "video",
+      medium: "youtube",
+      question_text: question,
+      target: {},
+      goal_per_item: SHOP_DEFAULT_GOAL,
+      reward_points: 0,
+      status: "active",
+      note: `ミセトモ（YouTube）: ${shop.name}`,
+      source: MISETOMO,
+      source_ref: crypto.randomUUID(),
+      shop_id: shop.id,
+    });
+    for (const [i, v] of videos.entries()) {
+      const id = v.videoId as string;
+      const dur = Number(v?.durationSec);
+      await shortTestRepository.addItem({
+        test_id: test.id,
+        label: String.fromCharCode(65 + i),
+        media_url: youtubeUrl(id),
+        poster_url: youtubeThumb(id),
+        duration_sec: Number.isFinite(dur) && dur > 0 ? Math.min(600, Math.round(dur)) : null,
+        sort_order: i,
+      });
+    }
+    return { id: test.id };
+  },
+
   /** お店に返す結果。常連の結果が本体、ほかの Hibi 会員（ポイントなし）は参考。 */
   async summary(input: { shopRef?: unknown }): Promise<{ shop: ShopView; tests: ShopTestView[] }> {
     const shop = await requireShop(input.shopRef);
@@ -178,6 +227,7 @@ export const shortShopService = {
         kind: t.kind,
         question: t.question_text,
         status: t.status,
+        source: t.medium === "youtube" ? "youtube" : "upload",
         createdAt: t.created_at,
         goalPerItem: t.goal_per_item,
         items: its.map((it) => ({

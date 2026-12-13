@@ -158,14 +158,20 @@ export function countInTarget(
   return counts;
 }
 
-/** 今日のポイント付きの評価の数（今日の評価のうち、そのテストの条件に合っていたもの）。 */
+/**
+ * 今日のポイント付きの評価の数（今日の評価のうち、そのテストの条件に合っていたもの）。
+ * ポイントの無いテスト（reward_points = 0。YouTube の動画など）は数えない。
+ */
 export function countTodayPaid(
-  tests: Array<Pick<ShortTestLike, "id" | "target" | "shop_id">>,
+  tests: Array<Pick<ShortTestLike, "id" | "target" | "shop_id"> & { reward_points?: number }>,
   userRatings: ShortRatingLike[],
   sinceIso: string
 ): number {
   const testById = new Map(tests.map((t) => [t.id, t]));
-  return userRatings.filter((r) => r.created_at >= sinceIso && rowInTarget(testById.get(r.test_id), r)).length;
+  return userRatings.filter((r) => {
+    const t = testById.get(r.test_id);
+    return r.created_at >= sinceIso && rowInTarget(t, r) && (t?.reward_points ?? 1) > 0;
+  }).length;
 }
 
 /** サムネの 2 枚の組み合わせを、並び順によらず 1 つに決める鍵。 */
@@ -216,6 +222,7 @@ export function buildFeed(input: {
   const shopIds = input.shopIds ?? new Set<string>();
   const room = SHORT_BATCH;
   let paidRoom = Math.max(0, SHORT_DAILY_CAP - todayPaid);
+  const noReward = new Set(tests.filter((t) => t.reward_points <= 0).map((t) => t.id));
 
   const itemsByTest = new Map<string, ShortItemLike[]>();
   for (const it of items) {
@@ -272,7 +279,9 @@ export function buildFeed(input: {
   const out: ShortCard[] = [];
   for (const c of [...shuffle(fromShop, rng), ...shuffle(targeted, rng)]) {
     if (out.length >= room) break;
-    if (paidRoom > 0) { out.push(c); paidRoom -= 1; } else { out.push({ ...c, paid: false }); }
+    // ポイントの無いテスト（YouTube の動画など）は、今日のポイントの残りを使わない
+    if (noReward.has(c.testId)) out.push(c);
+    else if (paidRoom > 0) { out.push(c); paidRoom -= 1; } else { out.push({ ...c, paid: false }); }
   }
   for (const r of repeats) {
     if (out.length >= room || paidRoom <= 0) break;

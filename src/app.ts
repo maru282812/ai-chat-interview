@@ -182,6 +182,7 @@ export function createApp() {
   app.post("/api/short-shops/upsert", asyncHandler(shortTestController.shopUpsert));
   app.post("/api/short-shops/upload-url", asyncHandler(shortTestController.shopUploadUrl));
   app.post("/api/short-shops/tests", asyncHandler(shortTestController.shopCreateTest));
+  app.post("/api/short-shops/youtube-tests", asyncHandler(shortTestController.shopCreateYoutubeTest));
   app.post("/api/short-shops/summary", asyncHandler(shortTestController.shopSummary));
   app.post("/api/short-shops/tests/close", asyncHandler(shortTestController.shopCloseTest));
   app.use("/api/mental", mentalProxyRoutes);
