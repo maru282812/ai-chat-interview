@@ -17,6 +17,9 @@ import {
   PARAM_LABELS,
   RIGHTS_LABELS,
   ratingsCsv,
+  readResult,
+  groupByParam,
+  straightLiners,
   rightsStatusOr,
 } from "../lib/shortTest";
 import { jstDateString } from "../lib/dailyQueue";
@@ -265,13 +268,22 @@ export const shortTestController = {
       shortTestRepository.listItems([id]),
       shortTestRepository.listTestRatings(id),
     ]);
-    const result = aggregate(test.kind, items, ratings, test.target, test.shop_id);
+    // 見ずに押している人（直近 30 日の動画の評価が全部同じ）を外す
+    const since = new Date(Date.now() - 30 * 86400_000).toISOString();
+    const history = test.kind === "video"
+      ? await shortTestRepository.listRecentVerdicts([...new Set(ratings.map((r) => r.line_user_id))], since)
+      : [];
+    const result = aggregate(test.kind, items, ratings, test.target, test.shop_id, straightLiners(history));
+    const read = readResult(result.items);
+    const groups = test.compare ? groupByParam(items, result.items, test.compare) : null;
     const est = estimateCost(test.kind, items.length, test.goal_per_item, test.reward_points);
     res.render("admin/short-tests/detail", {
       title: `ショート評価: ${test.title}`,
       test,
       items,
       result,
+      read,
+      groups,
       est,
       MEDIUM_LABELS,
       GENDER_LABELS,

@@ -398,6 +398,11 @@ export interface ShortItemResult {
   /** 切り口ごとの率（年代・性別） */
   byAge: Record<string, { n: number; rate: number }>;
   byGender: Record<string, { n: number; rate: number }>;
+  byPrefecture: Record<string, { n: number; rate: number }>;
+  /** 率のぶれの幅（Wilson の 95%）。n=0 は null */
+  ci: [number, number] | null;
+  /** 集計に使った「当たり」の数（見たい / 選ばれた） */
+  hit: number;
 }
 
 export interface ShortResult {
@@ -410,6 +415,8 @@ export interface ShortResult {
   used: number;
   droppedLowAttention: number;
   droppedInconsistent: number;
+  /** どの動画にも同じ答えしかしない人（見ずに押している）の評価 */
+  droppedStraight: number;
   people: number;
 }
 
@@ -427,10 +434,10 @@ function toRates(map: Record<string, { n: number; hit: number }>): Record<string
 }
 
 function summarize(kind: ShortTestKind, items: ShortItemLike[], used: ShortRatingLike[]): ShortItemResult[] {
-  const acc = new Map<string, { n: number; hit: number; watch: number; watchN: number; age: Record<string, { n: number; hit: number }>; gender: Record<string, { n: number; hit: number }> }>();
+  const acc = new Map<string, { n: number; hit: number; watch: number; watchN: number; age: Record<string, { n: number; hit: number }>; gender: Record<string, { n: number; hit: number }>; pref: Record<string, { n: number; hit: number }> }>();
   const get = (id: string) => {
     let a = acc.get(id);
-    if (!a) { a = { n: 0, hit: 0, watch: 0, watchN: 0, age: {}, gender: {} }; acc.set(id, a); }
+    if (!a) { a = { n: 0, hit: 0, watch: 0, watchN: 0, age: {}, gender: {}, pref: {} }; acc.set(id, a); }
     return a;
   };
   const count = (id: string, hit: boolean, r: ShortRatingLike) => {
@@ -439,6 +446,7 @@ function summarize(kind: ShortTestKind, items: ShortItemLike[], used: ShortRatin
     if (hit) a.hit += 1;
     addTo(a.age, ageBand(r.age), hit);
     addTo(a.gender, GENDER_LABELS[r.gender ?? ""] ?? "不明", hit);
+    addTo(a.pref, r.prefecture || "不明", hit);
   };
   for (const r of used) {
     if (kind === "video") {
@@ -458,6 +466,9 @@ function summarize(kind: ShortTestKind, items: ShortItemLike[], used: ShortRatin
       avgWatchSec: a && a.watchN > 0 ? Math.round(a.watch / a.watchN / 100) / 10 : null,
       byAge: toRates(a?.age ?? {}),
       byGender: toRates(a?.gender ?? {}),
+      byPrefecture: toRates(a?.pref ?? {}),
+      ci: a && a.n > 0 ? wilson(a.hit, a.n) : null,
+      hit: a?.hit ?? 0,
     };
   });
 }
@@ -471,17 +482,20 @@ export function aggregate(
   items: ShortItemLike[],
   ratings: ShortRatingLike[],
   target: ShortTarget | null = null,
-  shopId: string | null = null
+  shopId: string | null = null,
+  straight: Set<string> = new Set()
 ): ShortResult {
   const bad = inconsistentUsers(ratings);
   const durations = new Map(items.map((i) => [i.id, i.duration_sec]));
   const originals = ratings.filter((r) => !r.is_repeat);
   let droppedLow = 0;
   let droppedInc = 0;
+  let droppedStraight = 0;
   const used: ShortRatingLike[] = [];
   const others: ShortRatingLike[] = [];
   for (const r of originals) {
     if (bad.has(r.line_user_id)) { droppedInc += 1; continue; }
+    if (straight.has(r.line_user_id)) { droppedStraight += 1; continue; }
     if (kind === "video" && isLowAttention(r.watch_ms, durations.get(r.item_id) ?? null)) { droppedLow += 1; continue; }
     if (rowInTarget({ target, shop_id: shopId }, r)) used.push(r); else others.push(r);
   }
@@ -493,6 +507,7 @@ export function aggregate(
     used: used.length,
     droppedLowAttention: droppedLow,
     droppedInconsistent: droppedInc,
+    droppedStraight,
     people: new Set(used.map((r) => r.line_user_id)).size,
   };
 }
@@ -678,4 +693,109 @@ export function ratingsCsv(
     );
   }
   return `﻿${lines.join("\r\n")}\r\n`;
+}
+
+// ─── Phase 2: 差があると言えるか・比べるものごと・見ずに押す人 ──────────────
+
+/** 率の 95% のぶれの幅（Wilson）。少ない数でも 0〜1 をはみ出さない。 */
+export function wilson(hit: number, n: number, z = 1.96): [number, number] {
+  if (n <= 0) return [0, 1];
+  const p = hit / n;
+  const d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d;
+  const h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+
+/** 2 つの率の差の z（合わせた率で割る 2 標本の比率の検定）。 */
+export function twoPropZ(h1: number, n1: number, h2: number, n2: number): number {
+  if (n1 <= 0 || n2 <= 0) return 0;
+  const p = (h1 + h2) / (n1 + n2);
+  const se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
+  return se === 0 ? 0 : (h1 / n1 - h2 / n2) / se;
+}
+
+/** 1 位と 2 位の差の読み。最低この数ずつ集まるまでは判定しない。 */
+export const SHORT_MIN_FOR_VERDICT = 20;
+
+export type ShortVerdictRead =
+  | { state: "none" }
+  | { state: "need_more"; leaderId: string; needEach: number }
+  | { state: "sure"; leaderId: string; runnerId: string; diff: number }
+  | { state: "unsure"; leaderId: string; runnerId: string; diff: number; needEach: number };
+
+/**
+ * 結果の読み。1 位と 2 位の差が 95% で言えるか。
+ * 言えないときは、今の率のまま集めたら 1 候補あたり何件で言えそうか（needEach）も出す（目安）。
+ */
+export function readResult(results: Array<Pick<ShortItemResult, "itemId" | "n" | "hit" | "rate">>): ShortVerdictRead {
+  const ranked = results.filter((r) => r.n > 0 && r.rate !== null).sort((a, b) => (b.rate ?? 0) - (a.rate ?? 0));
+  const top = ranked[0];
+  if (!top) return { state: "none" };
+  const second = ranked[1];
+  if (!second) return { state: "none" };
+  if (top.n < SHORT_MIN_FOR_VERDICT || second.n < SHORT_MIN_FOR_VERDICT) {
+    return { state: "need_more", leaderId: top.itemId, needEach: SHORT_MIN_FOR_VERDICT };
+  }
+  const diff = (top.rate ?? 0) - (second.rate ?? 0);
+  const z = twoPropZ(top.hit, top.n, second.hit, second.n);
+  if (z >= 1.96) return { state: "sure", leaderId: top.itemId, runnerId: second.itemId, diff };
+  // 同じ率のまま n を増やすと z は √n に比例して伸びる
+  const n = Math.min(top.n, second.n);
+  const needEach = z > 0 ? Math.min(100000, Math.ceil(n * (1.96 / z) ** 2)) : Number.POSITIVE_INFINITY;
+  return { state: "unsure", leaderId: top.itemId, runnerId: second.itemId, diff, needEach: Number.isFinite(needEach) ? needEach : 0 };
+}
+
+/**
+ * 比べるもの（設計図の項目）ごとにまとめる。例: compare = hook_copy なら、冒頭のセリフが同じ候補を足し合わせる。
+ * 項目が入っていない候補は「（なし）」。値が 1 種類しかなければ null（まとめる意味がない）。
+ */
+export function groupByParam(
+  items: Array<{ id: string; params?: Record<string, unknown> | null }>,
+  results: Array<Pick<ShortItemResult, "itemId" | "n" | "hit">>,
+  key: string
+): Array<{ value: string; itemIds: string[]; n: number; hit: number; rate: number | null; ci: [number, number] | null }> | null {
+  const byId = new Map(results.map((r) => [r.itemId, r]));
+  const groups = new Map<string, { itemIds: string[]; n: number; hit: number }>();
+  for (const it of items) {
+    const raw = it.params?.[key];
+    const value = Array.isArray(raw) ? raw.join("→") : raw === undefined || raw === null || raw === "" ? "（なし）" : String(raw);
+    const g = groups.get(value) ?? { itemIds: [], n: 0, hit: 0 };
+    const r = byId.get(it.id);
+    g.itemIds.push(it.id);
+    g.n += r?.n ?? 0;
+    g.hit += r?.hit ?? 0;
+    groups.set(value, g);
+  }
+  if (groups.size < 2) return null;
+  return [...groups.entries()].map(([value, g]) => ({
+    value,
+    itemIds: g.itemIds,
+    n: g.n,
+    hit: g.hit,
+    rate: g.n > 0 ? g.hit / g.n : null,
+    ci: g.n > 0 ? wilson(g.hit, g.n) : null,
+  }));
+}
+
+/** 見ずに押している人を見分けるのに要る、動画の評価の数（直近 30 日・全部のテスト） */
+export const SHORT_STRAIGHT_MIN = 12;
+
+/**
+ * どの動画にも同じ答え（全部「見たい」か全部「飛ばす」）しかしない人。
+ * 直近の動画の評価が SHORT_STRAIGHT_MIN 件以上あって、全部同じなら外す。
+ * 少ない人は判定しない（新しい人を不利にしない）。2 回目の評価は数えない。
+ */
+export function straightLiners(history: Array<Pick<ShortRatingLike, "line_user_id" | "verdict" | "is_repeat">>): Set<string> {
+  const acc = new Map<string, { n: number; keep: number }>();
+  for (const r of history) {
+    if (r.is_repeat || (r.verdict !== "keep" && r.verdict !== "skip")) continue;
+    const a = acc.get(r.line_user_id) ?? { n: 0, keep: 0 };
+    a.n += 1;
+    if (r.verdict === "keep") a.keep += 1;
+    acc.set(r.line_user_id, a);
+  }
+  const out = new Set<string>();
+  for (const [u, a] of acc) if (a.n >= SHORT_STRAIGHT_MIN && (a.keep === 0 || a.keep === a.n)) out.add(u);
+  return out;
 }
