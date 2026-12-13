@@ -11545,16 +11545,24 @@ function encode_char(c) {
     ; __append(escapeFn( v.goal_per_item ))
     ; __append("\" style=\"width:120px\">\n  </div>\n  <div class=\"form-group\">\n    <label>1 評価のポイント（0〜3）</label>\n    <input type=\"number\" name=\"reward_points\" min=\"0\" max=\"3\" value=\"")
     ; __append(escapeFn( v.reward_points ))
-    ; __append("\" style=\"width:120px\">\n  </div>\n</div>\n<div class=\"form-group\">\n  <label>比べるもの（任意・例 冒頭のセリフ / 人物 / 広告まるごと）</label>\n  <input type=\"text\" name=\"compare\" maxlength=\"40\" value=\"")
-    ; __append(escapeFn( v.compare || '' ))
-    ; __append("\" style=\"width:100%\">\n</div>\n<div class=\"form-group\">\n  <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>\n  <textarea name=\"note\" rows=\"2\" style=\"width:100%\">")
+    ; __append("\" style=\"width:120px\">\n  </div>\n</div>\n<div class=\"form-group\">\n  <label>比べるもの（任意。候補の「権利・設計図」に入れた値ごとに結果をまとめる）</label>\n  <select name=\"compare\">\n    ")
+    ;  for (const [k, label] of [["", "決めない"], ["whole", "広告まるごと"], ["hook_copy", "冒頭のセリフ"], ["hook_type", "冒頭の型"], ["actor_type", "人物"], ["message_order", "構成"], ["offer", "オファー"], ["cta", "CTA"], ["visual_style", "見た目"]]) { 
+    ; __append("\n      <option value=\"")
+    ; __append(escapeFn( k ))
+    ; __append("\" ")
+    ; __append(escapeFn( (v.compare || '') === k ? 'selected' : '' ))
+    ; __append(">")
+    ; __append(escapeFn( label ))
+    ; __append("</option>\n    ")
+    ;  } 
+    ; __append("\n  </select>\n</div>\n<div class=\"form-group\">\n  <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>\n  <textarea name=\"note\" rows=\"2\" style=\"width:100%\">")
     ; __append(escapeFn( v.note || '' ))
     ; __append("</textarea>\n</div>\n")
   return __output;
 
 } as CompiledTemplate,
   "admin/short-tests/detail": function (locals, escapeFn, include, rethrow) {
-  const { GENDER_LABELS, MEDIUM_LABELS, PARAM_LABELS, PREFECTURES, RIGHTS_LABELS, STATUS_LABELS, est, items, result, s, test, title, todayJst } = (locals || {});
+  const { GENDER_LABELS, MEDIUM_LABELS, PARAM_LABELS, PREFECTURES, RIGHTS_LABELS, STATUS_LABELS, est, groups, items, read, result, s, test, title, todayJst } = (locals || {});
 
 escapeFn = escapeFn || function (markup) {
   return markup == undefined
@@ -11642,12 +11650,14 @@ function encode_char(c) {
     ; __append("</b> 件（")
     ; __append(escapeFn( result.people ))
     ; __append(" 人）\n    ・ 外した評価 ")
-    ; __append(escapeFn( result.droppedLowAttention + result.droppedInconsistent ))
+    ; __append(escapeFn( result.droppedLowAttention + result.droppedInconsistent + result.droppedStraight ))
     ; __append(" 件\n    <details style=\"display:inline\"><summary style=\"display:inline;cursor:pointer\">?</summary>\n      <span style=\"display:block;font-size:12px;margin-top:4px\">見る秒数が短すぎる評価（3 秒未満かつ動画の半分未満）: ")
     ; __append(escapeFn( result.droppedLowAttention ))
     ; __append(" 件。同じ動画を 2 回目に出して答えが変わった人の評価: ")
     ; __append(escapeFn( result.droppedInconsistent ))
-    ; __append(" 件。2 回目の評価そのものは数えない。</span>\n    </details>\n  </p>\n  ")
+    ; __append(" 件。どの動画にも同じ答えしかしない人（直近 30 日の動画 12 本以上が全部「見たい」か全部「飛ばす」）の評価: ")
+    ; __append(escapeFn( result.droppedStraight ))
+    ; __append(" 件。2 回目の評価そのものは数えない。棒の横の細い線は 95% のぶれの幅。</span>\n    </details>\n  </p>\n  ")
     ;  if (result.used === 0) { 
     ; __append("\n    <p style=\"color:#777\">まだ評価がありません。</p>\n  ")
     ;  } else { 
@@ -11655,15 +11665,57 @@ function encode_char(c) {
     ; __append(escapeFn( test.id ))
     ; __append("/ratings.csv\" class=\"btn-secondary\" style=\"font-size:13px\">CSV</a></p>\n  ")
     ;  } 
+    ; __append("\n  ")
+    ;  if (read.state !== "none") { 
+    ; __append("\n    <p style=\"font-size:14px;margin-bottom:10px;padding:8px 10px;border-radius:8px;background:")
+    ; __append(escapeFn( read.state === 'sure' ? '#e8f6ee' : '#f4f4f4' ))
+    ; __append("\">\n      ")
+    ;  if (read.state === "sure") { 
+    ; __append("\n        <b>")
+    ; __append(escapeFn( labelOf[read.leaderId] ))
+    ; __append("</b> が ")
+    ; __append(escapeFn( labelOf[read.runnerId] ))
+    ; __append(" より ")
+    ; __append(escapeFn( Math.round(read.diff * 100) ))
+    ; __append(" ポイント上。差があると言えます（95%）\n      ")
+    ;  } else if (read.state === "unsure") { 
+    ; __append("\n        今は <b>")
+    ; __append(escapeFn( labelOf[read.leaderId] ))
+    ; __append("</b> が上ですが、まだ偶然の差かもしれません")
+    ;  if (read.needEach > 0) { 
+    ; __append("。今の率のままなら 1 候補あたり約 ")
+    ; __append(escapeFn( read.needEach.toLocaleString() ))
+    ; __append(" 件で言えそうです")
+    ;  } 
+    ; __append("\n      ")
+    ;  } else { 
+    ; __append("\n        1 候補 ")
+    ; __append(escapeFn( read.needEach ))
+    ; __append(" 件ずつ集まるまで、差は判定しません\n      ")
+    ;  } 
+    ; __append("\n    </p>\n  ")
+    ;  } 
     ; __append("\n  <div style=\"display:flex;flex-direction:column;gap:8px\">\n    ")
     ;  for (const r of result.items) { 
     ; __append("\n      <div style=\"display:grid;grid-template-columns:minmax(80px,140px) 1fr 60px 70px;gap:8px;align-items:center;font-size:14px\">\n        <span>")
     ; __append(escapeFn( labelOf[r.itemId] ))
-    ; __append("</span>\n        <div style=\"height:14px;background:#eee;border-radius:7px;overflow:hidden\"><div style=\"height:100%;width:")
+    ; __append("</span>\n        <div style=\"position:relative;height:14px;background:#eee;border-radius:7px;overflow:hidden\"><div style=\"height:100%;width:")
     ; __append(escapeFn( r.rate === null ? 0 : Math.round(r.rate * 100) ))
     ; __append("%;background:")
     ; __append(escapeFn( r.rate !== null && r.rate === best ? '#1f9d63' : '#2c6be0' ))
-    ; __append("\"></div></div>\n        <b>")
+    ; __append("\"></div>")
+    ;  if (r.ci) { 
+    ; __append("<div title=\"95%: ")
+    ; __append(escapeFn( Math.round(r.ci[0] * 100) ))
+    ; __append("〜")
+    ; __append(escapeFn( Math.round(r.ci[1] * 100) ))
+    ; __append("%\" style=\"position:absolute;top:6px;height:2px;background:#111;left:")
+    ; __append(escapeFn( (r.ci[0] * 100).toFixed(1) ))
+    ; __append("%;width:")
+    ; __append(escapeFn( ((r.ci[1] - r.ci[0]) * 100).toFixed(1) ))
+    ; __append("%\"></div>")
+    ;  } 
+    ; __append("</div>\n        <b>")
     ; __append(escapeFn( pct(r.rate) ))
     ; __append("</b>\n        <span style=\"font-size:12px;color:#666\">")
     ; __append(escapeFn( r.n ))
@@ -11676,6 +11728,24 @@ function encode_char(c) {
     ; __append("</span>\n      </div>\n    ")
     ;  } 
     ; __append("\n  </div>\n  ")
+    ;  if (groups) { 
+    ; __append("\n    <div style=\"margin-top:12px\">\n      <div style=\"font-weight:700;font-size:14px;margin-bottom:6px\">比べるもの（")
+    ; __append(escapeFn( PARAM_LABELS[test.compare] || test.compare ))
+    ; __append("）ごと</div>\n      ")
+    ;  for (const g of groups) { 
+    ; __append("\n        <div style=\"display:grid;grid-template-columns:minmax(80px,180px) 1fr 60px 70px;gap:8px;align-items:center;font-size:13px\">\n          <span style=\"overflow-wrap:anywhere\">")
+    ; __append(escapeFn( g.value ))
+    ; __append("</span>\n          <div style=\"height:10px;background:#eee;border-radius:5px;overflow:hidden\"><div style=\"height:100%;width:")
+    ; __append(escapeFn( g.rate === null ? 0 : Math.round(g.rate * 100) ))
+    ; __append("%;background:#2c6be0\"></div></div>\n          <b>")
+    ; __append(escapeFn( pct(g.rate) ))
+    ; __append("</b>\n          <span style=\"font-size:12px;color:#666\">")
+    ; __append(escapeFn( g.n ))
+    ; __append(" 件</span>\n        </div>\n      ")
+    ;  } 
+    ; __append("\n    </div>\n  ")
+    ;  } 
+    ; __append("\n  ")
     ;  if (result.othersUsed > 0) { 
     ; __append("\n    <details style=\"margin-top:12px\">\n      <summary style=\"cursor:pointer;font-weight:700\">条件外の人（ポイントなし・参考） ")
     ; __append(escapeFn( result.othersUsed ))
@@ -11719,7 +11789,31 @@ function encode_char(c) {
     ;  } 
     ; __append("\n              </tr>\n            ")
     ;  } 
-    ; __append("\n          </tbody>\n        </table>\n      </div>\n    </details>\n  ")
+    ; __append("\n          </tbody>\n        </table>\n      </div>\n    </details>\n    ")
+    ;  const prefKeys = (() => { const m = {}; for (const r of result.items) for (const [k, c] of Object.entries(r.byPrefecture || {})) m[k] = (m[k] || 0) + c.n; return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 8).map((e) => e[0]); })(); 
+    ; __append("\n    ")
+    ;  if (prefKeys.length > 1) { 
+    ; __append("\n    <details style=\"margin-top:8px\">\n      <summary style=\"cursor:pointer;font-weight:700\">都道府県別（多い 8 つ）</summary>\n      <div style=\"overflow-x:auto;margin-top:8px\">\n        <table>\n          <thead><tr><th>候補</th>")
+    ;  for (const k of prefKeys) { 
+    ; __append("<th>")
+    ; __append(escapeFn( k ))
+    ; __append("</th>")
+    ;  } 
+    ; __append("</tr></thead>\n          <tbody>\n            ")
+    ;  for (const r of result.items) { 
+    ; __append("\n              <tr>\n                <td>")
+    ; __append(escapeFn( labelOf[r.itemId] ))
+    ; __append("</td>\n                ")
+    ;  for (const k of prefKeys) { const c = (r.byPrefecture || {})[k]; 
+    ; __append("<td>")
+    ; __append(escapeFn( c ? pct(c.rate) + ' (' + c.n + ')' : '' ))
+    ; __append("</td>")
+    ;  } 
+    ; __append("\n              </tr>\n            ")
+    ;  } 
+    ; __append("\n          </tbody>\n        </table>\n      </div>\n    </details>\n    ")
+    ;  } 
+    ; __append("\n  ")
     ;  } 
     ; __append("\n</div>\n\n<div class=\"card\" style=\"margin-bottom:1rem\">\n  <h3 style=\"margin-bottom:.5rem\">候補</h3>\n  <div style=\"display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px\">\n    ")
     ;  for (const it of items) { 

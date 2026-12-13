@@ -55,8 +55,12 @@
   </div>
 </div>
 <div class="form-group">
-  <label>比べるもの（任意・例 冒頭のセリフ / 人物 / 広告まるごと）</label>
-  <input type="text" name="compare" maxlength="40" value="<%= v.compare || '' %>" style="width:100%">
+  <label>比べるもの（任意。候補の「権利・設計図」に入れた値ごとに結果をまとめる）</label>
+  <select name="compare">
+    <% for (const [k, label] of [["", "決めない"], ["whole", "広告まるごと"], ["hook_copy", "冒頭のセリフ"], ["hook_type", "冒頭の型"], ["actor_type", "人物"], ["message_order", "構成"], ["offer", "オファー"], ["cta", "CTA"], ["visual_style", "見た目"]]) { %>
+      <option value="<%= k %>" <%= (v.compare || '') === k ? 'selected' : '' %>><%= label %></option>
+    <% } %>
+  </select>
 </div>
 <div class="form-group">
   <label>メモ（依頼元・ねらいなど。回答者には見えない）</label>

@@ -187,6 +187,32 @@ export const shortTestRepository = {
     return count ?? 0;
   },
 
+  /** この人たちの直近の動画の評価（見ずに押している人の判定用）。全部のテストから。 */
+  async listRecentVerdicts(
+    lineUserIds: string[],
+    sinceIso: string
+  ): Promise<Array<Pick<ShortTestRating, "line_user_id" | "verdict" | "is_repeat">>> {
+    const out: Array<Pick<ShortTestRating, "line_user_id" | "verdict" | "is_repeat">> = [];
+    for (let i = 0; i < lineUserIds.length; i += 200) {
+      const chunk = lineUserIds.slice(i, i + 200);
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase
+          .from("short_test_ratings")
+          .select("line_user_id,verdict,is_repeat")
+          .in("line_user_id", chunk)
+          .in("verdict", ["keep", "skip"])
+          .gte("created_at", sinceIso)
+          .order("created_at", { ascending: true })
+          .range(from, from + 999);
+        throwIfError(error);
+        const rows = (data ?? []) as Array<Pick<ShortTestRating, "line_user_id" | "verdict" | "is_repeat">>;
+        out.push(...rows);
+        if (rows.length < 1000) break;
+      }
+    }
+    return out;
+  },
+
   async listTestRatings(testId: string): Promise<ShortTestRating[]> {
     const out: ShortTestRating[] = [];
     const PAGE = 1000;

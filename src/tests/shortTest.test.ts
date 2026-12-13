@@ -344,3 +344,67 @@ test("権利: CSV は LINE の ID を出さず通し番号・式にならない�
   assert.ok(rows[2]!.startsWith("2,B,,飛ばす,,,"));
   assert.ok(rows[3]!.startsWith("1,B,"));
 });
+
+test("Phase 2: ぶれの幅（Wilson）は 0〜1 に収まり、数が多いほど狭い", async () => {
+  const { wilson } = await import("../lib/shortTest");
+  const [lo1, hi1] = wilson(5, 10);
+  const [lo2, hi2] = wilson(50, 100);
+  assert.ok(lo1 < 0.5 && hi1 > 0.5 && hi2 - lo2 < hi1 - lo1);
+  const [lo0, hi0] = wilson(0, 5);
+  assert.equal(lo0, 0);
+  assert.ok(hi0 > 0 && hi0 < 1);
+});
+
+test("Phase 2: 差の読み（少ない・言える・言えない）", async () => {
+  const { readResult } = await import("../lib/shortTest");
+  assert.deepEqual(readResult([{ itemId: "a", n: 5, hit: 4, rate: 0.8 }]), { state: "none" });
+  assert.equal(readResult([{ itemId: "a", n: 10, hit: 8, rate: 0.8 }, { itemId: "b", n: 10, hit: 2, rate: 0.2 }]).state, "need_more");
+  const sure = readResult([{ itemId: "a", n: 100, hit: 70, rate: 0.7 }, { itemId: "b", n: 100, hit: 40, rate: 0.4 }]);
+  assert.equal(sure.state, "sure");
+  assert.equal(sure.state === "sure" && sure.leaderId, "a");
+  const unsure = readResult([{ itemId: "b", n: 40, hit: 20, rate: 0.5 }, { itemId: "a", n: 40, hit: 24, rate: 0.6 }]);
+  assert.equal(unsure.state, "unsure");
+  assert.ok(unsure.state === "unsure" && unsure.leaderId === "a" && unsure.needEach > 40);
+});
+
+test("Phase 2: 比べるものごとにまとめる", async () => {
+  const { groupByParam } = await import("../lib/shortTest");
+  const items = [
+    { id: "a", params: { hook_copy: "悩み" } },
+    { id: "b", params: { hook_copy: "悩み" } },
+    { id: "c", params: { hook_copy: "価格" } },
+    { id: "d", params: {} },
+  ];
+  const res = [
+    { itemId: "a", n: 10, hit: 6 },
+    { itemId: "b", n: 10, hit: 4 },
+    { itemId: "c", n: 10, hit: 9 },
+    { itemId: "d", n: 0, hit: 0 },
+  ];
+  const g = groupByParam(items, res, "hook_copy");
+  assert.ok(g);
+  const byV = Object.fromEntries(g!.map((x) => [x.value, x]));
+  assert.equal(byV["悩み"]!.n, 20);
+  assert.equal(byV["悩み"]!.rate, 0.5);
+  assert.equal(byV["価格"]!.rate, 0.9);
+  assert.equal(byV["（なし）"]!.rate, null);
+  assert.equal(groupByParam(items.slice(0, 2), res, "hook_copy"), null);
+});
+
+test("Phase 2: 見ずに押す人（12 件以上が全部同じ）を外す", async () => {
+  const { straightLiners, aggregate } = await import("../lib/shortTest");
+  const rows = (u: string, n: number, v: "keep" | "skip") => Array.from({ length: n }, () => ({ line_user_id: u, verdict: v, is_repeat: false }));
+  const s = straightLiners([
+    ...rows("Uall", 12, "keep"),
+    ...rows("Ufew", 11, "skip"),
+    ...rows("Umix", 11, "keep"), ...rows("Umix", 1, "skip"),
+  ]);
+  assert.deepEqual([...s], ["Uall"]);
+  const base = { test_id: "t", other_item_id: null, is_repeat: false, pair_key: "i1", gender: null, age: null, prefecture: null, watch_ms: 9000, created_at: "2026-12-13T00:00:00Z", item_id: "i1" };
+  const r = aggregate("video", [{ id: "i1", test_id: "t", duration_sec: 10, sort_order: 0 }], [
+    { ...base, line_user_id: "Uall", verdict: "keep" },
+    { ...base, line_user_id: "Uok", verdict: "skip" },
+  ], null, null, s);
+  assert.equal(r.droppedStraight, 1);
+  assert.equal(r.used, 1);
+});
