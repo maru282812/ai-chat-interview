@@ -1,5 +1,6 @@
 import { env } from "../config/env";
 import { openai } from "../config/openai";
+import { chatCompletionParams } from "../config/openaiModelParams";
 import {
   evaluateProjectSlotCompletion,
   getProjectAIState,
@@ -1563,7 +1564,7 @@ export const aiService = {
    * 「そのモデルが実際に返す生応答」をそのまま見せるのが用途。
    *
    * Chat Completions ではなく Responses API を使う理由:
-   * - OPENAI_MODEL は gpt-5 系（reasoning モデル）想定で、本番の会話パイプライン
+   * - OPENAI_MODEL は reasoning モデル（gpt-6 系）想定で、本番の会話パイプライン
    *   （runTextPrompt）も Responses API を使う。管理画面で本番同等の挙動を再現したい。
    * - 管理ツール系の JSON 強制呼び出し（runAdminToolPrompt）とは用途が別。あちらは
    *   response_format:json_object が必要なため Chat Completions + OPENAI_TOOL_MODEL を使う。
@@ -1584,7 +1585,7 @@ export const aiService = {
 
     const content = response.output_text?.trim() ?? null;
     if (!content) {
-      // 応答は返ったが本文が空 = レスポンス形式の問題。gpt-5 系では reasoning が
+      // 応答は返ったが本文が空 = レスポンス形式の問題。reasoning モデルでは reasoning が
       // 出力上限を食い尽くして status:incomplete になるケースがあるため理由も添える。
       const status = (response as { status?: string }).status;
       const reason = (response as { incomplete_details?: { reason?: string } }).incomplete_details?.reason;
@@ -1648,7 +1649,7 @@ export interface AdminToolPromptParams {
 
 /**
  * 管理ツール系 AI 呼び出し（設問生成・フロー流用・属性提案）を実行し ai_logs に記録する。
- * - モデルは env.OPENAI_TOOL_MODEL（デフォルト gpt-4o-mini）を使用
+ * - モデルは env.OPENAI_TOOL_MODEL（デフォルト gpt-6-luna）を使用
  * - response_format: json_object 固定
  * - ログ書き込み失敗でも AI 応答自体は返す
  */
@@ -1659,26 +1660,15 @@ export async function runAdminToolPrompt(params: AdminToolPromptParams): Promise
   }
   messages.push({ role: "user", content: params.userPrompt });
 
-  // gpt-5 系 reasoning モデルは chat.completions で max_tokens と temperature(≠1) を
-  // 受け付けない（max_completion_tokens が必須）。OPENAI_TOOL_MODEL の設定値だけで
-  // 管理ツール系 AI が全滅しないよう、モデル系統でパラメータを切り替える。
-  const isGpt5Family = /^gpt-5/.test(env.OPENAI_TOOL_MODEL);
   const response = await openai.chat.completions.create({
     model: env.OPENAI_TOOL_MODEL,
     messages,
     response_format: { type: "json_object" },
-    ...(isGpt5Family
-      ? {
-          // reasoning トークンが出力予算を食い潰して本文が空にならないよう余裕を持たせる。
-          // reasoning_effort は世代間の共通値 "low" を使う（"minimal" は gpt-5.4 で不可、
-          // "none" は初代 gpt-5 で不可）。
-          max_completion_tokens: params.maxTokens + 1024,
-          reasoning_effort: "low" as const,
-        }
-      : {
-          temperature: params.temperature,
-          max_tokens: params.maxTokens,
-        }),
+    ...chatCompletionParams({
+      model: env.OPENAI_TOOL_MODEL,
+      maxTokens: params.maxTokens,
+      temperature: params.temperature,
+    }),
   });
 
   const text = response.choices[0]?.message?.content ?? "{}";
@@ -1720,7 +1710,7 @@ export async function runAdminToolPrompt(params: AdminToolPromptParams): Promise
 // （docs/impl-admin-ai-chat.md Phase 1）
 //
 // runAdminToolPrompt との違いは response_format を使わず tools を渡す点だけで、
-// モデル（OPENAI_TOOL_MODEL）と gpt-5 系のパラメータ分岐は同じものを使う。
+// モデル（OPENAI_TOOL_MODEL）とパラメータの切り替え（chatCompletionParams）は同じものを使う。
 // ai_logs への記録は会話全体をまとめて adminChatService 側で行うため、ここではしない。
 // ---------------------------------------------------------------------------
 
@@ -1743,7 +1733,6 @@ export async function runAdminToolChat(params: {
 }): Promise<AdminToolChatResult> {
   const maxTokens = params.maxTokens ?? 1200;
   const model = env.ADMIN_CHAT_MODEL || env.OPENAI_TOOL_MODEL;
-  const isGpt5Family = /^gpt-5/.test(model);
 
   const response = await openai.chat.completions.create({
     model,
@@ -1751,15 +1740,12 @@ export async function runAdminToolChat(params: {
     messages: params.messages as any,
     // biome-ignore lint/suspicious/noExplicitAny: 同上（tools は JSON Schema をそのまま渡す）
     ...(params.tools.length > 0 ? { tools: params.tools as any, tool_choice: "auto" as const } : {}),
-    ...(isGpt5Family
-      ? {
-          max_completion_tokens: maxTokens + 1024,
-          reasoning_effort: "low" as const,
-        }
-      : {
-          temperature: params.temperature ?? 0.3,
-          max_tokens: maxTokens,
-        }),
+    ...chatCompletionParams({
+      model,
+      maxTokens,
+      temperature: params.temperature ?? 0.3,
+      usesTools: params.tools.length > 0,
+    }),
   });
 
   const message = (response.choices[0]?.message ?? {}) as Record<string, unknown>;
