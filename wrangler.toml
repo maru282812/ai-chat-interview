@@ -117,8 +117,10 @@ LIFF_AUTH_REQUIRED = "true"
 ALLOW_LIFF_AUTH_SKIP = "true"
 
 # AI
-OPENAI_MODEL = "gpt-5-mini"
-OPENAI_TOOL_MODEL = "gpt-4o-mini"
+# 停止日: https://developers.openai.com/api/docs/deprecations
+# （gpt-5-mini は 2026-12-11 に停止、gpt-4o-mini は 2027-01-14 に停止）
+OPENAI_MODEL = "gpt-6.1-terra"
+OPENAI_TOOL_MODEL = "gpt-6-luna"
 SESSION_SUMMARY_INTERVAL = "5"
 MAX_AI_PROBES_PER_ANSWER = "1"
 MAX_AI_PROBES_PER_SESSION = "2"

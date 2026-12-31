@@ -43,10 +43,10 @@ const envSchema = z.object({
   // 送信元。Resend で認証済みのドメイン（mail.yottollc.com）のアドレス。
   SECURITY_ALERT_FROM: z.string().min(1).optional(),
   OPENAI_API_KEY: z.string().min(1),
-  OPENAI_MODEL: z.string().default("gpt-5-mini"),
+  OPENAI_MODEL: z.string().default("gpt-6.1-terra"),
   // 管理ツール系 AI 呼び出し（設問生成・フロー流用・属性提案）に使うモデル。
-  // 将来は管理画面から変更可能にする予定。既存挙動を維持するため gpt-4o-mini をデフォルトとする。
-  OPENAI_TOOL_MODEL: z.string().default("gpt-4o-mini"),
+  // 将来は管理画面から変更可能にする予定。管理画面AIチャットが chat.completions で tools を使うため、gpt-6-luna にする（terra 以上は tools が Responses API 専用）。
+  OPENAI_TOOL_MODEL: z.string().default("gpt-6-luna"),
   DEFAULT_PROJECT_ID: z.string().uuid(),
   SESSION_SUMMARY_INTERVAL: z.coerce.number().int().positive().default(5),
   MAX_AI_PROBES_PER_ANSWER: z.coerce.number().int().nonnegative().default(1),
@@ -117,7 +117,7 @@ const envSchema = z.object({
   ADMIN_CHAT_MAX_TOOL_ROUNDS: z.coerce.number().int().positive().max(20).default(8),
   // 1指示あたりのソフトタイムアウト（ミリ秒）。Vercel の実行時間内に収めるための自主制限。
   ADMIN_CHAT_TIMEOUT_MS: z.coerce.number().int().positive().default(45000),
-  // チャットに使うモデル。未設定なら OPENAI_TOOL_MODEL（既定 gpt-4o-mini）を使う。
+  // チャットに使うモデル。未設定なら OPENAI_TOOL_MODEL（既定 gpt-6-luna）を使う。
   // 既定モデルでも読み取り・集計・実行不可の案内は実測で正しく動く。要約の質を上げたい
   // ときだけ、他の管理ツール系AIを巻き込まずにここだけ上位モデルへ切り替えられるようにしておく。
   ADMIN_CHAT_MODEL: z.string().optional(),
